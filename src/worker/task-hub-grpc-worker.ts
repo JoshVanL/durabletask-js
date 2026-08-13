@@ -134,10 +134,14 @@ export class TaskHubGrpcWorker {
               ?.getOrchestratorrequest()
               ?.getInstanceid()}'`,
           );
-          this._executeOrchestrator(workItem.getOrchestratorrequest() as any, client.stub);
+          this._executeOrchestrator(
+            workItem.getOrchestratorrequest() as any,
+            client.stub,
+            workItem.getCompletiontoken(),
+          );
         } else if (workItem.hasActivityrequest()) {
           console.log(`Received "Activity Request" work item`);
-          this._executeActivity(workItem.getActivityrequest() as any, client.stub);
+          this._executeActivity(workItem.getActivityrequest() as any, client.stub, workItem.getCompletiontoken());
         } else {
           console.log(`Received unknown work item`);
         }
@@ -206,6 +210,7 @@ export class TaskHubGrpcWorker {
   private async _executeOrchestrator(
     req: pb.OrchestratorRequest,
     stub: stubs.TaskHubSidecarServiceClient,
+    completionToken: string,
   ): Promise<void> {
     const instanceId = req.getInstanceid();
 
@@ -222,6 +227,9 @@ export class TaskHubGrpcWorker {
       res = new pb.OrchestratorResponse();
       res.setInstanceid(req.getInstanceid());
       res.setActionsList(result.actions);
+      // Echo the work item's completion token so the sidecar can tell this
+      // dispatch's response from a superseded dispatch's late one.
+      res.setCompletiontoken(completionToken);
       const cs = new StringValue();
       cs.setValue(result.customStatus);
       res.setCustomstatus(cs);
@@ -242,6 +250,7 @@ export class TaskHubGrpcWorker {
       res = new pb.OrchestratorResponse();
       res.setInstanceid(req.getInstanceid());
       res.setActionsList(actions);
+      res.setCompletiontoken(completionToken);
     }
 
     try {
@@ -255,7 +264,11 @@ export class TaskHubGrpcWorker {
   /**
    *
    */
-  private async _executeActivity(req: pb.ActivityRequest, stub: stubs.TaskHubSidecarServiceClient): Promise<void> {
+  private async _executeActivity(
+    req: pb.ActivityRequest,
+    stub: stubs.TaskHubSidecarServiceClient,
+    completionToken: string,
+  ): Promise<void> {
     const instanceId = req.getOrchestrationinstance()?.getInstanceid();
 
     if (!instanceId) {
@@ -280,6 +293,7 @@ export class TaskHubGrpcWorker {
       res.setInstanceid(instanceId);
       res.setTaskid(req.getTaskid());
       res.setResult(s);
+      res.setCompletiontoken(completionToken);
     } catch (e: any) {
       console.error(e);
       console.log(`An error occurred while trying to execute activity '${req.getName()}': ${e.message}`);
@@ -290,6 +304,7 @@ export class TaskHubGrpcWorker {
       res.setInstanceid(instanceId);
       res.setTaskid(req.getTaskid());
       res.setFailuredetails(failureDetails);
+      res.setCompletiontoken(completionToken);
     }
 
     try {

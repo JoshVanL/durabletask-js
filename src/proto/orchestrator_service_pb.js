@@ -13,16 +13,35 @@
 
 var jspb = require('google-protobuf');
 var goog = jspb;
-var global = Function('return this')();
+var global = (function() {
+  if (this) { return this; }
+  if (typeof window !== 'undefined') { return window; }
+  if (typeof global !== 'undefined') { return global; }
+  if (typeof self !== 'undefined') { return self; }
+  return Function('return this')();
+}.call(null));
 
 var google_protobuf_timestamp_pb = require('google-protobuf/google/protobuf/timestamp_pb.js');
 goog.object.extend(proto, google_protobuf_timestamp_pb);
+var google_protobuf_duration_pb = require('google-protobuf/google/protobuf/duration_pb.js');
+goog.object.extend(proto, google_protobuf_duration_pb);
 var google_protobuf_wrappers_pb = require('google-protobuf/google/protobuf/wrappers_pb.js');
 goog.object.extend(proto, google_protobuf_wrappers_pb);
 var google_protobuf_empty_pb = require('google-protobuf/google/protobuf/empty_pb.js');
 goog.object.extend(proto, google_protobuf_empty_pb);
+var google_protobuf_struct_pb = require('google-protobuf/google/protobuf/struct_pb.js');
+goog.object.extend(proto, google_protobuf_struct_pb);
+goog.exportSymbol('proto.AbandonActivityTaskRequest', null, global);
+goog.exportSymbol('proto.AbandonActivityTaskResponse', null, global);
+goog.exportSymbol('proto.AbandonEntityTaskRequest', null, global);
+goog.exportSymbol('proto.AbandonEntityTaskResponse', null, global);
+goog.exportSymbol('proto.AbandonOrchestrationTaskRequest', null, global);
+goog.exportSymbol('proto.AbandonOrchestrationTaskResponse', null, global);
+goog.exportSymbol('proto.ActivityFilter', null, global);
 goog.exportSymbol('proto.ActivityRequest', null, global);
 goog.exportSymbol('proto.ActivityResponse', null, global);
+goog.exportSymbol('proto.CleanEntityStorageRequest', null, global);
+goog.exportSymbol('proto.CleanEntityStorageResponse', null, global);
 goog.exportSymbol('proto.CompleteOrchestrationAction', null, global);
 goog.exportSymbol('proto.CompleteTaskResponse', null, global);
 goog.exportSymbol('proto.ContinueAsNewEvent', null, global);
@@ -34,27 +53,60 @@ goog.exportSymbol('proto.CreateTaskHubResponse', null, global);
 goog.exportSymbol('proto.CreateTimerAction', null, global);
 goog.exportSymbol('proto.DeleteTaskHubRequest', null, global);
 goog.exportSymbol('proto.DeleteTaskHubResponse', null, global);
+goog.exportSymbol('proto.EntityBatchRequest', null, global);
+goog.exportSymbol('proto.EntityBatchResult', null, global);
+goog.exportSymbol('proto.EntityFilter', null, global);
+goog.exportSymbol('proto.EntityLockGrantedEvent', null, global);
+goog.exportSymbol('proto.EntityLockRequestedEvent', null, global);
+goog.exportSymbol('proto.EntityMetadata', null, global);
+goog.exportSymbol('proto.EntityOperationCalledEvent', null, global);
+goog.exportSymbol('proto.EntityOperationCompletedEvent', null, global);
+goog.exportSymbol('proto.EntityOperationFailedEvent', null, global);
+goog.exportSymbol('proto.EntityOperationSignaledEvent', null, global);
+goog.exportSymbol('proto.EntityQuery', null, global);
+goog.exportSymbol('proto.EntityRequest', null, global);
+goog.exportSymbol('proto.EntityUnlockSentEvent', null, global);
 goog.exportSymbol('proto.EventRaisedEvent', null, global);
 goog.exportSymbol('proto.EventSentEvent', null, global);
 goog.exportSymbol('proto.ExecutionCompletedEvent', null, global);
 goog.exportSymbol('proto.ExecutionResumedEvent', null, global);
+goog.exportSymbol('proto.ExecutionRewoundEvent', null, global);
 goog.exportSymbol('proto.ExecutionStartedEvent', null, global);
 goog.exportSymbol('proto.ExecutionSuspendedEvent', null, global);
 goog.exportSymbol('proto.ExecutionTerminatedEvent', null, global);
 goog.exportSymbol('proto.GenericEvent', null, global);
+goog.exportSymbol('proto.GetEntityRequest', null, global);
+goog.exportSymbol('proto.GetEntityResponse', null, global);
 goog.exportSymbol('proto.GetInstanceRequest', null, global);
 goog.exportSymbol('proto.GetInstanceResponse', null, global);
 goog.exportSymbol('proto.GetWorkItemsRequest', null, global);
+goog.exportSymbol('proto.HealthPing', null, global);
+goog.exportSymbol('proto.HistoryChunk', null, global);
 goog.exportSymbol('proto.HistoryEvent', null, global);
 goog.exportSymbol('proto.HistoryEvent.EventtypeCase', null, global);
 goog.exportSymbol('proto.HistoryStateEvent', null, global);
+goog.exportSymbol('proto.InstanceBatch', null, global);
 goog.exportSymbol('proto.InstanceQuery', null, global);
+goog.exportSymbol('proto.ListInstanceIdsRequest', null, global);
+goog.exportSymbol('proto.ListInstanceIdsResponse', null, global);
+goog.exportSymbol('proto.OperationAction', null, global);
+goog.exportSymbol('proto.OperationAction.OperationactiontypeCase', null, global);
+goog.exportSymbol('proto.OperationInfo', null, global);
+goog.exportSymbol('proto.OperationRequest', null, global);
+goog.exportSymbol('proto.OperationResult', null, global);
+goog.exportSymbol('proto.OperationResult.ResulttypeCase', null, global);
+goog.exportSymbol('proto.OperationResultFailure', null, global);
+goog.exportSymbol('proto.OperationResultSuccess', null, global);
+goog.exportSymbol('proto.OrchestrationFilter', null, global);
+goog.exportSymbol('proto.OrchestrationIdReusePolicy', null, global);
 goog.exportSymbol('proto.OrchestrationInstance', null, global);
 goog.exportSymbol('proto.OrchestrationState', null, global);
 goog.exportSymbol('proto.OrchestrationStatus', null, global);
+goog.exportSymbol('proto.OrchestrationTraceContext', null, global);
 goog.exportSymbol('proto.OrchestratorAction', null, global);
 goog.exportSymbol('proto.OrchestratorAction.OrchestratoractiontypeCase', null, global);
 goog.exportSymbol('proto.OrchestratorCompletedEvent', null, global);
+goog.exportSymbol('proto.OrchestratorEntityParameters', null, global);
 goog.exportSymbol('proto.OrchestratorRequest', null, global);
 goog.exportSymbol('proto.OrchestratorResponse', null, global);
 goog.exportSymbol('proto.OrchestratorStartedEvent', null, global);
@@ -63,16 +115,30 @@ goog.exportSymbol('proto.PurgeInstanceFilter', null, global);
 goog.exportSymbol('proto.PurgeInstancesRequest', null, global);
 goog.exportSymbol('proto.PurgeInstancesRequest.RequestCase', null, global);
 goog.exportSymbol('proto.PurgeInstancesResponse', null, global);
+goog.exportSymbol('proto.QueryEntitiesRequest', null, global);
+goog.exportSymbol('proto.QueryEntitiesResponse', null, global);
 goog.exportSymbol('proto.QueryInstancesRequest', null, global);
 goog.exportSymbol('proto.QueryInstancesResponse', null, global);
 goog.exportSymbol('proto.RaiseEventRequest', null, global);
 goog.exportSymbol('proto.RaiseEventResponse', null, global);
+goog.exportSymbol('proto.RestartInstanceRequest', null, global);
+goog.exportSymbol('proto.RestartInstanceResponse', null, global);
 goog.exportSymbol('proto.ResumeRequest', null, global);
 goog.exportSymbol('proto.ResumeResponse', null, global);
 goog.exportSymbol('proto.RewindInstanceRequest', null, global);
 goog.exportSymbol('proto.RewindInstanceResponse', null, global);
+goog.exportSymbol('proto.RewindOrchestrationAction', null, global);
 goog.exportSymbol('proto.ScheduleTaskAction', null, global);
+goog.exportSymbol('proto.SendEntityMessageAction', null, global);
+goog.exportSymbol('proto.SendEntityMessageAction.EntitymessagetypeCase', null, global);
 goog.exportSymbol('proto.SendEventAction', null, global);
+goog.exportSymbol('proto.SendSignalAction', null, global);
+goog.exportSymbol('proto.SignalEntityRequest', null, global);
+goog.exportSymbol('proto.SignalEntityResponse', null, global);
+goog.exportSymbol('proto.SkipGracefulOrchestrationTerminationsRequest', null, global);
+goog.exportSymbol('proto.SkipGracefulOrchestrationTerminationsResponse', null, global);
+goog.exportSymbol('proto.StartNewOrchestrationAction', null, global);
+goog.exportSymbol('proto.StreamInstanceHistoryRequest', null, global);
 goog.exportSymbol('proto.SubOrchestrationInstanceCompletedEvent', null, global);
 goog.exportSymbol('proto.SubOrchestrationInstanceCreatedEvent', null, global);
 goog.exportSymbol('proto.SubOrchestrationInstanceFailedEvent', null, global);
@@ -82,12 +148,16 @@ goog.exportSymbol('proto.TaskCompletedEvent', null, global);
 goog.exportSymbol('proto.TaskFailedEvent', null, global);
 goog.exportSymbol('proto.TaskFailureDetails', null, global);
 goog.exportSymbol('proto.TaskScheduledEvent', null, global);
+goog.exportSymbol('proto.TerminateOrchestrationAction', null, global);
 goog.exportSymbol('proto.TerminateRequest', null, global);
 goog.exportSymbol('proto.TerminateResponse', null, global);
 goog.exportSymbol('proto.TimerCreatedEvent', null, global);
 goog.exportSymbol('proto.TimerFiredEvent', null, global);
+goog.exportSymbol('proto.TraceContext', null, global);
 goog.exportSymbol('proto.WorkItem', null, global);
 goog.exportSymbol('proto.WorkItem.RequestCase', null, global);
+goog.exportSymbol('proto.WorkItemFilters', null, global);
+goog.exportSymbol('proto.WorkerCapability', null, global);
 /**
  * Generated by JsPbCodeGenerator.
  * @param {Array=} opt_data Optional initial data array, typically from a
@@ -192,6 +262,27 @@ if (goog.DEBUG && !COMPILED) {
    * @override
    */
   proto.ParentInstanceInfo.displayName = 'proto.ParentInstanceInfo';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.TraceContext = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.TraceContext, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.TraceContext.displayName = 'proto.TraceContext';
 }
 /**
  * Generated by JsPbCodeGenerator.
@@ -623,6 +714,174 @@ if (goog.DEBUG && !COMPILED) {
  * @extends {jspb.Message}
  * @constructor
  */
+proto.EntityOperationSignaledEvent = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.EntityOperationSignaledEvent, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.EntityOperationSignaledEvent.displayName = 'proto.EntityOperationSignaledEvent';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.EntityOperationCalledEvent = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.EntityOperationCalledEvent, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.EntityOperationCalledEvent.displayName = 'proto.EntityOperationCalledEvent';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.EntityLockRequestedEvent = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, proto.EntityLockRequestedEvent.repeatedFields_, null);
+};
+goog.inherits(proto.EntityLockRequestedEvent, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.EntityLockRequestedEvent.displayName = 'proto.EntityLockRequestedEvent';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.EntityOperationCompletedEvent = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.EntityOperationCompletedEvent, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.EntityOperationCompletedEvent.displayName = 'proto.EntityOperationCompletedEvent';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.EntityOperationFailedEvent = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.EntityOperationFailedEvent, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.EntityOperationFailedEvent.displayName = 'proto.EntityOperationFailedEvent';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.EntityUnlockSentEvent = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.EntityUnlockSentEvent, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.EntityUnlockSentEvent.displayName = 'proto.EntityUnlockSentEvent';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.EntityLockGrantedEvent = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.EntityLockGrantedEvent, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.EntityLockGrantedEvent.displayName = 'proto.EntityLockGrantedEvent';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.ExecutionRewoundEvent = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.ExecutionRewoundEvent, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.ExecutionRewoundEvent.displayName = 'proto.ExecutionRewoundEvent';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
 proto.HistoryEvent = function(opt_data) {
   jspb.Message.initialize(this, opt_data, 0, -1, null, proto.HistoryEvent.oneofGroups_);
 };
@@ -749,6 +1008,69 @@ if (goog.DEBUG && !COMPILED) {
  * @extends {jspb.Message}
  * @constructor
  */
+proto.TerminateOrchestrationAction = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.TerminateOrchestrationAction, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.TerminateOrchestrationAction.displayName = 'proto.TerminateOrchestrationAction';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.SendEntityMessageAction = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, proto.SendEntityMessageAction.oneofGroups_);
+};
+goog.inherits(proto.SendEntityMessageAction, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.SendEntityMessageAction.displayName = 'proto.SendEntityMessageAction';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.RewindOrchestrationAction = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, proto.RewindOrchestrationAction.repeatedFields_, null);
+};
+goog.inherits(proto.RewindOrchestrationAction, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.RewindOrchestrationAction.displayName = 'proto.RewindOrchestrationAction';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
 proto.OrchestratorAction = function(opt_data) {
   jspb.Message.initialize(this, opt_data, 0, -1, null, proto.OrchestratorAction.oneofGroups_);
 };
@@ -759,6 +1081,27 @@ if (goog.DEBUG && !COMPILED) {
    * @override
    */
   proto.OrchestratorAction.displayName = 'proto.OrchestratorAction';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.OrchestrationTraceContext = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.OrchestrationTraceContext, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.OrchestrationTraceContext.displayName = 'proto.OrchestrationTraceContext';
 }
 /**
  * Generated by JsPbCodeGenerator.
@@ -822,6 +1165,27 @@ if (goog.DEBUG && !COMPILED) {
    * @override
    */
   proto.CreateInstanceRequest.displayName = 'proto.CreateInstanceRequest';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.OrchestrationIdReusePolicy = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, proto.OrchestrationIdReusePolicy.repeatedFields_, null);
+};
+goog.inherits(proto.OrchestrationIdReusePolicy, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.OrchestrationIdReusePolicy.displayName = 'proto.OrchestrationIdReusePolicy';
 }
 /**
  * Generated by JsPbCodeGenerator.
@@ -1190,6 +1554,48 @@ if (goog.DEBUG && !COMPILED) {
  * @extends {jspb.Message}
  * @constructor
  */
+proto.ListInstanceIdsRequest = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, proto.ListInstanceIdsRequest.repeatedFields_, null);
+};
+goog.inherits(proto.ListInstanceIdsRequest, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.ListInstanceIdsRequest.displayName = 'proto.ListInstanceIdsRequest';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.ListInstanceIdsResponse = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, proto.ListInstanceIdsResponse.repeatedFields_, null);
+};
+goog.inherits(proto.ListInstanceIdsResponse, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.ListInstanceIdsResponse.displayName = 'proto.ListInstanceIdsResponse';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
 proto.PurgeInstancesRequest = function(opt_data) {
   jspb.Message.initialize(this, opt_data, 0, -1, null, proto.PurgeInstancesRequest.oneofGroups_);
 };
@@ -1242,6 +1648,48 @@ if (goog.DEBUG && !COMPILED) {
    * @override
    */
   proto.PurgeInstancesResponse.displayName = 'proto.PurgeInstancesResponse';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.RestartInstanceRequest = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.RestartInstanceRequest, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.RestartInstanceRequest.displayName = 'proto.RestartInstanceRequest';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.RestartInstanceResponse = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.RestartInstanceResponse, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.RestartInstanceResponse.displayName = 'proto.RestartInstanceResponse';
 }
 /**
  * Generated by JsPbCodeGenerator.
@@ -1337,8 +1785,638 @@ if (goog.DEBUG && !COMPILED) {
  * @extends {jspb.Message}
  * @constructor
  */
-proto.GetWorkItemsRequest = function(opt_data) {
+proto.SignalEntityRequest = function(opt_data) {
   jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.SignalEntityRequest, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.SignalEntityRequest.displayName = 'proto.SignalEntityRequest';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.SignalEntityResponse = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.SignalEntityResponse, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.SignalEntityResponse.displayName = 'proto.SignalEntityResponse';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.GetEntityRequest = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.GetEntityRequest, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.GetEntityRequest.displayName = 'proto.GetEntityRequest';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.GetEntityResponse = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.GetEntityResponse, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.GetEntityResponse.displayName = 'proto.GetEntityResponse';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.EntityQuery = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.EntityQuery, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.EntityQuery.displayName = 'proto.EntityQuery';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.QueryEntitiesRequest = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.QueryEntitiesRequest, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.QueryEntitiesRequest.displayName = 'proto.QueryEntitiesRequest';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.QueryEntitiesResponse = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, proto.QueryEntitiesResponse.repeatedFields_, null);
+};
+goog.inherits(proto.QueryEntitiesResponse, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.QueryEntitiesResponse.displayName = 'proto.QueryEntitiesResponse';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.EntityMetadata = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.EntityMetadata, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.EntityMetadata.displayName = 'proto.EntityMetadata';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.CleanEntityStorageRequest = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.CleanEntityStorageRequest, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.CleanEntityStorageRequest.displayName = 'proto.CleanEntityStorageRequest';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.CleanEntityStorageResponse = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.CleanEntityStorageResponse, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.CleanEntityStorageResponse.displayName = 'proto.CleanEntityStorageResponse';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.OrchestratorEntityParameters = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.OrchestratorEntityParameters, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.OrchestratorEntityParameters.displayName = 'proto.OrchestratorEntityParameters';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.EntityBatchRequest = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, proto.EntityBatchRequest.repeatedFields_, null);
+};
+goog.inherits(proto.EntityBatchRequest, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.EntityBatchRequest.displayName = 'proto.EntityBatchRequest';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.EntityBatchResult = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, proto.EntityBatchResult.repeatedFields_, null);
+};
+goog.inherits(proto.EntityBatchResult, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.EntityBatchResult.displayName = 'proto.EntityBatchResult';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.EntityRequest = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, proto.EntityRequest.repeatedFields_, null);
+};
+goog.inherits(proto.EntityRequest, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.EntityRequest.displayName = 'proto.EntityRequest';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.OperationRequest = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.OperationRequest, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.OperationRequest.displayName = 'proto.OperationRequest';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.OperationResult = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, proto.OperationResult.oneofGroups_);
+};
+goog.inherits(proto.OperationResult, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.OperationResult.displayName = 'proto.OperationResult';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.OperationInfo = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.OperationInfo, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.OperationInfo.displayName = 'proto.OperationInfo';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.OperationResultSuccess = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.OperationResultSuccess, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.OperationResultSuccess.displayName = 'proto.OperationResultSuccess';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.OperationResultFailure = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.OperationResultFailure, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.OperationResultFailure.displayName = 'proto.OperationResultFailure';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.OperationAction = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, proto.OperationAction.oneofGroups_);
+};
+goog.inherits(proto.OperationAction, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.OperationAction.displayName = 'proto.OperationAction';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.SendSignalAction = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.SendSignalAction, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.SendSignalAction.displayName = 'proto.SendSignalAction';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.StartNewOrchestrationAction = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.StartNewOrchestrationAction, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.StartNewOrchestrationAction.displayName = 'proto.StartNewOrchestrationAction';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.AbandonActivityTaskRequest = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.AbandonActivityTaskRequest, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.AbandonActivityTaskRequest.displayName = 'proto.AbandonActivityTaskRequest';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.AbandonActivityTaskResponse = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.AbandonActivityTaskResponse, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.AbandonActivityTaskResponse.displayName = 'proto.AbandonActivityTaskResponse';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.AbandonOrchestrationTaskRequest = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.AbandonOrchestrationTaskRequest, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.AbandonOrchestrationTaskRequest.displayName = 'proto.AbandonOrchestrationTaskRequest';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.AbandonOrchestrationTaskResponse = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.AbandonOrchestrationTaskResponse, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.AbandonOrchestrationTaskResponse.displayName = 'proto.AbandonOrchestrationTaskResponse';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.AbandonEntityTaskRequest = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.AbandonEntityTaskRequest, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.AbandonEntityTaskRequest.displayName = 'proto.AbandonEntityTaskRequest';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.AbandonEntityTaskResponse = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.AbandonEntityTaskResponse, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.AbandonEntityTaskResponse.displayName = 'proto.AbandonEntityTaskResponse';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.SkipGracefulOrchestrationTerminationsRequest = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.SkipGracefulOrchestrationTerminationsRequest, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.SkipGracefulOrchestrationTerminationsRequest.displayName = 'proto.SkipGracefulOrchestrationTerminationsRequest';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.SkipGracefulOrchestrationTerminationsResponse = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, proto.SkipGracefulOrchestrationTerminationsResponse.repeatedFields_, null);
+};
+goog.inherits(proto.SkipGracefulOrchestrationTerminationsResponse, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.SkipGracefulOrchestrationTerminationsResponse.displayName = 'proto.SkipGracefulOrchestrationTerminationsResponse';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.GetWorkItemsRequest = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, proto.GetWorkItemsRequest.repeatedFields_, null);
 };
 goog.inherits(proto.GetWorkItemsRequest, jspb.Message);
 if (goog.DEBUG && !COMPILED) {
@@ -1347,6 +2425,90 @@ if (goog.DEBUG && !COMPILED) {
    * @override
    */
   proto.GetWorkItemsRequest.displayName = 'proto.GetWorkItemsRequest';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.WorkItemFilters = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, proto.WorkItemFilters.repeatedFields_, null);
+};
+goog.inherits(proto.WorkItemFilters, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.WorkItemFilters.displayName = 'proto.WorkItemFilters';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.OrchestrationFilter = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, proto.OrchestrationFilter.repeatedFields_, null);
+};
+goog.inherits(proto.OrchestrationFilter, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.OrchestrationFilter.displayName = 'proto.OrchestrationFilter';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.ActivityFilter = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, proto.ActivityFilter.repeatedFields_, null);
+};
+goog.inherits(proto.ActivityFilter, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.ActivityFilter.displayName = 'proto.ActivityFilter';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.EntityFilter = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.EntityFilter, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.EntityFilter.displayName = 'proto.EntityFilter';
 }
 /**
  * Generated by JsPbCodeGenerator.
@@ -1389,6 +2551,90 @@ if (goog.DEBUG && !COMPILED) {
    * @override
    */
   proto.CompleteTaskResponse.displayName = 'proto.CompleteTaskResponse';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.HealthPing = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.HealthPing, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.HealthPing.displayName = 'proto.HealthPing';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.StreamInstanceHistoryRequest = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
+};
+goog.inherits(proto.StreamInstanceHistoryRequest, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.StreamInstanceHistoryRequest.displayName = 'proto.StreamInstanceHistoryRequest';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.HistoryChunk = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, proto.HistoryChunk.repeatedFields_, null);
+};
+goog.inherits(proto.HistoryChunk, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.HistoryChunk.displayName = 'proto.HistoryChunk';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.InstanceBatch = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, proto.InstanceBatch.repeatedFields_, null);
+};
+goog.inherits(proto.InstanceBatch, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.InstanceBatch.displayName = 'proto.InstanceBatch';
 }
 
 
@@ -1607,7 +2853,9 @@ proto.ActivityRequest.toObject = function(includeInstance, msg) {
     version: (f = msg.getVersion()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
     input: (f = msg.getInput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
     orchestrationinstance: (f = msg.getOrchestrationinstance()) && proto.OrchestrationInstance.toObject(includeInstance, f),
-    taskid: jspb.Message.getFieldWithDefault(msg, 5, 0)
+    taskid: jspb.Message.getFieldWithDefault(msg, 5, 0),
+    parenttracecontext: (f = msg.getParenttracecontext()) && proto.TraceContext.toObject(includeInstance, f),
+    tagsMap: (f = msg.getTagsMap()) ? f.toObject(includeInstance, undefined) : []
   };
 
   if (includeInstance) {
@@ -1666,6 +2914,17 @@ proto.ActivityRequest.deserializeBinaryFromReader = function(msg, reader) {
     case 5:
       var value = /** @type {number} */ (reader.readInt32());
       msg.setTaskid(value);
+      break;
+    case 6:
+      var value = new proto.TraceContext;
+      reader.readMessage(value,proto.TraceContext.deserializeBinaryFromReader);
+      msg.setParenttracecontext(value);
+      break;
+    case 7:
+      var value = msg.getTagsMap();
+      reader.readMessage(value, function(message, reader) {
+        jspb.Map.deserializeBinary(message, reader, jspb.BinaryReader.prototype.readString, jspb.BinaryReader.prototype.readString, null, "", "");
+         });
       break;
     default:
       reader.skipField();
@@ -1733,6 +2992,18 @@ proto.ActivityRequest.serializeBinaryToWriter = function(message, writer) {
       5,
       f
     );
+  }
+  f = message.getParenttracecontext();
+  if (f != null) {
+    writer.writeMessage(
+      6,
+      f,
+      proto.TraceContext.serializeBinaryToWriter
+    );
+  }
+  f = message.getTagsMap(true);
+  if (f && f.getLength() > 0) {
+    f.serializeBinary(7, writer, jspb.BinaryWriter.prototype.writeString, jspb.BinaryWriter.prototype.writeString);
   }
 };
 
@@ -1884,6 +3155,65 @@ proto.ActivityRequest.prototype.setTaskid = function(value) {
 };
 
 
+/**
+ * optional TraceContext parentTraceContext = 6;
+ * @return {?proto.TraceContext}
+ */
+proto.ActivityRequest.prototype.getParenttracecontext = function() {
+  return /** @type{?proto.TraceContext} */ (
+    jspb.Message.getWrapperField(this, proto.TraceContext, 6));
+};
+
+
+/**
+ * @param {?proto.TraceContext|undefined} value
+ * @return {!proto.ActivityRequest} returns this
+*/
+proto.ActivityRequest.prototype.setParenttracecontext = function(value) {
+  return jspb.Message.setWrapperField(this, 6, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.ActivityRequest} returns this
+ */
+proto.ActivityRequest.prototype.clearParenttracecontext = function() {
+  return this.setParenttracecontext(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.ActivityRequest.prototype.hasParenttracecontext = function() {
+  return jspb.Message.getField(this, 6) != null;
+};
+
+
+/**
+ * map<string, string> tags = 7;
+ * @param {boolean=} opt_noLazyCreate Do not create the map if
+ * empty, instead returning `undefined`
+ * @return {!jspb.Map<string,string>}
+ */
+proto.ActivityRequest.prototype.getTagsMap = function(opt_noLazyCreate) {
+  return /** @type {!jspb.Map<string,string>} */ (
+      jspb.Message.getMapField(this, 7, opt_noLazyCreate,
+      null));
+};
+
+
+/**
+ * Clears values from the map. The map will be non-null.
+ * @return {!proto.ActivityRequest} returns this
+ */
+proto.ActivityRequest.prototype.clearTagsMap = function() {
+  this.getTagsMap().clear();
+  return this;};
+
+
 
 
 
@@ -1919,7 +3249,8 @@ proto.ActivityResponse.toObject = function(includeInstance, msg) {
     instanceid: jspb.Message.getFieldWithDefault(msg, 1, ""),
     taskid: jspb.Message.getFieldWithDefault(msg, 2, 0),
     result: (f = msg.getResult()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
-    failuredetails: (f = msg.getFailuredetails()) && proto.TaskFailureDetails.toObject(includeInstance, f)
+    failuredetails: (f = msg.getFailuredetails()) && proto.TaskFailureDetails.toObject(includeInstance, f),
+    completiontoken: jspb.Message.getFieldWithDefault(msg, 5, "")
   };
 
   if (includeInstance) {
@@ -1973,6 +3304,10 @@ proto.ActivityResponse.deserializeBinaryFromReader = function(msg, reader) {
       var value = new proto.TaskFailureDetails;
       reader.readMessage(value,proto.TaskFailureDetails.deserializeBinaryFromReader);
       msg.setFailuredetails(value);
+      break;
+    case 5:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setCompletiontoken(value);
       break;
     default:
       reader.skipField();
@@ -2031,6 +3366,13 @@ proto.ActivityResponse.serializeBinaryToWriter = function(message, writer) {
       4,
       f,
       proto.TaskFailureDetails.serializeBinaryToWriter
+    );
+  }
+  f = message.getCompletiontoken();
+  if (f.length > 0) {
+    writer.writeString(
+      5,
+      f
     );
   }
 };
@@ -2146,6 +3488,24 @@ proto.ActivityResponse.prototype.hasFailuredetails = function() {
 };
 
 
+/**
+ * optional string completionToken = 5;
+ * @return {string}
+ */
+proto.ActivityResponse.prototype.getCompletiontoken = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 5, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.ActivityResponse} returns this
+ */
+proto.ActivityResponse.prototype.setCompletiontoken = function(value) {
+  return jspb.Message.setProto3StringField(this, 5, value);
+};
+
+
 
 
 
@@ -2182,7 +3542,8 @@ proto.TaskFailureDetails.toObject = function(includeInstance, msg) {
     errormessage: jspb.Message.getFieldWithDefault(msg, 2, ""),
     stacktrace: (f = msg.getStacktrace()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
     innerfailure: (f = msg.getInnerfailure()) && proto.TaskFailureDetails.toObject(includeInstance, f),
-    isnonretriable: jspb.Message.getBooleanFieldWithDefault(msg, 5, false)
+    isnonretriable: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
+    propertiesMap: (f = msg.getPropertiesMap()) ? f.toObject(includeInstance, proto.google.protobuf.Value.toObject) : []
   };
 
   if (includeInstance) {
@@ -2240,6 +3601,12 @@ proto.TaskFailureDetails.deserializeBinaryFromReader = function(msg, reader) {
     case 5:
       var value = /** @type {boolean} */ (reader.readBool());
       msg.setIsnonretriable(value);
+      break;
+    case 6:
+      var value = msg.getPropertiesMap();
+      reader.readMessage(value, function(message, reader) {
+        jspb.Map.deserializeBinary(message, reader, jspb.BinaryReader.prototype.readString, jspb.BinaryReader.prototype.readMessage, proto.google.protobuf.Value.deserializeBinaryFromReader, "", new proto.google.protobuf.Value());
+         });
       break;
     default:
       reader.skipField();
@@ -2306,6 +3673,10 @@ proto.TaskFailureDetails.serializeBinaryToWriter = function(message, writer) {
       5,
       f
     );
+  }
+  f = message.getPropertiesMap(true);
+  if (f && f.getLength() > 0) {
+    f.serializeBinary(6, writer, jspb.BinaryWriter.prototype.writeString, jspb.BinaryWriter.prototype.writeMessage, proto.google.protobuf.Value.serializeBinaryToWriter);
   }
 };
 
@@ -2436,6 +3807,28 @@ proto.TaskFailureDetails.prototype.getIsnonretriable = function() {
 proto.TaskFailureDetails.prototype.setIsnonretriable = function(value) {
   return jspb.Message.setProto3BooleanField(this, 5, value);
 };
+
+
+/**
+ * map<string, google.protobuf.Value> properties = 6;
+ * @param {boolean=} opt_noLazyCreate Do not create the map if
+ * empty, instead returning `undefined`
+ * @return {!jspb.Map<string,!proto.google.protobuf.Value>}
+ */
+proto.TaskFailureDetails.prototype.getPropertiesMap = function(opt_noLazyCreate) {
+  return /** @type {!jspb.Map<string,!proto.google.protobuf.Value>} */ (
+      jspb.Message.getMapField(this, 6, opt_noLazyCreate,
+      proto.google.protobuf.Value));
+};
+
+
+/**
+ * Clears values from the map. The map will be non-null.
+ * @return {!proto.TaskFailureDetails} returns this
+ */
+proto.TaskFailureDetails.prototype.clearPropertiesMap = function() {
+  this.getPropertiesMap().clear();
+  return this;};
 
 
 
@@ -2737,6 +4130,217 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
+proto.TraceContext.prototype.toObject = function(opt_includeInstance) {
+  return proto.TraceContext.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.TraceContext} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.TraceContext.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    traceparent: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    spanid: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    tracestate: (f = msg.getTracestate()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.TraceContext}
+ */
+proto.TraceContext.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.TraceContext;
+  return proto.TraceContext.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.TraceContext} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.TraceContext}
+ */
+proto.TraceContext.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setTraceparent(value);
+      break;
+    case 2:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setSpanid(value);
+      break;
+    case 3:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setTracestate(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.TraceContext.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.TraceContext.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.TraceContext} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.TraceContext.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getTraceparent();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+  f = message.getSpanid();
+  if (f.length > 0) {
+    writer.writeString(
+      2,
+      f
+    );
+  }
+  f = message.getTracestate();
+  if (f != null) {
+    writer.writeMessage(
+      3,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional string traceParent = 1;
+ * @return {string}
+ */
+proto.TraceContext.prototype.getTraceparent = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.TraceContext} returns this
+ */
+proto.TraceContext.prototype.setTraceparent = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+/**
+ * optional string spanID = 2;
+ * @return {string}
+ */
+proto.TraceContext.prototype.getSpanid = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 2, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.TraceContext} returns this
+ */
+proto.TraceContext.prototype.setSpanid = function(value) {
+  return jspb.Message.setProto3StringField(this, 2, value);
+};
+
+
+/**
+ * optional google.protobuf.StringValue traceState = 3;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.TraceContext.prototype.getTracestate = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 3));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.TraceContext} returns this
+*/
+proto.TraceContext.prototype.setTracestate = function(value) {
+  return jspb.Message.setWrapperField(this, 3, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.TraceContext} returns this
+ */
+proto.TraceContext.prototype.clearTracestate = function() {
+  return this.setTracestate(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.TraceContext.prototype.hasTracestate = function() {
+  return jspb.Message.getField(this, 3) != null;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
 proto.ExecutionStartedEvent.prototype.toObject = function(opt_includeInstance) {
   return proto.ExecutionStartedEvent.toObject(opt_includeInstance, this);
 };
@@ -2759,7 +4363,9 @@ proto.ExecutionStartedEvent.toObject = function(includeInstance, msg) {
     orchestrationinstance: (f = msg.getOrchestrationinstance()) && proto.OrchestrationInstance.toObject(includeInstance, f),
     parentinstance: (f = msg.getParentinstance()) && proto.ParentInstanceInfo.toObject(includeInstance, f),
     scheduledstarttimestamp: (f = msg.getScheduledstarttimestamp()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f),
-    correlationdata: (f = msg.getCorrelationdata()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f)
+    parenttracecontext: (f = msg.getParenttracecontext()) && proto.TraceContext.toObject(includeInstance, f),
+    orchestrationspanid: (f = msg.getOrchestrationspanid()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    tagsMap: (f = msg.getTagsMap()) ? f.toObject(includeInstance, undefined) : []
   };
 
   if (includeInstance) {
@@ -2826,9 +4432,20 @@ proto.ExecutionStartedEvent.deserializeBinaryFromReader = function(msg, reader) 
       msg.setScheduledstarttimestamp(value);
       break;
     case 7:
+      var value = new proto.TraceContext;
+      reader.readMessage(value,proto.TraceContext.deserializeBinaryFromReader);
+      msg.setParenttracecontext(value);
+      break;
+    case 8:
       var value = new google_protobuf_wrappers_pb.StringValue;
       reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
-      msg.setCorrelationdata(value);
+      msg.setOrchestrationspanid(value);
+      break;
+    case 9:
+      var value = msg.getTagsMap();
+      reader.readMessage(value, function(message, reader) {
+        jspb.Map.deserializeBinary(message, reader, jspb.BinaryReader.prototype.readString, jspb.BinaryReader.prototype.readString, null, "", "");
+         });
       break;
     default:
       reader.skipField();
@@ -2906,13 +4523,25 @@ proto.ExecutionStartedEvent.serializeBinaryToWriter = function(message, writer) 
       google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
     );
   }
-  f = message.getCorrelationdata();
+  f = message.getParenttracecontext();
   if (f != null) {
     writer.writeMessage(
       7,
       f,
+      proto.TraceContext.serializeBinaryToWriter
+    );
+  }
+  f = message.getOrchestrationspanid();
+  if (f != null) {
+    writer.writeMessage(
+      8,
+      f,
       google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
     );
+  }
+  f = message.getTagsMap(true);
+  if (f && f.getLength() > 0) {
+    f.serializeBinary(9, writer, jspb.BinaryWriter.prototype.writeString, jspb.BinaryWriter.prototype.writeString);
   }
 };
 
@@ -3121,20 +4750,20 @@ proto.ExecutionStartedEvent.prototype.hasScheduledstarttimestamp = function() {
 
 
 /**
- * optional google.protobuf.StringValue correlationData = 7;
- * @return {?proto.google.protobuf.StringValue}
+ * optional TraceContext parentTraceContext = 7;
+ * @return {?proto.TraceContext}
  */
-proto.ExecutionStartedEvent.prototype.getCorrelationdata = function() {
-  return /** @type{?proto.google.protobuf.StringValue} */ (
-    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 7));
+proto.ExecutionStartedEvent.prototype.getParenttracecontext = function() {
+  return /** @type{?proto.TraceContext} */ (
+    jspb.Message.getWrapperField(this, proto.TraceContext, 7));
 };
 
 
 /**
- * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @param {?proto.TraceContext|undefined} value
  * @return {!proto.ExecutionStartedEvent} returns this
 */
-proto.ExecutionStartedEvent.prototype.setCorrelationdata = function(value) {
+proto.ExecutionStartedEvent.prototype.setParenttracecontext = function(value) {
   return jspb.Message.setWrapperField(this, 7, value);
 };
 
@@ -3143,8 +4772,8 @@ proto.ExecutionStartedEvent.prototype.setCorrelationdata = function(value) {
  * Clears the message field making it undefined.
  * @return {!proto.ExecutionStartedEvent} returns this
  */
-proto.ExecutionStartedEvent.prototype.clearCorrelationdata = function() {
-  return this.setCorrelationdata(undefined);
+proto.ExecutionStartedEvent.prototype.clearParenttracecontext = function() {
+  return this.setParenttracecontext(undefined);
 };
 
 
@@ -3152,9 +4781,68 @@ proto.ExecutionStartedEvent.prototype.clearCorrelationdata = function() {
  * Returns whether this field is set.
  * @return {boolean}
  */
-proto.ExecutionStartedEvent.prototype.hasCorrelationdata = function() {
+proto.ExecutionStartedEvent.prototype.hasParenttracecontext = function() {
   return jspb.Message.getField(this, 7) != null;
 };
+
+
+/**
+ * optional google.protobuf.StringValue orchestrationSpanID = 8;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.ExecutionStartedEvent.prototype.getOrchestrationspanid = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 8));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.ExecutionStartedEvent} returns this
+*/
+proto.ExecutionStartedEvent.prototype.setOrchestrationspanid = function(value) {
+  return jspb.Message.setWrapperField(this, 8, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.ExecutionStartedEvent} returns this
+ */
+proto.ExecutionStartedEvent.prototype.clearOrchestrationspanid = function() {
+  return this.setOrchestrationspanid(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.ExecutionStartedEvent.prototype.hasOrchestrationspanid = function() {
+  return jspb.Message.getField(this, 8) != null;
+};
+
+
+/**
+ * map<string, string> tags = 9;
+ * @param {boolean=} opt_noLazyCreate Do not create the map if
+ * empty, instead returning `undefined`
+ * @return {!jspb.Map<string,string>}
+ */
+proto.ExecutionStartedEvent.prototype.getTagsMap = function(opt_noLazyCreate) {
+  return /** @type {!jspb.Map<string,string>} */ (
+      jspb.Message.getMapField(this, 9, opt_noLazyCreate,
+      null));
+};
+
+
+/**
+ * Clears values from the map. The map will be non-null.
+ * @return {!proto.ExecutionStartedEvent} returns this
+ */
+proto.ExecutionStartedEvent.prototype.clearTagsMap = function() {
+  this.getTagsMap().clear();
+  return this;};
 
 
 
@@ -3421,7 +5109,8 @@ proto.ExecutionTerminatedEvent.prototype.toObject = function(opt_includeInstance
  */
 proto.ExecutionTerminatedEvent.toObject = function(includeInstance, msg) {
   var f, obj = {
-    input: (f = msg.getInput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f)
+    input: (f = msg.getInput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    recurse: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
   };
 
   if (includeInstance) {
@@ -3463,6 +5152,10 @@ proto.ExecutionTerminatedEvent.deserializeBinaryFromReader = function(msg, reade
       reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
       msg.setInput(value);
       break;
+    case 2:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setRecurse(value);
+      break;
     default:
       reader.skipField();
       break;
@@ -3498,6 +5191,13 @@ proto.ExecutionTerminatedEvent.serializeBinaryToWriter = function(message, write
       1,
       f,
       google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getRecurse();
+  if (f) {
+    writer.writeBool(
+      2,
+      f
     );
   }
 };
@@ -3540,6 +5240,24 @@ proto.ExecutionTerminatedEvent.prototype.hasInput = function() {
 };
 
 
+/**
+ * optional bool recurse = 2;
+ * @return {boolean}
+ */
+proto.ExecutionTerminatedEvent.prototype.getRecurse = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 2, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.ExecutionTerminatedEvent} returns this
+ */
+proto.ExecutionTerminatedEvent.prototype.setRecurse = function(value) {
+  return jspb.Message.setProto3BooleanField(this, 2, value);
+};
+
+
 
 
 
@@ -3574,7 +5292,9 @@ proto.TaskScheduledEvent.toObject = function(includeInstance, msg) {
   var f, obj = {
     name: jspb.Message.getFieldWithDefault(msg, 1, ""),
     version: (f = msg.getVersion()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
-    input: (f = msg.getInput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f)
+    input: (f = msg.getInput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    parenttracecontext: (f = msg.getParenttracecontext()) && proto.TraceContext.toObject(includeInstance, f),
+    tagsMap: (f = msg.getTagsMap()) ? f.toObject(includeInstance, undefined) : []
   };
 
   if (includeInstance) {
@@ -3624,6 +5344,17 @@ proto.TaskScheduledEvent.deserializeBinaryFromReader = function(msg, reader) {
       var value = new google_protobuf_wrappers_pb.StringValue;
       reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
       msg.setInput(value);
+      break;
+    case 4:
+      var value = new proto.TraceContext;
+      reader.readMessage(value,proto.TraceContext.deserializeBinaryFromReader);
+      msg.setParenttracecontext(value);
+      break;
+    case 5:
+      var value = msg.getTagsMap();
+      reader.readMessage(value, function(message, reader) {
+        jspb.Map.deserializeBinary(message, reader, jspb.BinaryReader.prototype.readString, jspb.BinaryReader.prototype.readString, null, "", "");
+         });
       break;
     default:
       reader.skipField();
@@ -3676,6 +5407,18 @@ proto.TaskScheduledEvent.serializeBinaryToWriter = function(message, writer) {
       f,
       google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
     );
+  }
+  f = message.getParenttracecontext();
+  if (f != null) {
+    writer.writeMessage(
+      4,
+      f,
+      proto.TraceContext.serializeBinaryToWriter
+    );
+  }
+  f = message.getTagsMap(true);
+  if (f && f.getLength() > 0) {
+    f.serializeBinary(5, writer, jspb.BinaryWriter.prototype.writeString, jspb.BinaryWriter.prototype.writeString);
   }
 };
 
@@ -3770,6 +5513,65 @@ proto.TaskScheduledEvent.prototype.clearInput = function() {
 proto.TaskScheduledEvent.prototype.hasInput = function() {
   return jspb.Message.getField(this, 3) != null;
 };
+
+
+/**
+ * optional TraceContext parentTraceContext = 4;
+ * @return {?proto.TraceContext}
+ */
+proto.TaskScheduledEvent.prototype.getParenttracecontext = function() {
+  return /** @type{?proto.TraceContext} */ (
+    jspb.Message.getWrapperField(this, proto.TraceContext, 4));
+};
+
+
+/**
+ * @param {?proto.TraceContext|undefined} value
+ * @return {!proto.TaskScheduledEvent} returns this
+*/
+proto.TaskScheduledEvent.prototype.setParenttracecontext = function(value) {
+  return jspb.Message.setWrapperField(this, 4, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.TaskScheduledEvent} returns this
+ */
+proto.TaskScheduledEvent.prototype.clearParenttracecontext = function() {
+  return this.setParenttracecontext(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.TaskScheduledEvent.prototype.hasParenttracecontext = function() {
+  return jspb.Message.getField(this, 4) != null;
+};
+
+
+/**
+ * map<string, string> tags = 5;
+ * @param {boolean=} opt_noLazyCreate Do not create the map if
+ * empty, instead returning `undefined`
+ * @return {!jspb.Map<string,string>}
+ */
+proto.TaskScheduledEvent.prototype.getTagsMap = function(opt_noLazyCreate) {
+  return /** @type {!jspb.Map<string,string>} */ (
+      jspb.Message.getMapField(this, 5, opt_noLazyCreate,
+      null));
+};
+
+
+/**
+ * Clears values from the map. The map will be non-null.
+ * @return {!proto.TaskScheduledEvent} returns this
+ */
+proto.TaskScheduledEvent.prototype.clearTagsMap = function() {
+  this.getTagsMap().clear();
+  return this;};
 
 
 
@@ -4169,7 +5971,9 @@ proto.SubOrchestrationInstanceCreatedEvent.toObject = function(includeInstance, 
     instanceid: jspb.Message.getFieldWithDefault(msg, 1, ""),
     name: jspb.Message.getFieldWithDefault(msg, 2, ""),
     version: (f = msg.getVersion()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
-    input: (f = msg.getInput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f)
+    input: (f = msg.getInput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    parenttracecontext: (f = msg.getParenttracecontext()) && proto.TraceContext.toObject(includeInstance, f),
+    tagsMap: (f = msg.getTagsMap()) ? f.toObject(includeInstance, undefined) : []
   };
 
   if (includeInstance) {
@@ -4223,6 +6027,17 @@ proto.SubOrchestrationInstanceCreatedEvent.deserializeBinaryFromReader = functio
       var value = new google_protobuf_wrappers_pb.StringValue;
       reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
       msg.setInput(value);
+      break;
+    case 5:
+      var value = new proto.TraceContext;
+      reader.readMessage(value,proto.TraceContext.deserializeBinaryFromReader);
+      msg.setParenttracecontext(value);
+      break;
+    case 6:
+      var value = msg.getTagsMap();
+      reader.readMessage(value, function(message, reader) {
+        jspb.Map.deserializeBinary(message, reader, jspb.BinaryReader.prototype.readString, jspb.BinaryReader.prototype.readString, null, "", "");
+         });
       break;
     default:
       reader.skipField();
@@ -4282,6 +6097,18 @@ proto.SubOrchestrationInstanceCreatedEvent.serializeBinaryToWriter = function(me
       f,
       google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
     );
+  }
+  f = message.getParenttracecontext();
+  if (f != null) {
+    writer.writeMessage(
+      5,
+      f,
+      proto.TraceContext.serializeBinaryToWriter
+    );
+  }
+  f = message.getTagsMap(true);
+  if (f && f.getLength() > 0) {
+    f.serializeBinary(6, writer, jspb.BinaryWriter.prototype.writeString, jspb.BinaryWriter.prototype.writeString);
   }
 };
 
@@ -4394,6 +6221,65 @@ proto.SubOrchestrationInstanceCreatedEvent.prototype.clearInput = function() {
 proto.SubOrchestrationInstanceCreatedEvent.prototype.hasInput = function() {
   return jspb.Message.getField(this, 4) != null;
 };
+
+
+/**
+ * optional TraceContext parentTraceContext = 5;
+ * @return {?proto.TraceContext}
+ */
+proto.SubOrchestrationInstanceCreatedEvent.prototype.getParenttracecontext = function() {
+  return /** @type{?proto.TraceContext} */ (
+    jspb.Message.getWrapperField(this, proto.TraceContext, 5));
+};
+
+
+/**
+ * @param {?proto.TraceContext|undefined} value
+ * @return {!proto.SubOrchestrationInstanceCreatedEvent} returns this
+*/
+proto.SubOrchestrationInstanceCreatedEvent.prototype.setParenttracecontext = function(value) {
+  return jspb.Message.setWrapperField(this, 5, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.SubOrchestrationInstanceCreatedEvent} returns this
+ */
+proto.SubOrchestrationInstanceCreatedEvent.prototype.clearParenttracecontext = function() {
+  return this.setParenttracecontext(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.SubOrchestrationInstanceCreatedEvent.prototype.hasParenttracecontext = function() {
+  return jspb.Message.getField(this, 5) != null;
+};
+
+
+/**
+ * map<string, string> tags = 6;
+ * @param {boolean=} opt_noLazyCreate Do not create the map if
+ * empty, instead returning `undefined`
+ * @return {!jspb.Map<string,string>}
+ */
+proto.SubOrchestrationInstanceCreatedEvent.prototype.getTagsMap = function(opt_noLazyCreate) {
+  return /** @type {!jspb.Map<string,string>} */ (
+      jspb.Message.getMapField(this, 6, opt_noLazyCreate,
+      null));
+};
+
+
+/**
+ * Clears values from the map. The map will be non-null.
+ * @return {!proto.SubOrchestrationInstanceCreatedEvent} returns this
+ */
+proto.SubOrchestrationInstanceCreatedEvent.prototype.clearTagsMap = function() {
+  this.getTagsMap().clear();
+  return this;};
 
 
 
@@ -5716,7 +7602,7 @@ proto.GenericEvent.prototype.toObject = function(opt_includeInstance) {
  */
 proto.GenericEvent.toObject = function(includeInstance, msg) {
   var f, obj = {
-    data: jspb.Message.getFieldWithDefault(msg, 1, "")
+    data: (f = msg.getData()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -5754,7 +7640,8 @@ proto.GenericEvent.deserializeBinaryFromReader = function(msg, reader) {
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readString());
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
       msg.setData(value);
       break;
     default:
@@ -5787,30 +7674,50 @@ proto.GenericEvent.prototype.serializeBinary = function() {
 proto.GenericEvent.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
   f = message.getData();
-  if (f.length > 0) {
-    writer.writeString(
+  if (f != null) {
+    writer.writeMessage(
       1,
-      f
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
     );
   }
 };
 
 
 /**
- * optional string data = 1;
- * @return {string}
+ * optional google.protobuf.StringValue data = 1;
+ * @return {?proto.google.protobuf.StringValue}
  */
 proto.GenericEvent.prototype.getData = function() {
-  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 1));
 };
 
 
 /**
- * @param {string} value
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.GenericEvent} returns this
+*/
+proto.GenericEvent.prototype.setData = function(value) {
+  return jspb.Message.setWrapperField(this, 1, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
  * @return {!proto.GenericEvent} returns this
  */
-proto.GenericEvent.prototype.setData = function(value) {
-  return jspb.Message.setProto3StringField(this, 1, value);
+proto.GenericEvent.prototype.clearData = function() {
+  return this.setData(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.GenericEvent.prototype.hasData = function() {
+  return jspb.Message.getField(this, 1) != null;
 };
 
 
@@ -6419,6 +8326,2266 @@ proto.ExecutionResumedEvent.prototype.hasInput = function() {
 
 
 
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.EntityOperationSignaledEvent.prototype.toObject = function(opt_includeInstance) {
+  return proto.EntityOperationSignaledEvent.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.EntityOperationSignaledEvent} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityOperationSignaledEvent.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    requestid: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    operation: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    scheduledtime: (f = msg.getScheduledtime()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f),
+    input: (f = msg.getInput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    targetinstanceid: (f = msg.getTargetinstanceid()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.EntityOperationSignaledEvent}
+ */
+proto.EntityOperationSignaledEvent.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.EntityOperationSignaledEvent;
+  return proto.EntityOperationSignaledEvent.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.EntityOperationSignaledEvent} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.EntityOperationSignaledEvent}
+ */
+proto.EntityOperationSignaledEvent.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setRequestid(value);
+      break;
+    case 2:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setOperation(value);
+      break;
+    case 3:
+      var value = new google_protobuf_timestamp_pb.Timestamp;
+      reader.readMessage(value,google_protobuf_timestamp_pb.Timestamp.deserializeBinaryFromReader);
+      msg.setScheduledtime(value);
+      break;
+    case 4:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setInput(value);
+      break;
+    case 5:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setTargetinstanceid(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.EntityOperationSignaledEvent.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.EntityOperationSignaledEvent.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.EntityOperationSignaledEvent} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityOperationSignaledEvent.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getRequestid();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+  f = message.getOperation();
+  if (f.length > 0) {
+    writer.writeString(
+      2,
+      f
+    );
+  }
+  f = message.getScheduledtime();
+  if (f != null) {
+    writer.writeMessage(
+      3,
+      f,
+      google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
+    );
+  }
+  f = message.getInput();
+  if (f != null) {
+    writer.writeMessage(
+      4,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getTargetinstanceid();
+  if (f != null) {
+    writer.writeMessage(
+      5,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional string requestId = 1;
+ * @return {string}
+ */
+proto.EntityOperationSignaledEvent.prototype.getRequestid = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.EntityOperationSignaledEvent} returns this
+ */
+proto.EntityOperationSignaledEvent.prototype.setRequestid = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+/**
+ * optional string operation = 2;
+ * @return {string}
+ */
+proto.EntityOperationSignaledEvent.prototype.getOperation = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 2, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.EntityOperationSignaledEvent} returns this
+ */
+proto.EntityOperationSignaledEvent.prototype.setOperation = function(value) {
+  return jspb.Message.setProto3StringField(this, 2, value);
+};
+
+
+/**
+ * optional google.protobuf.Timestamp scheduledTime = 3;
+ * @return {?proto.google.protobuf.Timestamp}
+ */
+proto.EntityOperationSignaledEvent.prototype.getScheduledtime = function() {
+  return /** @type{?proto.google.protobuf.Timestamp} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_timestamp_pb.Timestamp, 3));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Timestamp|undefined} value
+ * @return {!proto.EntityOperationSignaledEvent} returns this
+*/
+proto.EntityOperationSignaledEvent.prototype.setScheduledtime = function(value) {
+  return jspb.Message.setWrapperField(this, 3, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityOperationSignaledEvent} returns this
+ */
+proto.EntityOperationSignaledEvent.prototype.clearScheduledtime = function() {
+  return this.setScheduledtime(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityOperationSignaledEvent.prototype.hasScheduledtime = function() {
+  return jspb.Message.getField(this, 3) != null;
+};
+
+
+/**
+ * optional google.protobuf.StringValue input = 4;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.EntityOperationSignaledEvent.prototype.getInput = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 4));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.EntityOperationSignaledEvent} returns this
+*/
+proto.EntityOperationSignaledEvent.prototype.setInput = function(value) {
+  return jspb.Message.setWrapperField(this, 4, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityOperationSignaledEvent} returns this
+ */
+proto.EntityOperationSignaledEvent.prototype.clearInput = function() {
+  return this.setInput(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityOperationSignaledEvent.prototype.hasInput = function() {
+  return jspb.Message.getField(this, 4) != null;
+};
+
+
+/**
+ * optional google.protobuf.StringValue targetInstanceId = 5;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.EntityOperationSignaledEvent.prototype.getTargetinstanceid = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 5));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.EntityOperationSignaledEvent} returns this
+*/
+proto.EntityOperationSignaledEvent.prototype.setTargetinstanceid = function(value) {
+  return jspb.Message.setWrapperField(this, 5, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityOperationSignaledEvent} returns this
+ */
+proto.EntityOperationSignaledEvent.prototype.clearTargetinstanceid = function() {
+  return this.setTargetinstanceid(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityOperationSignaledEvent.prototype.hasTargetinstanceid = function() {
+  return jspb.Message.getField(this, 5) != null;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.EntityOperationCalledEvent.prototype.toObject = function(opt_includeInstance) {
+  return proto.EntityOperationCalledEvent.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.EntityOperationCalledEvent} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityOperationCalledEvent.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    requestid: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    operation: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    scheduledtime: (f = msg.getScheduledtime()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f),
+    input: (f = msg.getInput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    parentinstanceid: (f = msg.getParentinstanceid()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    parentexecutionid: (f = msg.getParentexecutionid()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    targetinstanceid: (f = msg.getTargetinstanceid()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.EntityOperationCalledEvent}
+ */
+proto.EntityOperationCalledEvent.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.EntityOperationCalledEvent;
+  return proto.EntityOperationCalledEvent.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.EntityOperationCalledEvent} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.EntityOperationCalledEvent}
+ */
+proto.EntityOperationCalledEvent.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setRequestid(value);
+      break;
+    case 2:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setOperation(value);
+      break;
+    case 3:
+      var value = new google_protobuf_timestamp_pb.Timestamp;
+      reader.readMessage(value,google_protobuf_timestamp_pb.Timestamp.deserializeBinaryFromReader);
+      msg.setScheduledtime(value);
+      break;
+    case 4:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setInput(value);
+      break;
+    case 5:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setParentinstanceid(value);
+      break;
+    case 6:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setParentexecutionid(value);
+      break;
+    case 7:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setTargetinstanceid(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.EntityOperationCalledEvent.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.EntityOperationCalledEvent.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.EntityOperationCalledEvent} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityOperationCalledEvent.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getRequestid();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+  f = message.getOperation();
+  if (f.length > 0) {
+    writer.writeString(
+      2,
+      f
+    );
+  }
+  f = message.getScheduledtime();
+  if (f != null) {
+    writer.writeMessage(
+      3,
+      f,
+      google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
+    );
+  }
+  f = message.getInput();
+  if (f != null) {
+    writer.writeMessage(
+      4,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getParentinstanceid();
+  if (f != null) {
+    writer.writeMessage(
+      5,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getParentexecutionid();
+  if (f != null) {
+    writer.writeMessage(
+      6,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getTargetinstanceid();
+  if (f != null) {
+    writer.writeMessage(
+      7,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional string requestId = 1;
+ * @return {string}
+ */
+proto.EntityOperationCalledEvent.prototype.getRequestid = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.EntityOperationCalledEvent} returns this
+ */
+proto.EntityOperationCalledEvent.prototype.setRequestid = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+/**
+ * optional string operation = 2;
+ * @return {string}
+ */
+proto.EntityOperationCalledEvent.prototype.getOperation = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 2, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.EntityOperationCalledEvent} returns this
+ */
+proto.EntityOperationCalledEvent.prototype.setOperation = function(value) {
+  return jspb.Message.setProto3StringField(this, 2, value);
+};
+
+
+/**
+ * optional google.protobuf.Timestamp scheduledTime = 3;
+ * @return {?proto.google.protobuf.Timestamp}
+ */
+proto.EntityOperationCalledEvent.prototype.getScheduledtime = function() {
+  return /** @type{?proto.google.protobuf.Timestamp} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_timestamp_pb.Timestamp, 3));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Timestamp|undefined} value
+ * @return {!proto.EntityOperationCalledEvent} returns this
+*/
+proto.EntityOperationCalledEvent.prototype.setScheduledtime = function(value) {
+  return jspb.Message.setWrapperField(this, 3, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityOperationCalledEvent} returns this
+ */
+proto.EntityOperationCalledEvent.prototype.clearScheduledtime = function() {
+  return this.setScheduledtime(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityOperationCalledEvent.prototype.hasScheduledtime = function() {
+  return jspb.Message.getField(this, 3) != null;
+};
+
+
+/**
+ * optional google.protobuf.StringValue input = 4;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.EntityOperationCalledEvent.prototype.getInput = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 4));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.EntityOperationCalledEvent} returns this
+*/
+proto.EntityOperationCalledEvent.prototype.setInput = function(value) {
+  return jspb.Message.setWrapperField(this, 4, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityOperationCalledEvent} returns this
+ */
+proto.EntityOperationCalledEvent.prototype.clearInput = function() {
+  return this.setInput(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityOperationCalledEvent.prototype.hasInput = function() {
+  return jspb.Message.getField(this, 4) != null;
+};
+
+
+/**
+ * optional google.protobuf.StringValue parentInstanceId = 5;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.EntityOperationCalledEvent.prototype.getParentinstanceid = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 5));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.EntityOperationCalledEvent} returns this
+*/
+proto.EntityOperationCalledEvent.prototype.setParentinstanceid = function(value) {
+  return jspb.Message.setWrapperField(this, 5, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityOperationCalledEvent} returns this
+ */
+proto.EntityOperationCalledEvent.prototype.clearParentinstanceid = function() {
+  return this.setParentinstanceid(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityOperationCalledEvent.prototype.hasParentinstanceid = function() {
+  return jspb.Message.getField(this, 5) != null;
+};
+
+
+/**
+ * optional google.protobuf.StringValue parentExecutionId = 6;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.EntityOperationCalledEvent.prototype.getParentexecutionid = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 6));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.EntityOperationCalledEvent} returns this
+*/
+proto.EntityOperationCalledEvent.prototype.setParentexecutionid = function(value) {
+  return jspb.Message.setWrapperField(this, 6, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityOperationCalledEvent} returns this
+ */
+proto.EntityOperationCalledEvent.prototype.clearParentexecutionid = function() {
+  return this.setParentexecutionid(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityOperationCalledEvent.prototype.hasParentexecutionid = function() {
+  return jspb.Message.getField(this, 6) != null;
+};
+
+
+/**
+ * optional google.protobuf.StringValue targetInstanceId = 7;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.EntityOperationCalledEvent.prototype.getTargetinstanceid = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 7));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.EntityOperationCalledEvent} returns this
+*/
+proto.EntityOperationCalledEvent.prototype.setTargetinstanceid = function(value) {
+  return jspb.Message.setWrapperField(this, 7, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityOperationCalledEvent} returns this
+ */
+proto.EntityOperationCalledEvent.prototype.clearTargetinstanceid = function() {
+  return this.setTargetinstanceid(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityOperationCalledEvent.prototype.hasTargetinstanceid = function() {
+  return jspb.Message.getField(this, 7) != null;
+};
+
+
+
+/**
+ * List of repeated fields within this message type.
+ * @private {!Array<number>}
+ * @const
+ */
+proto.EntityLockRequestedEvent.repeatedFields_ = [2];
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.EntityLockRequestedEvent.prototype.toObject = function(opt_includeInstance) {
+  return proto.EntityLockRequestedEvent.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.EntityLockRequestedEvent} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityLockRequestedEvent.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    criticalsectionid: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    locksetList: (f = jspb.Message.getRepeatedField(msg, 2)) == null ? undefined : f,
+    position: jspb.Message.getFieldWithDefault(msg, 3, 0),
+    parentinstanceid: (f = msg.getParentinstanceid()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.EntityLockRequestedEvent}
+ */
+proto.EntityLockRequestedEvent.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.EntityLockRequestedEvent;
+  return proto.EntityLockRequestedEvent.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.EntityLockRequestedEvent} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.EntityLockRequestedEvent}
+ */
+proto.EntityLockRequestedEvent.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setCriticalsectionid(value);
+      break;
+    case 2:
+      var value = /** @type {string} */ (reader.readString());
+      msg.addLockset(value);
+      break;
+    case 3:
+      var value = /** @type {number} */ (reader.readInt32());
+      msg.setPosition(value);
+      break;
+    case 4:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setParentinstanceid(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.EntityLockRequestedEvent.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.EntityLockRequestedEvent.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.EntityLockRequestedEvent} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityLockRequestedEvent.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getCriticalsectionid();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+  f = message.getLocksetList();
+  if (f.length > 0) {
+    writer.writeRepeatedString(
+      2,
+      f
+    );
+  }
+  f = message.getPosition();
+  if (f !== 0) {
+    writer.writeInt32(
+      3,
+      f
+    );
+  }
+  f = message.getParentinstanceid();
+  if (f != null) {
+    writer.writeMessage(
+      4,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional string criticalSectionId = 1;
+ * @return {string}
+ */
+proto.EntityLockRequestedEvent.prototype.getCriticalsectionid = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.EntityLockRequestedEvent} returns this
+ */
+proto.EntityLockRequestedEvent.prototype.setCriticalsectionid = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+/**
+ * repeated string lockSet = 2;
+ * @return {!Array<string>}
+ */
+proto.EntityLockRequestedEvent.prototype.getLocksetList = function() {
+  return /** @type {!Array<string>} */ (jspb.Message.getRepeatedField(this, 2));
+};
+
+
+/**
+ * @param {!Array<string>} value
+ * @return {!proto.EntityLockRequestedEvent} returns this
+ */
+proto.EntityLockRequestedEvent.prototype.setLocksetList = function(value) {
+  return jspb.Message.setField(this, 2, value || []);
+};
+
+
+/**
+ * @param {string} value
+ * @param {number=} opt_index
+ * @return {!proto.EntityLockRequestedEvent} returns this
+ */
+proto.EntityLockRequestedEvent.prototype.addLockset = function(value, opt_index) {
+  return jspb.Message.addToRepeatedField(this, 2, value, opt_index);
+};
+
+
+/**
+ * Clears the list making it empty but non-null.
+ * @return {!proto.EntityLockRequestedEvent} returns this
+ */
+proto.EntityLockRequestedEvent.prototype.clearLocksetList = function() {
+  return this.setLocksetList([]);
+};
+
+
+/**
+ * optional int32 position = 3;
+ * @return {number}
+ */
+proto.EntityLockRequestedEvent.prototype.getPosition = function() {
+  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 3, 0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.EntityLockRequestedEvent} returns this
+ */
+proto.EntityLockRequestedEvent.prototype.setPosition = function(value) {
+  return jspb.Message.setProto3IntField(this, 3, value);
+};
+
+
+/**
+ * optional google.protobuf.StringValue parentInstanceId = 4;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.EntityLockRequestedEvent.prototype.getParentinstanceid = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 4));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.EntityLockRequestedEvent} returns this
+*/
+proto.EntityLockRequestedEvent.prototype.setParentinstanceid = function(value) {
+  return jspb.Message.setWrapperField(this, 4, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityLockRequestedEvent} returns this
+ */
+proto.EntityLockRequestedEvent.prototype.clearParentinstanceid = function() {
+  return this.setParentinstanceid(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityLockRequestedEvent.prototype.hasParentinstanceid = function() {
+  return jspb.Message.getField(this, 4) != null;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.EntityOperationCompletedEvent.prototype.toObject = function(opt_includeInstance) {
+  return proto.EntityOperationCompletedEvent.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.EntityOperationCompletedEvent} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityOperationCompletedEvent.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    requestid: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    output: (f = msg.getOutput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.EntityOperationCompletedEvent}
+ */
+proto.EntityOperationCompletedEvent.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.EntityOperationCompletedEvent;
+  return proto.EntityOperationCompletedEvent.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.EntityOperationCompletedEvent} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.EntityOperationCompletedEvent}
+ */
+proto.EntityOperationCompletedEvent.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setRequestid(value);
+      break;
+    case 2:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setOutput(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.EntityOperationCompletedEvent.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.EntityOperationCompletedEvent.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.EntityOperationCompletedEvent} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityOperationCompletedEvent.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getRequestid();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+  f = message.getOutput();
+  if (f != null) {
+    writer.writeMessage(
+      2,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional string requestId = 1;
+ * @return {string}
+ */
+proto.EntityOperationCompletedEvent.prototype.getRequestid = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.EntityOperationCompletedEvent} returns this
+ */
+proto.EntityOperationCompletedEvent.prototype.setRequestid = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+/**
+ * optional google.protobuf.StringValue output = 2;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.EntityOperationCompletedEvent.prototype.getOutput = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 2));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.EntityOperationCompletedEvent} returns this
+*/
+proto.EntityOperationCompletedEvent.prototype.setOutput = function(value) {
+  return jspb.Message.setWrapperField(this, 2, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityOperationCompletedEvent} returns this
+ */
+proto.EntityOperationCompletedEvent.prototype.clearOutput = function() {
+  return this.setOutput(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityOperationCompletedEvent.prototype.hasOutput = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.EntityOperationFailedEvent.prototype.toObject = function(opt_includeInstance) {
+  return proto.EntityOperationFailedEvent.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.EntityOperationFailedEvent} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityOperationFailedEvent.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    requestid: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    failuredetails: (f = msg.getFailuredetails()) && proto.TaskFailureDetails.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.EntityOperationFailedEvent}
+ */
+proto.EntityOperationFailedEvent.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.EntityOperationFailedEvent;
+  return proto.EntityOperationFailedEvent.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.EntityOperationFailedEvent} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.EntityOperationFailedEvent}
+ */
+proto.EntityOperationFailedEvent.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setRequestid(value);
+      break;
+    case 2:
+      var value = new proto.TaskFailureDetails;
+      reader.readMessage(value,proto.TaskFailureDetails.deserializeBinaryFromReader);
+      msg.setFailuredetails(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.EntityOperationFailedEvent.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.EntityOperationFailedEvent.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.EntityOperationFailedEvent} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityOperationFailedEvent.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getRequestid();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+  f = message.getFailuredetails();
+  if (f != null) {
+    writer.writeMessage(
+      2,
+      f,
+      proto.TaskFailureDetails.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional string requestId = 1;
+ * @return {string}
+ */
+proto.EntityOperationFailedEvent.prototype.getRequestid = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.EntityOperationFailedEvent} returns this
+ */
+proto.EntityOperationFailedEvent.prototype.setRequestid = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+/**
+ * optional TaskFailureDetails failureDetails = 2;
+ * @return {?proto.TaskFailureDetails}
+ */
+proto.EntityOperationFailedEvent.prototype.getFailuredetails = function() {
+  return /** @type{?proto.TaskFailureDetails} */ (
+    jspb.Message.getWrapperField(this, proto.TaskFailureDetails, 2));
+};
+
+
+/**
+ * @param {?proto.TaskFailureDetails|undefined} value
+ * @return {!proto.EntityOperationFailedEvent} returns this
+*/
+proto.EntityOperationFailedEvent.prototype.setFailuredetails = function(value) {
+  return jspb.Message.setWrapperField(this, 2, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityOperationFailedEvent} returns this
+ */
+proto.EntityOperationFailedEvent.prototype.clearFailuredetails = function() {
+  return this.setFailuredetails(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityOperationFailedEvent.prototype.hasFailuredetails = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.EntityUnlockSentEvent.prototype.toObject = function(opt_includeInstance) {
+  return proto.EntityUnlockSentEvent.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.EntityUnlockSentEvent} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityUnlockSentEvent.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    criticalsectionid: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    parentinstanceid: (f = msg.getParentinstanceid()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    targetinstanceid: (f = msg.getTargetinstanceid()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.EntityUnlockSentEvent}
+ */
+proto.EntityUnlockSentEvent.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.EntityUnlockSentEvent;
+  return proto.EntityUnlockSentEvent.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.EntityUnlockSentEvent} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.EntityUnlockSentEvent}
+ */
+proto.EntityUnlockSentEvent.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setCriticalsectionid(value);
+      break;
+    case 2:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setParentinstanceid(value);
+      break;
+    case 3:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setTargetinstanceid(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.EntityUnlockSentEvent.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.EntityUnlockSentEvent.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.EntityUnlockSentEvent} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityUnlockSentEvent.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getCriticalsectionid();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+  f = message.getParentinstanceid();
+  if (f != null) {
+    writer.writeMessage(
+      2,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getTargetinstanceid();
+  if (f != null) {
+    writer.writeMessage(
+      3,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional string criticalSectionId = 1;
+ * @return {string}
+ */
+proto.EntityUnlockSentEvent.prototype.getCriticalsectionid = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.EntityUnlockSentEvent} returns this
+ */
+proto.EntityUnlockSentEvent.prototype.setCriticalsectionid = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+/**
+ * optional google.protobuf.StringValue parentInstanceId = 2;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.EntityUnlockSentEvent.prototype.getParentinstanceid = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 2));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.EntityUnlockSentEvent} returns this
+*/
+proto.EntityUnlockSentEvent.prototype.setParentinstanceid = function(value) {
+  return jspb.Message.setWrapperField(this, 2, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityUnlockSentEvent} returns this
+ */
+proto.EntityUnlockSentEvent.prototype.clearParentinstanceid = function() {
+  return this.setParentinstanceid(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityUnlockSentEvent.prototype.hasParentinstanceid = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+/**
+ * optional google.protobuf.StringValue targetInstanceId = 3;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.EntityUnlockSentEvent.prototype.getTargetinstanceid = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 3));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.EntityUnlockSentEvent} returns this
+*/
+proto.EntityUnlockSentEvent.prototype.setTargetinstanceid = function(value) {
+  return jspb.Message.setWrapperField(this, 3, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityUnlockSentEvent} returns this
+ */
+proto.EntityUnlockSentEvent.prototype.clearTargetinstanceid = function() {
+  return this.setTargetinstanceid(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityUnlockSentEvent.prototype.hasTargetinstanceid = function() {
+  return jspb.Message.getField(this, 3) != null;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.EntityLockGrantedEvent.prototype.toObject = function(opt_includeInstance) {
+  return proto.EntityLockGrantedEvent.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.EntityLockGrantedEvent} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityLockGrantedEvent.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    criticalsectionid: jspb.Message.getFieldWithDefault(msg, 1, "")
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.EntityLockGrantedEvent}
+ */
+proto.EntityLockGrantedEvent.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.EntityLockGrantedEvent;
+  return proto.EntityLockGrantedEvent.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.EntityLockGrantedEvent} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.EntityLockGrantedEvent}
+ */
+proto.EntityLockGrantedEvent.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setCriticalsectionid(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.EntityLockGrantedEvent.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.EntityLockGrantedEvent.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.EntityLockGrantedEvent} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityLockGrantedEvent.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getCriticalsectionid();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+};
+
+
+/**
+ * optional string criticalSectionId = 1;
+ * @return {string}
+ */
+proto.EntityLockGrantedEvent.prototype.getCriticalsectionid = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.EntityLockGrantedEvent} returns this
+ */
+proto.EntityLockGrantedEvent.prototype.setCriticalsectionid = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.ExecutionRewoundEvent.prototype.toObject = function(opt_includeInstance) {
+  return proto.ExecutionRewoundEvent.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.ExecutionRewoundEvent} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.ExecutionRewoundEvent.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    reason: (f = msg.getReason()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    parentexecutionid: (f = msg.getParentexecutionid()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    instanceid: (f = msg.getInstanceid()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    parenttracecontext: (f = msg.getParenttracecontext()) && proto.TraceContext.toObject(includeInstance, f),
+    name: (f = msg.getName()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    version: (f = msg.getVersion()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    input: (f = msg.getInput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    parentinstance: (f = msg.getParentinstance()) && proto.ParentInstanceInfo.toObject(includeInstance, f),
+    tagsMap: (f = msg.getTagsMap()) ? f.toObject(includeInstance, undefined) : []
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.ExecutionRewoundEvent}
+ */
+proto.ExecutionRewoundEvent.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.ExecutionRewoundEvent;
+  return proto.ExecutionRewoundEvent.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.ExecutionRewoundEvent} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.ExecutionRewoundEvent}
+ */
+proto.ExecutionRewoundEvent.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setReason(value);
+      break;
+    case 2:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setParentexecutionid(value);
+      break;
+    case 3:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setInstanceid(value);
+      break;
+    case 4:
+      var value = new proto.TraceContext;
+      reader.readMessage(value,proto.TraceContext.deserializeBinaryFromReader);
+      msg.setParenttracecontext(value);
+      break;
+    case 5:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setName(value);
+      break;
+    case 6:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setVersion(value);
+      break;
+    case 7:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setInput(value);
+      break;
+    case 8:
+      var value = new proto.ParentInstanceInfo;
+      reader.readMessage(value,proto.ParentInstanceInfo.deserializeBinaryFromReader);
+      msg.setParentinstance(value);
+      break;
+    case 9:
+      var value = msg.getTagsMap();
+      reader.readMessage(value, function(message, reader) {
+        jspb.Map.deserializeBinary(message, reader, jspb.BinaryReader.prototype.readString, jspb.BinaryReader.prototype.readString, null, "", "");
+         });
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.ExecutionRewoundEvent.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.ExecutionRewoundEvent.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.ExecutionRewoundEvent} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.ExecutionRewoundEvent.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getReason();
+  if (f != null) {
+    writer.writeMessage(
+      1,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getParentexecutionid();
+  if (f != null) {
+    writer.writeMessage(
+      2,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getInstanceid();
+  if (f != null) {
+    writer.writeMessage(
+      3,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getParenttracecontext();
+  if (f != null) {
+    writer.writeMessage(
+      4,
+      f,
+      proto.TraceContext.serializeBinaryToWriter
+    );
+  }
+  f = message.getName();
+  if (f != null) {
+    writer.writeMessage(
+      5,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getVersion();
+  if (f != null) {
+    writer.writeMessage(
+      6,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getInput();
+  if (f != null) {
+    writer.writeMessage(
+      7,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getParentinstance();
+  if (f != null) {
+    writer.writeMessage(
+      8,
+      f,
+      proto.ParentInstanceInfo.serializeBinaryToWriter
+    );
+  }
+  f = message.getTagsMap(true);
+  if (f && f.getLength() > 0) {
+    f.serializeBinary(9, writer, jspb.BinaryWriter.prototype.writeString, jspb.BinaryWriter.prototype.writeString);
+  }
+};
+
+
+/**
+ * optional google.protobuf.StringValue reason = 1;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.ExecutionRewoundEvent.prototype.getReason = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 1));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.ExecutionRewoundEvent} returns this
+*/
+proto.ExecutionRewoundEvent.prototype.setReason = function(value) {
+  return jspb.Message.setWrapperField(this, 1, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.ExecutionRewoundEvent} returns this
+ */
+proto.ExecutionRewoundEvent.prototype.clearReason = function() {
+  return this.setReason(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.ExecutionRewoundEvent.prototype.hasReason = function() {
+  return jspb.Message.getField(this, 1) != null;
+};
+
+
+/**
+ * optional google.protobuf.StringValue parentExecutionId = 2;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.ExecutionRewoundEvent.prototype.getParentexecutionid = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 2));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.ExecutionRewoundEvent} returns this
+*/
+proto.ExecutionRewoundEvent.prototype.setParentexecutionid = function(value) {
+  return jspb.Message.setWrapperField(this, 2, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.ExecutionRewoundEvent} returns this
+ */
+proto.ExecutionRewoundEvent.prototype.clearParentexecutionid = function() {
+  return this.setParentexecutionid(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.ExecutionRewoundEvent.prototype.hasParentexecutionid = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+/**
+ * optional google.protobuf.StringValue instanceId = 3;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.ExecutionRewoundEvent.prototype.getInstanceid = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 3));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.ExecutionRewoundEvent} returns this
+*/
+proto.ExecutionRewoundEvent.prototype.setInstanceid = function(value) {
+  return jspb.Message.setWrapperField(this, 3, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.ExecutionRewoundEvent} returns this
+ */
+proto.ExecutionRewoundEvent.prototype.clearInstanceid = function() {
+  return this.setInstanceid(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.ExecutionRewoundEvent.prototype.hasInstanceid = function() {
+  return jspb.Message.getField(this, 3) != null;
+};
+
+
+/**
+ * optional TraceContext parentTraceContext = 4;
+ * @return {?proto.TraceContext}
+ */
+proto.ExecutionRewoundEvent.prototype.getParenttracecontext = function() {
+  return /** @type{?proto.TraceContext} */ (
+    jspb.Message.getWrapperField(this, proto.TraceContext, 4));
+};
+
+
+/**
+ * @param {?proto.TraceContext|undefined} value
+ * @return {!proto.ExecutionRewoundEvent} returns this
+*/
+proto.ExecutionRewoundEvent.prototype.setParenttracecontext = function(value) {
+  return jspb.Message.setWrapperField(this, 4, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.ExecutionRewoundEvent} returns this
+ */
+proto.ExecutionRewoundEvent.prototype.clearParenttracecontext = function() {
+  return this.setParenttracecontext(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.ExecutionRewoundEvent.prototype.hasParenttracecontext = function() {
+  return jspb.Message.getField(this, 4) != null;
+};
+
+
+/**
+ * optional google.protobuf.StringValue name = 5;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.ExecutionRewoundEvent.prototype.getName = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 5));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.ExecutionRewoundEvent} returns this
+*/
+proto.ExecutionRewoundEvent.prototype.setName = function(value) {
+  return jspb.Message.setWrapperField(this, 5, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.ExecutionRewoundEvent} returns this
+ */
+proto.ExecutionRewoundEvent.prototype.clearName = function() {
+  return this.setName(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.ExecutionRewoundEvent.prototype.hasName = function() {
+  return jspb.Message.getField(this, 5) != null;
+};
+
+
+/**
+ * optional google.protobuf.StringValue version = 6;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.ExecutionRewoundEvent.prototype.getVersion = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 6));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.ExecutionRewoundEvent} returns this
+*/
+proto.ExecutionRewoundEvent.prototype.setVersion = function(value) {
+  return jspb.Message.setWrapperField(this, 6, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.ExecutionRewoundEvent} returns this
+ */
+proto.ExecutionRewoundEvent.prototype.clearVersion = function() {
+  return this.setVersion(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.ExecutionRewoundEvent.prototype.hasVersion = function() {
+  return jspb.Message.getField(this, 6) != null;
+};
+
+
+/**
+ * optional google.protobuf.StringValue input = 7;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.ExecutionRewoundEvent.prototype.getInput = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 7));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.ExecutionRewoundEvent} returns this
+*/
+proto.ExecutionRewoundEvent.prototype.setInput = function(value) {
+  return jspb.Message.setWrapperField(this, 7, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.ExecutionRewoundEvent} returns this
+ */
+proto.ExecutionRewoundEvent.prototype.clearInput = function() {
+  return this.setInput(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.ExecutionRewoundEvent.prototype.hasInput = function() {
+  return jspb.Message.getField(this, 7) != null;
+};
+
+
+/**
+ * optional ParentInstanceInfo parentInstance = 8;
+ * @return {?proto.ParentInstanceInfo}
+ */
+proto.ExecutionRewoundEvent.prototype.getParentinstance = function() {
+  return /** @type{?proto.ParentInstanceInfo} */ (
+    jspb.Message.getWrapperField(this, proto.ParentInstanceInfo, 8));
+};
+
+
+/**
+ * @param {?proto.ParentInstanceInfo|undefined} value
+ * @return {!proto.ExecutionRewoundEvent} returns this
+*/
+proto.ExecutionRewoundEvent.prototype.setParentinstance = function(value) {
+  return jspb.Message.setWrapperField(this, 8, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.ExecutionRewoundEvent} returns this
+ */
+proto.ExecutionRewoundEvent.prototype.clearParentinstance = function() {
+  return this.setParentinstance(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.ExecutionRewoundEvent.prototype.hasParentinstance = function() {
+  return jspb.Message.getField(this, 8) != null;
+};
+
+
+/**
+ * map<string, string> tags = 9;
+ * @param {boolean=} opt_noLazyCreate Do not create the map if
+ * empty, instead returning `undefined`
+ * @return {!jspb.Map<string,string>}
+ */
+proto.ExecutionRewoundEvent.prototype.getTagsMap = function(opt_noLazyCreate) {
+  return /** @type {!jspb.Map<string,string>} */ (
+      jspb.Message.getMapField(this, 9, opt_noLazyCreate,
+      null));
+};
+
+
+/**
+ * Clears values from the map. The map will be non-null.
+ * @return {!proto.ExecutionRewoundEvent} returns this
+ */
+proto.ExecutionRewoundEvent.prototype.clearTagsMap = function() {
+  this.getTagsMap().clear();
+  return this;};
+
+
+
 /**
  * Oneof group definitions for this message. Each group defines the field
  * numbers belonging to that group. When of these fields' value is set, all
@@ -6427,7 +10594,7 @@ proto.ExecutionResumedEvent.prototype.hasInput = function() {
  * @private {!Array<!Array<number>>}
  * @const
  */
-proto.HistoryEvent.oneofGroups_ = [[3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]];
+proto.HistoryEvent.oneofGroups_ = [[3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30]];
 
 /**
  * @enum {number}
@@ -6453,7 +10620,15 @@ proto.HistoryEvent.EventtypeCase = {
   HISTORYSTATE: 19,
   CONTINUEASNEW: 20,
   EXECUTIONSUSPENDED: 21,
-  EXECUTIONRESUMED: 22
+  EXECUTIONRESUMED: 22,
+  ENTITYOPERATIONSIGNALED: 23,
+  ENTITYOPERATIONCALLED: 24,
+  ENTITYOPERATIONCOMPLETED: 25,
+  ENTITYOPERATIONFAILED: 26,
+  ENTITYLOCKREQUESTED: 27,
+  ENTITYLOCKGRANTED: 28,
+  ENTITYUNLOCKSENT: 29,
+  EXECUTIONREWOUND: 30
 };
 
 /**
@@ -6515,7 +10690,15 @@ proto.HistoryEvent.toObject = function(includeInstance, msg) {
     historystate: (f = msg.getHistorystate()) && proto.HistoryStateEvent.toObject(includeInstance, f),
     continueasnew: (f = msg.getContinueasnew()) && proto.ContinueAsNewEvent.toObject(includeInstance, f),
     executionsuspended: (f = msg.getExecutionsuspended()) && proto.ExecutionSuspendedEvent.toObject(includeInstance, f),
-    executionresumed: (f = msg.getExecutionresumed()) && proto.ExecutionResumedEvent.toObject(includeInstance, f)
+    executionresumed: (f = msg.getExecutionresumed()) && proto.ExecutionResumedEvent.toObject(includeInstance, f),
+    entityoperationsignaled: (f = msg.getEntityoperationsignaled()) && proto.EntityOperationSignaledEvent.toObject(includeInstance, f),
+    entityoperationcalled: (f = msg.getEntityoperationcalled()) && proto.EntityOperationCalledEvent.toObject(includeInstance, f),
+    entityoperationcompleted: (f = msg.getEntityoperationcompleted()) && proto.EntityOperationCompletedEvent.toObject(includeInstance, f),
+    entityoperationfailed: (f = msg.getEntityoperationfailed()) && proto.EntityOperationFailedEvent.toObject(includeInstance, f),
+    entitylockrequested: (f = msg.getEntitylockrequested()) && proto.EntityLockRequestedEvent.toObject(includeInstance, f),
+    entitylockgranted: (f = msg.getEntitylockgranted()) && proto.EntityLockGrantedEvent.toObject(includeInstance, f),
+    entityunlocksent: (f = msg.getEntityunlocksent()) && proto.EntityUnlockSentEvent.toObject(includeInstance, f),
+    executionrewound: (f = msg.getExecutionrewound()) && proto.ExecutionRewoundEvent.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -6660,6 +10843,46 @@ proto.HistoryEvent.deserializeBinaryFromReader = function(msg, reader) {
       var value = new proto.ExecutionResumedEvent;
       reader.readMessage(value,proto.ExecutionResumedEvent.deserializeBinaryFromReader);
       msg.setExecutionresumed(value);
+      break;
+    case 23:
+      var value = new proto.EntityOperationSignaledEvent;
+      reader.readMessage(value,proto.EntityOperationSignaledEvent.deserializeBinaryFromReader);
+      msg.setEntityoperationsignaled(value);
+      break;
+    case 24:
+      var value = new proto.EntityOperationCalledEvent;
+      reader.readMessage(value,proto.EntityOperationCalledEvent.deserializeBinaryFromReader);
+      msg.setEntityoperationcalled(value);
+      break;
+    case 25:
+      var value = new proto.EntityOperationCompletedEvent;
+      reader.readMessage(value,proto.EntityOperationCompletedEvent.deserializeBinaryFromReader);
+      msg.setEntityoperationcompleted(value);
+      break;
+    case 26:
+      var value = new proto.EntityOperationFailedEvent;
+      reader.readMessage(value,proto.EntityOperationFailedEvent.deserializeBinaryFromReader);
+      msg.setEntityoperationfailed(value);
+      break;
+    case 27:
+      var value = new proto.EntityLockRequestedEvent;
+      reader.readMessage(value,proto.EntityLockRequestedEvent.deserializeBinaryFromReader);
+      msg.setEntitylockrequested(value);
+      break;
+    case 28:
+      var value = new proto.EntityLockGrantedEvent;
+      reader.readMessage(value,proto.EntityLockGrantedEvent.deserializeBinaryFromReader);
+      msg.setEntitylockgranted(value);
+      break;
+    case 29:
+      var value = new proto.EntityUnlockSentEvent;
+      reader.readMessage(value,proto.EntityUnlockSentEvent.deserializeBinaryFromReader);
+      msg.setEntityunlocksent(value);
+      break;
+    case 30:
+      var value = new proto.ExecutionRewoundEvent;
+      reader.readMessage(value,proto.ExecutionRewoundEvent.deserializeBinaryFromReader);
+      msg.setExecutionrewound(value);
       break;
     default:
       reader.skipField();
@@ -6863,6 +11086,70 @@ proto.HistoryEvent.serializeBinaryToWriter = function(message, writer) {
       22,
       f,
       proto.ExecutionResumedEvent.serializeBinaryToWriter
+    );
+  }
+  f = message.getEntityoperationsignaled();
+  if (f != null) {
+    writer.writeMessage(
+      23,
+      f,
+      proto.EntityOperationSignaledEvent.serializeBinaryToWriter
+    );
+  }
+  f = message.getEntityoperationcalled();
+  if (f != null) {
+    writer.writeMessage(
+      24,
+      f,
+      proto.EntityOperationCalledEvent.serializeBinaryToWriter
+    );
+  }
+  f = message.getEntityoperationcompleted();
+  if (f != null) {
+    writer.writeMessage(
+      25,
+      f,
+      proto.EntityOperationCompletedEvent.serializeBinaryToWriter
+    );
+  }
+  f = message.getEntityoperationfailed();
+  if (f != null) {
+    writer.writeMessage(
+      26,
+      f,
+      proto.EntityOperationFailedEvent.serializeBinaryToWriter
+    );
+  }
+  f = message.getEntitylockrequested();
+  if (f != null) {
+    writer.writeMessage(
+      27,
+      f,
+      proto.EntityLockRequestedEvent.serializeBinaryToWriter
+    );
+  }
+  f = message.getEntitylockgranted();
+  if (f != null) {
+    writer.writeMessage(
+      28,
+      f,
+      proto.EntityLockGrantedEvent.serializeBinaryToWriter
+    );
+  }
+  f = message.getEntityunlocksent();
+  if (f != null) {
+    writer.writeMessage(
+      29,
+      f,
+      proto.EntityUnlockSentEvent.serializeBinaryToWriter
+    );
+  }
+  f = message.getExecutionrewound();
+  if (f != null) {
+    writer.writeMessage(
+      30,
+      f,
+      proto.ExecutionRewoundEvent.serializeBinaryToWriter
     );
   }
 };
@@ -7663,6 +11950,302 @@ proto.HistoryEvent.prototype.hasExecutionresumed = function() {
 };
 
 
+/**
+ * optional EntityOperationSignaledEvent entityOperationSignaled = 23;
+ * @return {?proto.EntityOperationSignaledEvent}
+ */
+proto.HistoryEvent.prototype.getEntityoperationsignaled = function() {
+  return /** @type{?proto.EntityOperationSignaledEvent} */ (
+    jspb.Message.getWrapperField(this, proto.EntityOperationSignaledEvent, 23));
+};
+
+
+/**
+ * @param {?proto.EntityOperationSignaledEvent|undefined} value
+ * @return {!proto.HistoryEvent} returns this
+*/
+proto.HistoryEvent.prototype.setEntityoperationsignaled = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 23, proto.HistoryEvent.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.HistoryEvent} returns this
+ */
+proto.HistoryEvent.prototype.clearEntityoperationsignaled = function() {
+  return this.setEntityoperationsignaled(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.HistoryEvent.prototype.hasEntityoperationsignaled = function() {
+  return jspb.Message.getField(this, 23) != null;
+};
+
+
+/**
+ * optional EntityOperationCalledEvent entityOperationCalled = 24;
+ * @return {?proto.EntityOperationCalledEvent}
+ */
+proto.HistoryEvent.prototype.getEntityoperationcalled = function() {
+  return /** @type{?proto.EntityOperationCalledEvent} */ (
+    jspb.Message.getWrapperField(this, proto.EntityOperationCalledEvent, 24));
+};
+
+
+/**
+ * @param {?proto.EntityOperationCalledEvent|undefined} value
+ * @return {!proto.HistoryEvent} returns this
+*/
+proto.HistoryEvent.prototype.setEntityoperationcalled = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 24, proto.HistoryEvent.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.HistoryEvent} returns this
+ */
+proto.HistoryEvent.prototype.clearEntityoperationcalled = function() {
+  return this.setEntityoperationcalled(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.HistoryEvent.prototype.hasEntityoperationcalled = function() {
+  return jspb.Message.getField(this, 24) != null;
+};
+
+
+/**
+ * optional EntityOperationCompletedEvent entityOperationCompleted = 25;
+ * @return {?proto.EntityOperationCompletedEvent}
+ */
+proto.HistoryEvent.prototype.getEntityoperationcompleted = function() {
+  return /** @type{?proto.EntityOperationCompletedEvent} */ (
+    jspb.Message.getWrapperField(this, proto.EntityOperationCompletedEvent, 25));
+};
+
+
+/**
+ * @param {?proto.EntityOperationCompletedEvent|undefined} value
+ * @return {!proto.HistoryEvent} returns this
+*/
+proto.HistoryEvent.prototype.setEntityoperationcompleted = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 25, proto.HistoryEvent.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.HistoryEvent} returns this
+ */
+proto.HistoryEvent.prototype.clearEntityoperationcompleted = function() {
+  return this.setEntityoperationcompleted(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.HistoryEvent.prototype.hasEntityoperationcompleted = function() {
+  return jspb.Message.getField(this, 25) != null;
+};
+
+
+/**
+ * optional EntityOperationFailedEvent entityOperationFailed = 26;
+ * @return {?proto.EntityOperationFailedEvent}
+ */
+proto.HistoryEvent.prototype.getEntityoperationfailed = function() {
+  return /** @type{?proto.EntityOperationFailedEvent} */ (
+    jspb.Message.getWrapperField(this, proto.EntityOperationFailedEvent, 26));
+};
+
+
+/**
+ * @param {?proto.EntityOperationFailedEvent|undefined} value
+ * @return {!proto.HistoryEvent} returns this
+*/
+proto.HistoryEvent.prototype.setEntityoperationfailed = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 26, proto.HistoryEvent.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.HistoryEvent} returns this
+ */
+proto.HistoryEvent.prototype.clearEntityoperationfailed = function() {
+  return this.setEntityoperationfailed(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.HistoryEvent.prototype.hasEntityoperationfailed = function() {
+  return jspb.Message.getField(this, 26) != null;
+};
+
+
+/**
+ * optional EntityLockRequestedEvent entityLockRequested = 27;
+ * @return {?proto.EntityLockRequestedEvent}
+ */
+proto.HistoryEvent.prototype.getEntitylockrequested = function() {
+  return /** @type{?proto.EntityLockRequestedEvent} */ (
+    jspb.Message.getWrapperField(this, proto.EntityLockRequestedEvent, 27));
+};
+
+
+/**
+ * @param {?proto.EntityLockRequestedEvent|undefined} value
+ * @return {!proto.HistoryEvent} returns this
+*/
+proto.HistoryEvent.prototype.setEntitylockrequested = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 27, proto.HistoryEvent.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.HistoryEvent} returns this
+ */
+proto.HistoryEvent.prototype.clearEntitylockrequested = function() {
+  return this.setEntitylockrequested(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.HistoryEvent.prototype.hasEntitylockrequested = function() {
+  return jspb.Message.getField(this, 27) != null;
+};
+
+
+/**
+ * optional EntityLockGrantedEvent entityLockGranted = 28;
+ * @return {?proto.EntityLockGrantedEvent}
+ */
+proto.HistoryEvent.prototype.getEntitylockgranted = function() {
+  return /** @type{?proto.EntityLockGrantedEvent} */ (
+    jspb.Message.getWrapperField(this, proto.EntityLockGrantedEvent, 28));
+};
+
+
+/**
+ * @param {?proto.EntityLockGrantedEvent|undefined} value
+ * @return {!proto.HistoryEvent} returns this
+*/
+proto.HistoryEvent.prototype.setEntitylockgranted = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 28, proto.HistoryEvent.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.HistoryEvent} returns this
+ */
+proto.HistoryEvent.prototype.clearEntitylockgranted = function() {
+  return this.setEntitylockgranted(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.HistoryEvent.prototype.hasEntitylockgranted = function() {
+  return jspb.Message.getField(this, 28) != null;
+};
+
+
+/**
+ * optional EntityUnlockSentEvent entityUnlockSent = 29;
+ * @return {?proto.EntityUnlockSentEvent}
+ */
+proto.HistoryEvent.prototype.getEntityunlocksent = function() {
+  return /** @type{?proto.EntityUnlockSentEvent} */ (
+    jspb.Message.getWrapperField(this, proto.EntityUnlockSentEvent, 29));
+};
+
+
+/**
+ * @param {?proto.EntityUnlockSentEvent|undefined} value
+ * @return {!proto.HistoryEvent} returns this
+*/
+proto.HistoryEvent.prototype.setEntityunlocksent = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 29, proto.HistoryEvent.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.HistoryEvent} returns this
+ */
+proto.HistoryEvent.prototype.clearEntityunlocksent = function() {
+  return this.setEntityunlocksent(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.HistoryEvent.prototype.hasEntityunlocksent = function() {
+  return jspb.Message.getField(this, 29) != null;
+};
+
+
+/**
+ * optional ExecutionRewoundEvent executionRewound = 30;
+ * @return {?proto.ExecutionRewoundEvent}
+ */
+proto.HistoryEvent.prototype.getExecutionrewound = function() {
+  return /** @type{?proto.ExecutionRewoundEvent} */ (
+    jspb.Message.getWrapperField(this, proto.ExecutionRewoundEvent, 30));
+};
+
+
+/**
+ * @param {?proto.ExecutionRewoundEvent|undefined} value
+ * @return {!proto.HistoryEvent} returns this
+*/
+proto.HistoryEvent.prototype.setExecutionrewound = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 30, proto.HistoryEvent.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.HistoryEvent} returns this
+ */
+proto.HistoryEvent.prototype.clearExecutionrewound = function() {
+  return this.setExecutionrewound(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.HistoryEvent.prototype.hasExecutionrewound = function() {
+  return jspb.Message.getField(this, 30) != null;
+};
+
+
 
 
 
@@ -7697,7 +12280,9 @@ proto.ScheduleTaskAction.toObject = function(includeInstance, msg) {
   var f, obj = {
     name: jspb.Message.getFieldWithDefault(msg, 1, ""),
     version: (f = msg.getVersion()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
-    input: (f = msg.getInput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f)
+    input: (f = msg.getInput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    tagsMap: (f = msg.getTagsMap()) ? f.toObject(includeInstance, undefined) : [],
+    parenttracecontext: (f = msg.getParenttracecontext()) && proto.TraceContext.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -7747,6 +12332,17 @@ proto.ScheduleTaskAction.deserializeBinaryFromReader = function(msg, reader) {
       var value = new google_protobuf_wrappers_pb.StringValue;
       reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
       msg.setInput(value);
+      break;
+    case 4:
+      var value = msg.getTagsMap();
+      reader.readMessage(value, function(message, reader) {
+        jspb.Map.deserializeBinary(message, reader, jspb.BinaryReader.prototype.readString, jspb.BinaryReader.prototype.readString, null, "", "");
+         });
+      break;
+    case 5:
+      var value = new proto.TraceContext;
+      reader.readMessage(value,proto.TraceContext.deserializeBinaryFromReader);
+      msg.setParenttracecontext(value);
       break;
     default:
       reader.skipField();
@@ -7798,6 +12394,18 @@ proto.ScheduleTaskAction.serializeBinaryToWriter = function(message, writer) {
       3,
       f,
       google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getTagsMap(true);
+  if (f && f.getLength() > 0) {
+    f.serializeBinary(4, writer, jspb.BinaryWriter.prototype.writeString, jspb.BinaryWriter.prototype.writeString);
+  }
+  f = message.getParenttracecontext();
+  if (f != null) {
+    writer.writeMessage(
+      5,
+      f,
+      proto.TraceContext.serializeBinaryToWriter
     );
   }
 };
@@ -7895,6 +12503,65 @@ proto.ScheduleTaskAction.prototype.hasInput = function() {
 };
 
 
+/**
+ * map<string, string> tags = 4;
+ * @param {boolean=} opt_noLazyCreate Do not create the map if
+ * empty, instead returning `undefined`
+ * @return {!jspb.Map<string,string>}
+ */
+proto.ScheduleTaskAction.prototype.getTagsMap = function(opt_noLazyCreate) {
+  return /** @type {!jspb.Map<string,string>} */ (
+      jspb.Message.getMapField(this, 4, opt_noLazyCreate,
+      null));
+};
+
+
+/**
+ * Clears values from the map. The map will be non-null.
+ * @return {!proto.ScheduleTaskAction} returns this
+ */
+proto.ScheduleTaskAction.prototype.clearTagsMap = function() {
+  this.getTagsMap().clear();
+  return this;};
+
+
+/**
+ * optional TraceContext parentTraceContext = 5;
+ * @return {?proto.TraceContext}
+ */
+proto.ScheduleTaskAction.prototype.getParenttracecontext = function() {
+  return /** @type{?proto.TraceContext} */ (
+    jspb.Message.getWrapperField(this, proto.TraceContext, 5));
+};
+
+
+/**
+ * @param {?proto.TraceContext|undefined} value
+ * @return {!proto.ScheduleTaskAction} returns this
+*/
+proto.ScheduleTaskAction.prototype.setParenttracecontext = function(value) {
+  return jspb.Message.setWrapperField(this, 5, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.ScheduleTaskAction} returns this
+ */
+proto.ScheduleTaskAction.prototype.clearParenttracecontext = function() {
+  return this.setParenttracecontext(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.ScheduleTaskAction.prototype.hasParenttracecontext = function() {
+  return jspb.Message.getField(this, 5) != null;
+};
+
+
 
 
 
@@ -7930,7 +12597,9 @@ proto.CreateSubOrchestrationAction.toObject = function(includeInstance, msg) {
     instanceid: jspb.Message.getFieldWithDefault(msg, 1, ""),
     name: jspb.Message.getFieldWithDefault(msg, 2, ""),
     version: (f = msg.getVersion()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
-    input: (f = msg.getInput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f)
+    input: (f = msg.getInput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    parenttracecontext: (f = msg.getParenttracecontext()) && proto.TraceContext.toObject(includeInstance, f),
+    tagsMap: (f = msg.getTagsMap()) ? f.toObject(includeInstance, undefined) : []
   };
 
   if (includeInstance) {
@@ -7984,6 +12653,17 @@ proto.CreateSubOrchestrationAction.deserializeBinaryFromReader = function(msg, r
       var value = new google_protobuf_wrappers_pb.StringValue;
       reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
       msg.setInput(value);
+      break;
+    case 5:
+      var value = new proto.TraceContext;
+      reader.readMessage(value,proto.TraceContext.deserializeBinaryFromReader);
+      msg.setParenttracecontext(value);
+      break;
+    case 6:
+      var value = msg.getTagsMap();
+      reader.readMessage(value, function(message, reader) {
+        jspb.Map.deserializeBinary(message, reader, jspb.BinaryReader.prototype.readString, jspb.BinaryReader.prototype.readString, null, "", "");
+         });
       break;
     default:
       reader.skipField();
@@ -8043,6 +12723,18 @@ proto.CreateSubOrchestrationAction.serializeBinaryToWriter = function(message, w
       f,
       google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
     );
+  }
+  f = message.getParenttracecontext();
+  if (f != null) {
+    writer.writeMessage(
+      5,
+      f,
+      proto.TraceContext.serializeBinaryToWriter
+    );
+  }
+  f = message.getTagsMap(true);
+  if (f && f.getLength() > 0) {
+    f.serializeBinary(6, writer, jspb.BinaryWriter.prototype.writeString, jspb.BinaryWriter.prototype.writeString);
   }
 };
 
@@ -8155,6 +12847,65 @@ proto.CreateSubOrchestrationAction.prototype.clearInput = function() {
 proto.CreateSubOrchestrationAction.prototype.hasInput = function() {
   return jspb.Message.getField(this, 4) != null;
 };
+
+
+/**
+ * optional TraceContext parentTraceContext = 5;
+ * @return {?proto.TraceContext}
+ */
+proto.CreateSubOrchestrationAction.prototype.getParenttracecontext = function() {
+  return /** @type{?proto.TraceContext} */ (
+    jspb.Message.getWrapperField(this, proto.TraceContext, 5));
+};
+
+
+/**
+ * @param {?proto.TraceContext|undefined} value
+ * @return {!proto.CreateSubOrchestrationAction} returns this
+*/
+proto.CreateSubOrchestrationAction.prototype.setParenttracecontext = function(value) {
+  return jspb.Message.setWrapperField(this, 5, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.CreateSubOrchestrationAction} returns this
+ */
+proto.CreateSubOrchestrationAction.prototype.clearParenttracecontext = function() {
+  return this.setParenttracecontext(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.CreateSubOrchestrationAction.prototype.hasParenttracecontext = function() {
+  return jspb.Message.getField(this, 5) != null;
+};
+
+
+/**
+ * map<string, string> tags = 6;
+ * @param {boolean=} opt_noLazyCreate Do not create the map if
+ * empty, instead returning `undefined`
+ * @return {!jspb.Map<string,string>}
+ */
+proto.CreateSubOrchestrationAction.prototype.getTagsMap = function(opt_noLazyCreate) {
+  return /** @type {!jspb.Map<string,string>} */ (
+      jspb.Message.getMapField(this, 6, opt_noLazyCreate,
+      null));
+};
+
+
+/**
+ * Clears values from the map. The map will be non-null.
+ * @return {!proto.CreateSubOrchestrationAction} returns this
+ */
+proto.CreateSubOrchestrationAction.prototype.clearTagsMap = function() {
+  this.getTagsMap().clear();
+  return this;};
 
 
 
@@ -8585,7 +13336,8 @@ proto.CompleteOrchestrationAction.toObject = function(includeInstance, msg) {
     newversion: (f = msg.getNewversion()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
     carryovereventsList: jspb.Message.toObjectList(msg.getCarryovereventsList(),
     proto.HistoryEvent.toObject, includeInstance),
-    failuredetails: (f = msg.getFailuredetails()) && proto.TaskFailureDetails.toObject(includeInstance, f)
+    failuredetails: (f = msg.getFailuredetails()) && proto.TaskFailureDetails.toObject(includeInstance, f),
+    tagsMap: (f = msg.getTagsMap()) ? f.toObject(includeInstance, undefined) : []
   };
 
   if (includeInstance) {
@@ -8650,6 +13402,12 @@ proto.CompleteOrchestrationAction.deserializeBinaryFromReader = function(msg, re
       var value = new proto.TaskFailureDetails;
       reader.readMessage(value,proto.TaskFailureDetails.deserializeBinaryFromReader);
       msg.setFailuredetails(value);
+      break;
+    case 7:
+      var value = msg.getTagsMap();
+      reader.readMessage(value, function(message, reader) {
+        jspb.Map.deserializeBinary(message, reader, jspb.BinaryReader.prototype.readString, jspb.BinaryReader.prototype.readString, null, "", "");
+         });
       break;
     default:
       reader.skipField();
@@ -8726,6 +13484,10 @@ proto.CompleteOrchestrationAction.serializeBinaryToWriter = function(message, wr
       f,
       proto.TaskFailureDetails.serializeBinaryToWriter
     );
+  }
+  f = message.getTagsMap(true);
+  if (f && f.getLength() > 0) {
+    f.serializeBinary(7, writer, jspb.BinaryWriter.prototype.writeString, jspb.BinaryWriter.prototype.writeString);
   }
 };
 
@@ -8934,6 +13696,239 @@ proto.CompleteOrchestrationAction.prototype.hasFailuredetails = function() {
 };
 
 
+/**
+ * map<string, string> tags = 7;
+ * @param {boolean=} opt_noLazyCreate Do not create the map if
+ * empty, instead returning `undefined`
+ * @return {!jspb.Map<string,string>}
+ */
+proto.CompleteOrchestrationAction.prototype.getTagsMap = function(opt_noLazyCreate) {
+  return /** @type {!jspb.Map<string,string>} */ (
+      jspb.Message.getMapField(this, 7, opt_noLazyCreate,
+      null));
+};
+
+
+/**
+ * Clears values from the map. The map will be non-null.
+ * @return {!proto.CompleteOrchestrationAction} returns this
+ */
+proto.CompleteOrchestrationAction.prototype.clearTagsMap = function() {
+  this.getTagsMap().clear();
+  return this;};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.TerminateOrchestrationAction.prototype.toObject = function(opt_includeInstance) {
+  return proto.TerminateOrchestrationAction.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.TerminateOrchestrationAction} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.TerminateOrchestrationAction.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    instanceid: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    reason: (f = msg.getReason()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    recurse: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.TerminateOrchestrationAction}
+ */
+proto.TerminateOrchestrationAction.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.TerminateOrchestrationAction;
+  return proto.TerminateOrchestrationAction.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.TerminateOrchestrationAction} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.TerminateOrchestrationAction}
+ */
+proto.TerminateOrchestrationAction.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setInstanceid(value);
+      break;
+    case 2:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setReason(value);
+      break;
+    case 3:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setRecurse(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.TerminateOrchestrationAction.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.TerminateOrchestrationAction.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.TerminateOrchestrationAction} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.TerminateOrchestrationAction.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getInstanceid();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+  f = message.getReason();
+  if (f != null) {
+    writer.writeMessage(
+      2,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getRecurse();
+  if (f) {
+    writer.writeBool(
+      3,
+      f
+    );
+  }
+};
+
+
+/**
+ * optional string instanceId = 1;
+ * @return {string}
+ */
+proto.TerminateOrchestrationAction.prototype.getInstanceid = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.TerminateOrchestrationAction} returns this
+ */
+proto.TerminateOrchestrationAction.prototype.setInstanceid = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+/**
+ * optional google.protobuf.StringValue reason = 2;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.TerminateOrchestrationAction.prototype.getReason = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 2));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.TerminateOrchestrationAction} returns this
+*/
+proto.TerminateOrchestrationAction.prototype.setReason = function(value) {
+  return jspb.Message.setWrapperField(this, 2, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.TerminateOrchestrationAction} returns this
+ */
+proto.TerminateOrchestrationAction.prototype.clearReason = function() {
+  return this.setReason(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.TerminateOrchestrationAction.prototype.hasReason = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+/**
+ * optional bool recurse = 3;
+ * @return {boolean}
+ */
+proto.TerminateOrchestrationAction.prototype.getRecurse = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 3, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.TerminateOrchestrationAction} returns this
+ */
+proto.TerminateOrchestrationAction.prototype.setRecurse = function(value) {
+  return jspb.Message.setProto3BooleanField(this, 3, value);
+};
+
+
 
 /**
  * Oneof group definitions for this message. Each group defines the field
@@ -8943,7 +13938,499 @@ proto.CompleteOrchestrationAction.prototype.hasFailuredetails = function() {
  * @private {!Array<!Array<number>>}
  * @const
  */
-proto.OrchestratorAction.oneofGroups_ = [[2,3,4,5,6]];
+proto.SendEntityMessageAction.oneofGroups_ = [[1,2,3,4]];
+
+/**
+ * @enum {number}
+ */
+proto.SendEntityMessageAction.EntitymessagetypeCase = {
+  ENTITYMESSAGETYPE_NOT_SET: 0,
+  ENTITYOPERATIONSIGNALED: 1,
+  ENTITYOPERATIONCALLED: 2,
+  ENTITYLOCKREQUESTED: 3,
+  ENTITYUNLOCKSENT: 4
+};
+
+/**
+ * @return {proto.SendEntityMessageAction.EntitymessagetypeCase}
+ */
+proto.SendEntityMessageAction.prototype.getEntitymessagetypeCase = function() {
+  return /** @type {proto.SendEntityMessageAction.EntitymessagetypeCase} */(jspb.Message.computeOneofCase(this, proto.SendEntityMessageAction.oneofGroups_[0]));
+};
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.SendEntityMessageAction.prototype.toObject = function(opt_includeInstance) {
+  return proto.SendEntityMessageAction.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.SendEntityMessageAction} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.SendEntityMessageAction.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    entityoperationsignaled: (f = msg.getEntityoperationsignaled()) && proto.EntityOperationSignaledEvent.toObject(includeInstance, f),
+    entityoperationcalled: (f = msg.getEntityoperationcalled()) && proto.EntityOperationCalledEvent.toObject(includeInstance, f),
+    entitylockrequested: (f = msg.getEntitylockrequested()) && proto.EntityLockRequestedEvent.toObject(includeInstance, f),
+    entityunlocksent: (f = msg.getEntityunlocksent()) && proto.EntityUnlockSentEvent.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.SendEntityMessageAction}
+ */
+proto.SendEntityMessageAction.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.SendEntityMessageAction;
+  return proto.SendEntityMessageAction.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.SendEntityMessageAction} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.SendEntityMessageAction}
+ */
+proto.SendEntityMessageAction.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = new proto.EntityOperationSignaledEvent;
+      reader.readMessage(value,proto.EntityOperationSignaledEvent.deserializeBinaryFromReader);
+      msg.setEntityoperationsignaled(value);
+      break;
+    case 2:
+      var value = new proto.EntityOperationCalledEvent;
+      reader.readMessage(value,proto.EntityOperationCalledEvent.deserializeBinaryFromReader);
+      msg.setEntityoperationcalled(value);
+      break;
+    case 3:
+      var value = new proto.EntityLockRequestedEvent;
+      reader.readMessage(value,proto.EntityLockRequestedEvent.deserializeBinaryFromReader);
+      msg.setEntitylockrequested(value);
+      break;
+    case 4:
+      var value = new proto.EntityUnlockSentEvent;
+      reader.readMessage(value,proto.EntityUnlockSentEvent.deserializeBinaryFromReader);
+      msg.setEntityunlocksent(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.SendEntityMessageAction.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.SendEntityMessageAction.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.SendEntityMessageAction} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.SendEntityMessageAction.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getEntityoperationsignaled();
+  if (f != null) {
+    writer.writeMessage(
+      1,
+      f,
+      proto.EntityOperationSignaledEvent.serializeBinaryToWriter
+    );
+  }
+  f = message.getEntityoperationcalled();
+  if (f != null) {
+    writer.writeMessage(
+      2,
+      f,
+      proto.EntityOperationCalledEvent.serializeBinaryToWriter
+    );
+  }
+  f = message.getEntitylockrequested();
+  if (f != null) {
+    writer.writeMessage(
+      3,
+      f,
+      proto.EntityLockRequestedEvent.serializeBinaryToWriter
+    );
+  }
+  f = message.getEntityunlocksent();
+  if (f != null) {
+    writer.writeMessage(
+      4,
+      f,
+      proto.EntityUnlockSentEvent.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional EntityOperationSignaledEvent entityOperationSignaled = 1;
+ * @return {?proto.EntityOperationSignaledEvent}
+ */
+proto.SendEntityMessageAction.prototype.getEntityoperationsignaled = function() {
+  return /** @type{?proto.EntityOperationSignaledEvent} */ (
+    jspb.Message.getWrapperField(this, proto.EntityOperationSignaledEvent, 1));
+};
+
+
+/**
+ * @param {?proto.EntityOperationSignaledEvent|undefined} value
+ * @return {!proto.SendEntityMessageAction} returns this
+*/
+proto.SendEntityMessageAction.prototype.setEntityoperationsignaled = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 1, proto.SendEntityMessageAction.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.SendEntityMessageAction} returns this
+ */
+proto.SendEntityMessageAction.prototype.clearEntityoperationsignaled = function() {
+  return this.setEntityoperationsignaled(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.SendEntityMessageAction.prototype.hasEntityoperationsignaled = function() {
+  return jspb.Message.getField(this, 1) != null;
+};
+
+
+/**
+ * optional EntityOperationCalledEvent entityOperationCalled = 2;
+ * @return {?proto.EntityOperationCalledEvent}
+ */
+proto.SendEntityMessageAction.prototype.getEntityoperationcalled = function() {
+  return /** @type{?proto.EntityOperationCalledEvent} */ (
+    jspb.Message.getWrapperField(this, proto.EntityOperationCalledEvent, 2));
+};
+
+
+/**
+ * @param {?proto.EntityOperationCalledEvent|undefined} value
+ * @return {!proto.SendEntityMessageAction} returns this
+*/
+proto.SendEntityMessageAction.prototype.setEntityoperationcalled = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 2, proto.SendEntityMessageAction.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.SendEntityMessageAction} returns this
+ */
+proto.SendEntityMessageAction.prototype.clearEntityoperationcalled = function() {
+  return this.setEntityoperationcalled(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.SendEntityMessageAction.prototype.hasEntityoperationcalled = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+/**
+ * optional EntityLockRequestedEvent entityLockRequested = 3;
+ * @return {?proto.EntityLockRequestedEvent}
+ */
+proto.SendEntityMessageAction.prototype.getEntitylockrequested = function() {
+  return /** @type{?proto.EntityLockRequestedEvent} */ (
+    jspb.Message.getWrapperField(this, proto.EntityLockRequestedEvent, 3));
+};
+
+
+/**
+ * @param {?proto.EntityLockRequestedEvent|undefined} value
+ * @return {!proto.SendEntityMessageAction} returns this
+*/
+proto.SendEntityMessageAction.prototype.setEntitylockrequested = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 3, proto.SendEntityMessageAction.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.SendEntityMessageAction} returns this
+ */
+proto.SendEntityMessageAction.prototype.clearEntitylockrequested = function() {
+  return this.setEntitylockrequested(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.SendEntityMessageAction.prototype.hasEntitylockrequested = function() {
+  return jspb.Message.getField(this, 3) != null;
+};
+
+
+/**
+ * optional EntityUnlockSentEvent entityUnlockSent = 4;
+ * @return {?proto.EntityUnlockSentEvent}
+ */
+proto.SendEntityMessageAction.prototype.getEntityunlocksent = function() {
+  return /** @type{?proto.EntityUnlockSentEvent} */ (
+    jspb.Message.getWrapperField(this, proto.EntityUnlockSentEvent, 4));
+};
+
+
+/**
+ * @param {?proto.EntityUnlockSentEvent|undefined} value
+ * @return {!proto.SendEntityMessageAction} returns this
+*/
+proto.SendEntityMessageAction.prototype.setEntityunlocksent = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 4, proto.SendEntityMessageAction.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.SendEntityMessageAction} returns this
+ */
+proto.SendEntityMessageAction.prototype.clearEntityunlocksent = function() {
+  return this.setEntityunlocksent(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.SendEntityMessageAction.prototype.hasEntityunlocksent = function() {
+  return jspb.Message.getField(this, 4) != null;
+};
+
+
+
+/**
+ * List of repeated fields within this message type.
+ * @private {!Array<number>}
+ * @const
+ */
+proto.RewindOrchestrationAction.repeatedFields_ = [1];
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.RewindOrchestrationAction.prototype.toObject = function(opt_includeInstance) {
+  return proto.RewindOrchestrationAction.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.RewindOrchestrationAction} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.RewindOrchestrationAction.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    newhistoryList: jspb.Message.toObjectList(msg.getNewhistoryList(),
+    proto.HistoryEvent.toObject, includeInstance)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.RewindOrchestrationAction}
+ */
+proto.RewindOrchestrationAction.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.RewindOrchestrationAction;
+  return proto.RewindOrchestrationAction.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.RewindOrchestrationAction} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.RewindOrchestrationAction}
+ */
+proto.RewindOrchestrationAction.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = new proto.HistoryEvent;
+      reader.readMessage(value,proto.HistoryEvent.deserializeBinaryFromReader);
+      msg.addNewhistory(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.RewindOrchestrationAction.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.RewindOrchestrationAction.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.RewindOrchestrationAction} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.RewindOrchestrationAction.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getNewhistoryList();
+  if (f.length > 0) {
+    writer.writeRepeatedMessage(
+      1,
+      f,
+      proto.HistoryEvent.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * repeated HistoryEvent newHistory = 1;
+ * @return {!Array<!proto.HistoryEvent>}
+ */
+proto.RewindOrchestrationAction.prototype.getNewhistoryList = function() {
+  return /** @type{!Array<!proto.HistoryEvent>} */ (
+    jspb.Message.getRepeatedWrapperField(this, proto.HistoryEvent, 1));
+};
+
+
+/**
+ * @param {!Array<!proto.HistoryEvent>} value
+ * @return {!proto.RewindOrchestrationAction} returns this
+*/
+proto.RewindOrchestrationAction.prototype.setNewhistoryList = function(value) {
+  return jspb.Message.setRepeatedWrapperField(this, 1, value);
+};
+
+
+/**
+ * @param {!proto.HistoryEvent=} opt_value
+ * @param {number=} opt_index
+ * @return {!proto.HistoryEvent}
+ */
+proto.RewindOrchestrationAction.prototype.addNewhistory = function(opt_value, opt_index) {
+  return jspb.Message.addToRepeatedWrapperField(this, 1, opt_value, proto.HistoryEvent, opt_index);
+};
+
+
+/**
+ * Clears the list making it empty but non-null.
+ * @return {!proto.RewindOrchestrationAction} returns this
+ */
+proto.RewindOrchestrationAction.prototype.clearNewhistoryList = function() {
+  return this.setNewhistoryList([]);
+};
+
+
+
+/**
+ * Oneof group definitions for this message. Each group defines the field
+ * numbers belonging to that group. When of these fields' value is set, all
+ * other fields in the group are cleared. During deserialization, if multiple
+ * fields are encountered for a group, only the last value seen will be kept.
+ * @private {!Array<!Array<number>>}
+ * @const
+ */
+proto.OrchestratorAction.oneofGroups_ = [[2,3,4,5,6,7,8,9]];
 
 /**
  * @enum {number}
@@ -8954,7 +14441,10 @@ proto.OrchestratorAction.OrchestratoractiontypeCase = {
   CREATESUBORCHESTRATION: 3,
   CREATETIMER: 4,
   SENDEVENT: 5,
-  COMPLETEORCHESTRATION: 6
+  COMPLETEORCHESTRATION: 6,
+  TERMINATEORCHESTRATION: 7,
+  SENDENTITYMESSAGE: 8,
+  REWINDORCHESTRATION: 9
 };
 
 /**
@@ -9000,7 +14490,10 @@ proto.OrchestratorAction.toObject = function(includeInstance, msg) {
     createsuborchestration: (f = msg.getCreatesuborchestration()) && proto.CreateSubOrchestrationAction.toObject(includeInstance, f),
     createtimer: (f = msg.getCreatetimer()) && proto.CreateTimerAction.toObject(includeInstance, f),
     sendevent: (f = msg.getSendevent()) && proto.SendEventAction.toObject(includeInstance, f),
-    completeorchestration: (f = msg.getCompleteorchestration()) && proto.CompleteOrchestrationAction.toObject(includeInstance, f)
+    completeorchestration: (f = msg.getCompleteorchestration()) && proto.CompleteOrchestrationAction.toObject(includeInstance, f),
+    terminateorchestration: (f = msg.getTerminateorchestration()) && proto.TerminateOrchestrationAction.toObject(includeInstance, f),
+    sendentitymessage: (f = msg.getSendentitymessage()) && proto.SendEntityMessageAction.toObject(includeInstance, f),
+    rewindorchestration: (f = msg.getRewindorchestration()) && proto.RewindOrchestrationAction.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -9065,6 +14558,21 @@ proto.OrchestratorAction.deserializeBinaryFromReader = function(msg, reader) {
       var value = new proto.CompleteOrchestrationAction;
       reader.readMessage(value,proto.CompleteOrchestrationAction.deserializeBinaryFromReader);
       msg.setCompleteorchestration(value);
+      break;
+    case 7:
+      var value = new proto.TerminateOrchestrationAction;
+      reader.readMessage(value,proto.TerminateOrchestrationAction.deserializeBinaryFromReader);
+      msg.setTerminateorchestration(value);
+      break;
+    case 8:
+      var value = new proto.SendEntityMessageAction;
+      reader.readMessage(value,proto.SendEntityMessageAction.deserializeBinaryFromReader);
+      msg.setSendentitymessage(value);
+      break;
+    case 9:
+      var value = new proto.RewindOrchestrationAction;
+      reader.readMessage(value,proto.RewindOrchestrationAction.deserializeBinaryFromReader);
+      msg.setRewindorchestration(value);
       break;
     default:
       reader.skipField();
@@ -9140,6 +14648,30 @@ proto.OrchestratorAction.serializeBinaryToWriter = function(message, writer) {
       6,
       f,
       proto.CompleteOrchestrationAction.serializeBinaryToWriter
+    );
+  }
+  f = message.getTerminateorchestration();
+  if (f != null) {
+    writer.writeMessage(
+      7,
+      f,
+      proto.TerminateOrchestrationAction.serializeBinaryToWriter
+    );
+  }
+  f = message.getSendentitymessage();
+  if (f != null) {
+    writer.writeMessage(
+      8,
+      f,
+      proto.SendEntityMessageAction.serializeBinaryToWriter
+    );
+  }
+  f = message.getRewindorchestration();
+  if (f != null) {
+    writer.writeMessage(
+      9,
+      f,
+      proto.RewindOrchestrationAction.serializeBinaryToWriter
     );
   }
 };
@@ -9348,6 +14880,319 @@ proto.OrchestratorAction.prototype.hasCompleteorchestration = function() {
 };
 
 
+/**
+ * optional TerminateOrchestrationAction terminateOrchestration = 7;
+ * @return {?proto.TerminateOrchestrationAction}
+ */
+proto.OrchestratorAction.prototype.getTerminateorchestration = function() {
+  return /** @type{?proto.TerminateOrchestrationAction} */ (
+    jspb.Message.getWrapperField(this, proto.TerminateOrchestrationAction, 7));
+};
+
+
+/**
+ * @param {?proto.TerminateOrchestrationAction|undefined} value
+ * @return {!proto.OrchestratorAction} returns this
+*/
+proto.OrchestratorAction.prototype.setTerminateorchestration = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 7, proto.OrchestratorAction.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OrchestratorAction} returns this
+ */
+proto.OrchestratorAction.prototype.clearTerminateorchestration = function() {
+  return this.setTerminateorchestration(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OrchestratorAction.prototype.hasTerminateorchestration = function() {
+  return jspb.Message.getField(this, 7) != null;
+};
+
+
+/**
+ * optional SendEntityMessageAction sendEntityMessage = 8;
+ * @return {?proto.SendEntityMessageAction}
+ */
+proto.OrchestratorAction.prototype.getSendentitymessage = function() {
+  return /** @type{?proto.SendEntityMessageAction} */ (
+    jspb.Message.getWrapperField(this, proto.SendEntityMessageAction, 8));
+};
+
+
+/**
+ * @param {?proto.SendEntityMessageAction|undefined} value
+ * @return {!proto.OrchestratorAction} returns this
+*/
+proto.OrchestratorAction.prototype.setSendentitymessage = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 8, proto.OrchestratorAction.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OrchestratorAction} returns this
+ */
+proto.OrchestratorAction.prototype.clearSendentitymessage = function() {
+  return this.setSendentitymessage(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OrchestratorAction.prototype.hasSendentitymessage = function() {
+  return jspb.Message.getField(this, 8) != null;
+};
+
+
+/**
+ * optional RewindOrchestrationAction rewindOrchestration = 9;
+ * @return {?proto.RewindOrchestrationAction}
+ */
+proto.OrchestratorAction.prototype.getRewindorchestration = function() {
+  return /** @type{?proto.RewindOrchestrationAction} */ (
+    jspb.Message.getWrapperField(this, proto.RewindOrchestrationAction, 9));
+};
+
+
+/**
+ * @param {?proto.RewindOrchestrationAction|undefined} value
+ * @return {!proto.OrchestratorAction} returns this
+*/
+proto.OrchestratorAction.prototype.setRewindorchestration = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 9, proto.OrchestratorAction.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OrchestratorAction} returns this
+ */
+proto.OrchestratorAction.prototype.clearRewindorchestration = function() {
+  return this.setRewindorchestration(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OrchestratorAction.prototype.hasRewindorchestration = function() {
+  return jspb.Message.getField(this, 9) != null;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.OrchestrationTraceContext.prototype.toObject = function(opt_includeInstance) {
+  return proto.OrchestrationTraceContext.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.OrchestrationTraceContext} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.OrchestrationTraceContext.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    spanid: (f = msg.getSpanid()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    spanstarttime: (f = msg.getSpanstarttime()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.OrchestrationTraceContext}
+ */
+proto.OrchestrationTraceContext.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.OrchestrationTraceContext;
+  return proto.OrchestrationTraceContext.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.OrchestrationTraceContext} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.OrchestrationTraceContext}
+ */
+proto.OrchestrationTraceContext.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setSpanid(value);
+      break;
+    case 2:
+      var value = new google_protobuf_timestamp_pb.Timestamp;
+      reader.readMessage(value,google_protobuf_timestamp_pb.Timestamp.deserializeBinaryFromReader);
+      msg.setSpanstarttime(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.OrchestrationTraceContext.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.OrchestrationTraceContext.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.OrchestrationTraceContext} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.OrchestrationTraceContext.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getSpanid();
+  if (f != null) {
+    writer.writeMessage(
+      1,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getSpanstarttime();
+  if (f != null) {
+    writer.writeMessage(
+      2,
+      f,
+      google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional google.protobuf.StringValue spanID = 1;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.OrchestrationTraceContext.prototype.getSpanid = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 1));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.OrchestrationTraceContext} returns this
+*/
+proto.OrchestrationTraceContext.prototype.setSpanid = function(value) {
+  return jspb.Message.setWrapperField(this, 1, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OrchestrationTraceContext} returns this
+ */
+proto.OrchestrationTraceContext.prototype.clearSpanid = function() {
+  return this.setSpanid(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OrchestrationTraceContext.prototype.hasSpanid = function() {
+  return jspb.Message.getField(this, 1) != null;
+};
+
+
+/**
+ * optional google.protobuf.Timestamp spanStartTime = 2;
+ * @return {?proto.google.protobuf.Timestamp}
+ */
+proto.OrchestrationTraceContext.prototype.getSpanstarttime = function() {
+  return /** @type{?proto.google.protobuf.Timestamp} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_timestamp_pb.Timestamp, 2));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Timestamp|undefined} value
+ * @return {!proto.OrchestrationTraceContext} returns this
+*/
+proto.OrchestrationTraceContext.prototype.setSpanstarttime = function(value) {
+  return jspb.Message.setWrapperField(this, 2, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OrchestrationTraceContext} returns this
+ */
+proto.OrchestrationTraceContext.prototype.clearSpanstarttime = function() {
+  return this.setSpanstarttime(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OrchestrationTraceContext.prototype.hasSpanstarttime = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
 
 /**
  * List of repeated fields within this message type.
@@ -9392,7 +15237,11 @@ proto.OrchestratorRequest.toObject = function(includeInstance, msg) {
     pasteventsList: jspb.Message.toObjectList(msg.getPasteventsList(),
     proto.HistoryEvent.toObject, includeInstance),
     neweventsList: jspb.Message.toObjectList(msg.getNeweventsList(),
-    proto.HistoryEvent.toObject, includeInstance)
+    proto.HistoryEvent.toObject, includeInstance),
+    entityparameters: (f = msg.getEntityparameters()) && proto.OrchestratorEntityParameters.toObject(includeInstance, f),
+    requireshistorystreaming: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
+    propertiesMap: (f = msg.getPropertiesMap()) ? f.toObject(includeInstance, proto.google.protobuf.Value.toObject) : [],
+    orchestrationtracecontext: (f = msg.getOrchestrationtracecontext()) && proto.OrchestrationTraceContext.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -9447,6 +15296,26 @@ proto.OrchestratorRequest.deserializeBinaryFromReader = function(msg, reader) {
       var value = new proto.HistoryEvent;
       reader.readMessage(value,proto.HistoryEvent.deserializeBinaryFromReader);
       msg.addNewevents(value);
+      break;
+    case 5:
+      var value = new proto.OrchestratorEntityParameters;
+      reader.readMessage(value,proto.OrchestratorEntityParameters.deserializeBinaryFromReader);
+      msg.setEntityparameters(value);
+      break;
+    case 6:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setRequireshistorystreaming(value);
+      break;
+    case 7:
+      var value = msg.getPropertiesMap();
+      reader.readMessage(value, function(message, reader) {
+        jspb.Map.deserializeBinary(message, reader, jspb.BinaryReader.prototype.readString, jspb.BinaryReader.prototype.readMessage, proto.google.protobuf.Value.deserializeBinaryFromReader, "", new proto.google.protobuf.Value());
+         });
+      break;
+    case 8:
+      var value = new proto.OrchestrationTraceContext;
+      reader.readMessage(value,proto.OrchestrationTraceContext.deserializeBinaryFromReader);
+      msg.setOrchestrationtracecontext(value);
       break;
     default:
       reader.skipField();
@@ -9506,6 +15375,33 @@ proto.OrchestratorRequest.serializeBinaryToWriter = function(message, writer) {
       4,
       f,
       proto.HistoryEvent.serializeBinaryToWriter
+    );
+  }
+  f = message.getEntityparameters();
+  if (f != null) {
+    writer.writeMessage(
+      5,
+      f,
+      proto.OrchestratorEntityParameters.serializeBinaryToWriter
+    );
+  }
+  f = message.getRequireshistorystreaming();
+  if (f) {
+    writer.writeBool(
+      6,
+      f
+    );
+  }
+  f = message.getPropertiesMap(true);
+  if (f && f.getLength() > 0) {
+    f.serializeBinary(7, writer, jspb.BinaryWriter.prototype.writeString, jspb.BinaryWriter.prototype.writeMessage, proto.google.protobuf.Value.serializeBinaryToWriter);
+  }
+  f = message.getOrchestrationtracecontext();
+  if (f != null) {
+    writer.writeMessage(
+      8,
+      f,
+      proto.OrchestrationTraceContext.serializeBinaryToWriter
     );
   }
 };
@@ -9642,6 +15538,120 @@ proto.OrchestratorRequest.prototype.clearNeweventsList = function() {
 };
 
 
+/**
+ * optional OrchestratorEntityParameters entityParameters = 5;
+ * @return {?proto.OrchestratorEntityParameters}
+ */
+proto.OrchestratorRequest.prototype.getEntityparameters = function() {
+  return /** @type{?proto.OrchestratorEntityParameters} */ (
+    jspb.Message.getWrapperField(this, proto.OrchestratorEntityParameters, 5));
+};
+
+
+/**
+ * @param {?proto.OrchestratorEntityParameters|undefined} value
+ * @return {!proto.OrchestratorRequest} returns this
+*/
+proto.OrchestratorRequest.prototype.setEntityparameters = function(value) {
+  return jspb.Message.setWrapperField(this, 5, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OrchestratorRequest} returns this
+ */
+proto.OrchestratorRequest.prototype.clearEntityparameters = function() {
+  return this.setEntityparameters(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OrchestratorRequest.prototype.hasEntityparameters = function() {
+  return jspb.Message.getField(this, 5) != null;
+};
+
+
+/**
+ * optional bool requiresHistoryStreaming = 6;
+ * @return {boolean}
+ */
+proto.OrchestratorRequest.prototype.getRequireshistorystreaming = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 6, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.OrchestratorRequest} returns this
+ */
+proto.OrchestratorRequest.prototype.setRequireshistorystreaming = function(value) {
+  return jspb.Message.setProto3BooleanField(this, 6, value);
+};
+
+
+/**
+ * map<string, google.protobuf.Value> properties = 7;
+ * @param {boolean=} opt_noLazyCreate Do not create the map if
+ * empty, instead returning `undefined`
+ * @return {!jspb.Map<string,!proto.google.protobuf.Value>}
+ */
+proto.OrchestratorRequest.prototype.getPropertiesMap = function(opt_noLazyCreate) {
+  return /** @type {!jspb.Map<string,!proto.google.protobuf.Value>} */ (
+      jspb.Message.getMapField(this, 7, opt_noLazyCreate,
+      proto.google.protobuf.Value));
+};
+
+
+/**
+ * Clears values from the map. The map will be non-null.
+ * @return {!proto.OrchestratorRequest} returns this
+ */
+proto.OrchestratorRequest.prototype.clearPropertiesMap = function() {
+  this.getPropertiesMap().clear();
+  return this;};
+
+
+/**
+ * optional OrchestrationTraceContext orchestrationTraceContext = 8;
+ * @return {?proto.OrchestrationTraceContext}
+ */
+proto.OrchestratorRequest.prototype.getOrchestrationtracecontext = function() {
+  return /** @type{?proto.OrchestrationTraceContext} */ (
+    jspb.Message.getWrapperField(this, proto.OrchestrationTraceContext, 8));
+};
+
+
+/**
+ * @param {?proto.OrchestrationTraceContext|undefined} value
+ * @return {!proto.OrchestratorRequest} returns this
+*/
+proto.OrchestratorRequest.prototype.setOrchestrationtracecontext = function(value) {
+  return jspb.Message.setWrapperField(this, 8, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OrchestratorRequest} returns this
+ */
+proto.OrchestratorRequest.prototype.clearOrchestrationtracecontext = function() {
+  return this.setOrchestrationtracecontext(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OrchestratorRequest.prototype.hasOrchestrationtracecontext = function() {
+  return jspb.Message.getField(this, 8) != null;
+};
+
+
 
 /**
  * List of repeated fields within this message type.
@@ -9684,7 +15694,13 @@ proto.OrchestratorResponse.toObject = function(includeInstance, msg) {
     instanceid: jspb.Message.getFieldWithDefault(msg, 1, ""),
     actionsList: jspb.Message.toObjectList(msg.getActionsList(),
     proto.OrchestratorAction.toObject, includeInstance),
-    customstatus: (f = msg.getCustomstatus()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f)
+    customstatus: (f = msg.getCustomstatus()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    completiontoken: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    numeventsprocessed: (f = msg.getNumeventsprocessed()) && google_protobuf_wrappers_pb.Int32Value.toObject(includeInstance, f),
+    orchestrationtracecontext: (f = msg.getOrchestrationtracecontext()) && proto.OrchestrationTraceContext.toObject(includeInstance, f),
+    requireshistory: jspb.Message.getBooleanFieldWithDefault(msg, 7, false),
+    ispartial: jspb.Message.getBooleanFieldWithDefault(msg, 8, false),
+    chunkindex: (f = msg.getChunkindex()) && google_protobuf_wrappers_pb.Int32Value.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -9734,6 +15750,33 @@ proto.OrchestratorResponse.deserializeBinaryFromReader = function(msg, reader) {
       var value = new google_protobuf_wrappers_pb.StringValue;
       reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
       msg.setCustomstatus(value);
+      break;
+    case 4:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setCompletiontoken(value);
+      break;
+    case 5:
+      var value = new google_protobuf_wrappers_pb.Int32Value;
+      reader.readMessage(value,google_protobuf_wrappers_pb.Int32Value.deserializeBinaryFromReader);
+      msg.setNumeventsprocessed(value);
+      break;
+    case 6:
+      var value = new proto.OrchestrationTraceContext;
+      reader.readMessage(value,proto.OrchestrationTraceContext.deserializeBinaryFromReader);
+      msg.setOrchestrationtracecontext(value);
+      break;
+    case 7:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setRequireshistory(value);
+      break;
+    case 8:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setIspartial(value);
+      break;
+    case 9:
+      var value = new google_protobuf_wrappers_pb.Int32Value;
+      reader.readMessage(value,google_protobuf_wrappers_pb.Int32Value.deserializeBinaryFromReader);
+      msg.setChunkindex(value);
       break;
     default:
       reader.skipField();
@@ -9785,6 +15828,51 @@ proto.OrchestratorResponse.serializeBinaryToWriter = function(message, writer) {
       3,
       f,
       google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getCompletiontoken();
+  if (f.length > 0) {
+    writer.writeString(
+      4,
+      f
+    );
+  }
+  f = message.getNumeventsprocessed();
+  if (f != null) {
+    writer.writeMessage(
+      5,
+      f,
+      google_protobuf_wrappers_pb.Int32Value.serializeBinaryToWriter
+    );
+  }
+  f = message.getOrchestrationtracecontext();
+  if (f != null) {
+    writer.writeMessage(
+      6,
+      f,
+      proto.OrchestrationTraceContext.serializeBinaryToWriter
+    );
+  }
+  f = message.getRequireshistory();
+  if (f) {
+    writer.writeBool(
+      7,
+      f
+    );
+  }
+  f = message.getIspartial();
+  if (f) {
+    writer.writeBool(
+      8,
+      f
+    );
+  }
+  f = message.getChunkindex();
+  if (f != null) {
+    writer.writeMessage(
+      9,
+      f,
+      google_protobuf_wrappers_pb.Int32Value.serializeBinaryToWriter
     );
   }
 };
@@ -9883,6 +15971,171 @@ proto.OrchestratorResponse.prototype.hasCustomstatus = function() {
 };
 
 
+/**
+ * optional string completionToken = 4;
+ * @return {string}
+ */
+proto.OrchestratorResponse.prototype.getCompletiontoken = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 4, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.OrchestratorResponse} returns this
+ */
+proto.OrchestratorResponse.prototype.setCompletiontoken = function(value) {
+  return jspb.Message.setProto3StringField(this, 4, value);
+};
+
+
+/**
+ * optional google.protobuf.Int32Value numEventsProcessed = 5;
+ * @return {?proto.google.protobuf.Int32Value}
+ */
+proto.OrchestratorResponse.prototype.getNumeventsprocessed = function() {
+  return /** @type{?proto.google.protobuf.Int32Value} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.Int32Value, 5));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Int32Value|undefined} value
+ * @return {!proto.OrchestratorResponse} returns this
+*/
+proto.OrchestratorResponse.prototype.setNumeventsprocessed = function(value) {
+  return jspb.Message.setWrapperField(this, 5, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OrchestratorResponse} returns this
+ */
+proto.OrchestratorResponse.prototype.clearNumeventsprocessed = function() {
+  return this.setNumeventsprocessed(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OrchestratorResponse.prototype.hasNumeventsprocessed = function() {
+  return jspb.Message.getField(this, 5) != null;
+};
+
+
+/**
+ * optional OrchestrationTraceContext orchestrationTraceContext = 6;
+ * @return {?proto.OrchestrationTraceContext}
+ */
+proto.OrchestratorResponse.prototype.getOrchestrationtracecontext = function() {
+  return /** @type{?proto.OrchestrationTraceContext} */ (
+    jspb.Message.getWrapperField(this, proto.OrchestrationTraceContext, 6));
+};
+
+
+/**
+ * @param {?proto.OrchestrationTraceContext|undefined} value
+ * @return {!proto.OrchestratorResponse} returns this
+*/
+proto.OrchestratorResponse.prototype.setOrchestrationtracecontext = function(value) {
+  return jspb.Message.setWrapperField(this, 6, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OrchestratorResponse} returns this
+ */
+proto.OrchestratorResponse.prototype.clearOrchestrationtracecontext = function() {
+  return this.setOrchestrationtracecontext(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OrchestratorResponse.prototype.hasOrchestrationtracecontext = function() {
+  return jspb.Message.getField(this, 6) != null;
+};
+
+
+/**
+ * optional bool requiresHistory = 7;
+ * @return {boolean}
+ */
+proto.OrchestratorResponse.prototype.getRequireshistory = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 7, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.OrchestratorResponse} returns this
+ */
+proto.OrchestratorResponse.prototype.setRequireshistory = function(value) {
+  return jspb.Message.setProto3BooleanField(this, 7, value);
+};
+
+
+/**
+ * optional bool isPartial = 8;
+ * @return {boolean}
+ */
+proto.OrchestratorResponse.prototype.getIspartial = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 8, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.OrchestratorResponse} returns this
+ */
+proto.OrchestratorResponse.prototype.setIspartial = function(value) {
+  return jspb.Message.setProto3BooleanField(this, 8, value);
+};
+
+
+/**
+ * optional google.protobuf.Int32Value chunkIndex = 9;
+ * @return {?proto.google.protobuf.Int32Value}
+ */
+proto.OrchestratorResponse.prototype.getChunkindex = function() {
+  return /** @type{?proto.google.protobuf.Int32Value} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.Int32Value, 9));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Int32Value|undefined} value
+ * @return {!proto.OrchestratorResponse} returns this
+*/
+proto.OrchestratorResponse.prototype.setChunkindex = function(value) {
+  return jspb.Message.setWrapperField(this, 9, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OrchestratorResponse} returns this
+ */
+proto.OrchestratorResponse.prototype.clearChunkindex = function() {
+  return this.setChunkindex(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OrchestratorResponse.prototype.hasChunkindex = function() {
+  return jspb.Message.getField(this, 9) != null;
+};
+
+
 
 
 
@@ -9919,7 +16172,12 @@ proto.CreateInstanceRequest.toObject = function(includeInstance, msg) {
     name: jspb.Message.getFieldWithDefault(msg, 2, ""),
     version: (f = msg.getVersion()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
     input: (f = msg.getInput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
-    scheduledstarttimestamp: (f = msg.getScheduledstarttimestamp()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f)
+    scheduledstarttimestamp: (f = msg.getScheduledstarttimestamp()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f),
+    orchestrationidreusepolicy: (f = msg.getOrchestrationidreusepolicy()) && proto.OrchestrationIdReusePolicy.toObject(includeInstance, f),
+    executionid: (f = msg.getExecutionid()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    tagsMap: (f = msg.getTagsMap()) ? f.toObject(includeInstance, undefined) : [],
+    parenttracecontext: (f = msg.getParenttracecontext()) && proto.TraceContext.toObject(includeInstance, f),
+    requesttime: (f = msg.getRequesttime()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -9978,6 +16236,32 @@ proto.CreateInstanceRequest.deserializeBinaryFromReader = function(msg, reader) 
       var value = new google_protobuf_timestamp_pb.Timestamp;
       reader.readMessage(value,google_protobuf_timestamp_pb.Timestamp.deserializeBinaryFromReader);
       msg.setScheduledstarttimestamp(value);
+      break;
+    case 6:
+      var value = new proto.OrchestrationIdReusePolicy;
+      reader.readMessage(value,proto.OrchestrationIdReusePolicy.deserializeBinaryFromReader);
+      msg.setOrchestrationidreusepolicy(value);
+      break;
+    case 7:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setExecutionid(value);
+      break;
+    case 8:
+      var value = msg.getTagsMap();
+      reader.readMessage(value, function(message, reader) {
+        jspb.Map.deserializeBinary(message, reader, jspb.BinaryReader.prototype.readString, jspb.BinaryReader.prototype.readString, null, "", "");
+         });
+      break;
+    case 9:
+      var value = new proto.TraceContext;
+      reader.readMessage(value,proto.TraceContext.deserializeBinaryFromReader);
+      msg.setParenttracecontext(value);
+      break;
+    case 10:
+      var value = new google_protobuf_timestamp_pb.Timestamp;
+      reader.readMessage(value,google_protobuf_timestamp_pb.Timestamp.deserializeBinaryFromReader);
+      msg.setRequesttime(value);
       break;
     default:
       reader.skipField();
@@ -10042,6 +16326,42 @@ proto.CreateInstanceRequest.serializeBinaryToWriter = function(message, writer) 
   if (f != null) {
     writer.writeMessage(
       5,
+      f,
+      google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
+    );
+  }
+  f = message.getOrchestrationidreusepolicy();
+  if (f != null) {
+    writer.writeMessage(
+      6,
+      f,
+      proto.OrchestrationIdReusePolicy.serializeBinaryToWriter
+    );
+  }
+  f = message.getExecutionid();
+  if (f != null) {
+    writer.writeMessage(
+      7,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getTagsMap(true);
+  if (f && f.getLength() > 0) {
+    f.serializeBinary(8, writer, jspb.BinaryWriter.prototype.writeString, jspb.BinaryWriter.prototype.writeString);
+  }
+  f = message.getParenttracecontext();
+  if (f != null) {
+    writer.writeMessage(
+      9,
+      f,
+      proto.TraceContext.serializeBinaryToWriter
+    );
+  }
+  f = message.getRequesttime();
+  if (f != null) {
+    writer.writeMessage(
+      10,
       f,
       google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
     );
@@ -10193,6 +16513,334 @@ proto.CreateInstanceRequest.prototype.clearScheduledstarttimestamp = function() 
  */
 proto.CreateInstanceRequest.prototype.hasScheduledstarttimestamp = function() {
   return jspb.Message.getField(this, 5) != null;
+};
+
+
+/**
+ * optional OrchestrationIdReusePolicy orchestrationIdReusePolicy = 6;
+ * @return {?proto.OrchestrationIdReusePolicy}
+ */
+proto.CreateInstanceRequest.prototype.getOrchestrationidreusepolicy = function() {
+  return /** @type{?proto.OrchestrationIdReusePolicy} */ (
+    jspb.Message.getWrapperField(this, proto.OrchestrationIdReusePolicy, 6));
+};
+
+
+/**
+ * @param {?proto.OrchestrationIdReusePolicy|undefined} value
+ * @return {!proto.CreateInstanceRequest} returns this
+*/
+proto.CreateInstanceRequest.prototype.setOrchestrationidreusepolicy = function(value) {
+  return jspb.Message.setWrapperField(this, 6, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.CreateInstanceRequest} returns this
+ */
+proto.CreateInstanceRequest.prototype.clearOrchestrationidreusepolicy = function() {
+  return this.setOrchestrationidreusepolicy(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.CreateInstanceRequest.prototype.hasOrchestrationidreusepolicy = function() {
+  return jspb.Message.getField(this, 6) != null;
+};
+
+
+/**
+ * optional google.protobuf.StringValue executionId = 7;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.CreateInstanceRequest.prototype.getExecutionid = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 7));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.CreateInstanceRequest} returns this
+*/
+proto.CreateInstanceRequest.prototype.setExecutionid = function(value) {
+  return jspb.Message.setWrapperField(this, 7, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.CreateInstanceRequest} returns this
+ */
+proto.CreateInstanceRequest.prototype.clearExecutionid = function() {
+  return this.setExecutionid(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.CreateInstanceRequest.prototype.hasExecutionid = function() {
+  return jspb.Message.getField(this, 7) != null;
+};
+
+
+/**
+ * map<string, string> tags = 8;
+ * @param {boolean=} opt_noLazyCreate Do not create the map if
+ * empty, instead returning `undefined`
+ * @return {!jspb.Map<string,string>}
+ */
+proto.CreateInstanceRequest.prototype.getTagsMap = function(opt_noLazyCreate) {
+  return /** @type {!jspb.Map<string,string>} */ (
+      jspb.Message.getMapField(this, 8, opt_noLazyCreate,
+      null));
+};
+
+
+/**
+ * Clears values from the map. The map will be non-null.
+ * @return {!proto.CreateInstanceRequest} returns this
+ */
+proto.CreateInstanceRequest.prototype.clearTagsMap = function() {
+  this.getTagsMap().clear();
+  return this;};
+
+
+/**
+ * optional TraceContext parentTraceContext = 9;
+ * @return {?proto.TraceContext}
+ */
+proto.CreateInstanceRequest.prototype.getParenttracecontext = function() {
+  return /** @type{?proto.TraceContext} */ (
+    jspb.Message.getWrapperField(this, proto.TraceContext, 9));
+};
+
+
+/**
+ * @param {?proto.TraceContext|undefined} value
+ * @return {!proto.CreateInstanceRequest} returns this
+*/
+proto.CreateInstanceRequest.prototype.setParenttracecontext = function(value) {
+  return jspb.Message.setWrapperField(this, 9, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.CreateInstanceRequest} returns this
+ */
+proto.CreateInstanceRequest.prototype.clearParenttracecontext = function() {
+  return this.setParenttracecontext(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.CreateInstanceRequest.prototype.hasParenttracecontext = function() {
+  return jspb.Message.getField(this, 9) != null;
+};
+
+
+/**
+ * optional google.protobuf.Timestamp requestTime = 10;
+ * @return {?proto.google.protobuf.Timestamp}
+ */
+proto.CreateInstanceRequest.prototype.getRequesttime = function() {
+  return /** @type{?proto.google.protobuf.Timestamp} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_timestamp_pb.Timestamp, 10));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Timestamp|undefined} value
+ * @return {!proto.CreateInstanceRequest} returns this
+*/
+proto.CreateInstanceRequest.prototype.setRequesttime = function(value) {
+  return jspb.Message.setWrapperField(this, 10, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.CreateInstanceRequest} returns this
+ */
+proto.CreateInstanceRequest.prototype.clearRequesttime = function() {
+  return this.setRequesttime(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.CreateInstanceRequest.prototype.hasRequesttime = function() {
+  return jspb.Message.getField(this, 10) != null;
+};
+
+
+
+/**
+ * List of repeated fields within this message type.
+ * @private {!Array<number>}
+ * @const
+ */
+proto.OrchestrationIdReusePolicy.repeatedFields_ = [1];
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.OrchestrationIdReusePolicy.prototype.toObject = function(opt_includeInstance) {
+  return proto.OrchestrationIdReusePolicy.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.OrchestrationIdReusePolicy} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.OrchestrationIdReusePolicy.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    replaceablestatusList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined : f
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.OrchestrationIdReusePolicy}
+ */
+proto.OrchestrationIdReusePolicy.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.OrchestrationIdReusePolicy;
+  return proto.OrchestrationIdReusePolicy.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.OrchestrationIdReusePolicy} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.OrchestrationIdReusePolicy}
+ */
+proto.OrchestrationIdReusePolicy.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var values = /** @type {!Array<!proto.OrchestrationStatus>} */ (reader.isDelimited() ? reader.readPackedEnum() : [reader.readEnum()]);
+      for (var i = 0; i < values.length; i++) {
+        msg.addReplaceablestatus(values[i]);
+      }
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.OrchestrationIdReusePolicy.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.OrchestrationIdReusePolicy.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.OrchestrationIdReusePolicy} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.OrchestrationIdReusePolicy.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getReplaceablestatusList();
+  if (f.length > 0) {
+    writer.writePackedEnum(
+      1,
+      f
+    );
+  }
+};
+
+
+/**
+ * repeated OrchestrationStatus replaceableStatus = 1;
+ * @return {!Array<!proto.OrchestrationStatus>}
+ */
+proto.OrchestrationIdReusePolicy.prototype.getReplaceablestatusList = function() {
+  return /** @type {!Array<!proto.OrchestrationStatus>} */ (jspb.Message.getRepeatedField(this, 1));
+};
+
+
+/**
+ * @param {!Array<!proto.OrchestrationStatus>} value
+ * @return {!proto.OrchestrationIdReusePolicy} returns this
+ */
+proto.OrchestrationIdReusePolicy.prototype.setReplaceablestatusList = function(value) {
+  return jspb.Message.setField(this, 1, value || []);
+};
+
+
+/**
+ * @param {!proto.OrchestrationStatus} value
+ * @param {number=} opt_index
+ * @return {!proto.OrchestrationIdReusePolicy} returns this
+ */
+proto.OrchestrationIdReusePolicy.prototype.addReplaceablestatus = function(value, opt_index) {
+  return jspb.Message.addToRepeatedField(this, 1, value, opt_index);
+};
+
+
+/**
+ * Clears the list making it empty but non-null.
+ * @return {!proto.OrchestrationIdReusePolicy} returns this
+ */
+proto.OrchestrationIdReusePolicy.prototype.clearReplaceablestatusList = function() {
+  return this.setReplaceablestatusList([]);
 };
 
 
@@ -10991,7 +17639,11 @@ proto.OrchestrationState.toObject = function(includeInstance, msg) {
     input: (f = msg.getInput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
     output: (f = msg.getOutput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
     customstatus: (f = msg.getCustomstatus()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
-    failuredetails: (f = msg.getFailuredetails()) && proto.TaskFailureDetails.toObject(includeInstance, f)
+    failuredetails: (f = msg.getFailuredetails()) && proto.TaskFailureDetails.toObject(includeInstance, f),
+    executionid: (f = msg.getExecutionid()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    completedtimestamp: (f = msg.getCompletedtimestamp()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f),
+    parentinstanceid: (f = msg.getParentinstanceid()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    tagsMap: (f = msg.getTagsMap()) ? f.toObject(includeInstance, undefined) : []
   };
 
   if (includeInstance) {
@@ -11079,6 +17731,27 @@ proto.OrchestrationState.deserializeBinaryFromReader = function(msg, reader) {
       var value = new proto.TaskFailureDetails;
       reader.readMessage(value,proto.TaskFailureDetails.deserializeBinaryFromReader);
       msg.setFailuredetails(value);
+      break;
+    case 12:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setExecutionid(value);
+      break;
+    case 13:
+      var value = new google_protobuf_timestamp_pb.Timestamp;
+      reader.readMessage(value,google_protobuf_timestamp_pb.Timestamp.deserializeBinaryFromReader);
+      msg.setCompletedtimestamp(value);
+      break;
+    case 14:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setParentinstanceid(value);
+      break;
+    case 15:
+      var value = msg.getTagsMap();
+      reader.readMessage(value, function(message, reader) {
+        jspb.Map.deserializeBinary(message, reader, jspb.BinaryReader.prototype.readString, jspb.BinaryReader.prototype.readString, null, "", "");
+         });
       break;
     default:
       reader.skipField();
@@ -11193,6 +17866,34 @@ proto.OrchestrationState.serializeBinaryToWriter = function(message, writer) {
       f,
       proto.TaskFailureDetails.serializeBinaryToWriter
     );
+  }
+  f = message.getExecutionid();
+  if (f != null) {
+    writer.writeMessage(
+      12,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getCompletedtimestamp();
+  if (f != null) {
+    writer.writeMessage(
+      13,
+      f,
+      google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
+    );
+  }
+  f = message.getParentinstanceid();
+  if (f != null) {
+    writer.writeMessage(
+      14,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getTagsMap(true);
+  if (f && f.getLength() > 0) {
+    f.serializeBinary(15, writer, jspb.BinaryWriter.prototype.writeString, jspb.BinaryWriter.prototype.writeString);
   }
 };
 
@@ -11547,6 +18248,139 @@ proto.OrchestrationState.prototype.hasFailuredetails = function() {
 };
 
 
+/**
+ * optional google.protobuf.StringValue executionId = 12;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.OrchestrationState.prototype.getExecutionid = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 12));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.OrchestrationState} returns this
+*/
+proto.OrchestrationState.prototype.setExecutionid = function(value) {
+  return jspb.Message.setWrapperField(this, 12, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OrchestrationState} returns this
+ */
+proto.OrchestrationState.prototype.clearExecutionid = function() {
+  return this.setExecutionid(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OrchestrationState.prototype.hasExecutionid = function() {
+  return jspb.Message.getField(this, 12) != null;
+};
+
+
+/**
+ * optional google.protobuf.Timestamp completedTimestamp = 13;
+ * @return {?proto.google.protobuf.Timestamp}
+ */
+proto.OrchestrationState.prototype.getCompletedtimestamp = function() {
+  return /** @type{?proto.google.protobuf.Timestamp} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_timestamp_pb.Timestamp, 13));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Timestamp|undefined} value
+ * @return {!proto.OrchestrationState} returns this
+*/
+proto.OrchestrationState.prototype.setCompletedtimestamp = function(value) {
+  return jspb.Message.setWrapperField(this, 13, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OrchestrationState} returns this
+ */
+proto.OrchestrationState.prototype.clearCompletedtimestamp = function() {
+  return this.setCompletedtimestamp(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OrchestrationState.prototype.hasCompletedtimestamp = function() {
+  return jspb.Message.getField(this, 13) != null;
+};
+
+
+/**
+ * optional google.protobuf.StringValue parentInstanceId = 14;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.OrchestrationState.prototype.getParentinstanceid = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 14));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.OrchestrationState} returns this
+*/
+proto.OrchestrationState.prototype.setParentinstanceid = function(value) {
+  return jspb.Message.setWrapperField(this, 14, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OrchestrationState} returns this
+ */
+proto.OrchestrationState.prototype.clearParentinstanceid = function() {
+  return this.setParentinstanceid(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OrchestrationState.prototype.hasParentinstanceid = function() {
+  return jspb.Message.getField(this, 14) != null;
+};
+
+
+/**
+ * map<string, string> tags = 15;
+ * @param {boolean=} opt_noLazyCreate Do not create the map if
+ * empty, instead returning `undefined`
+ * @return {!jspb.Map<string,string>}
+ */
+proto.OrchestrationState.prototype.getTagsMap = function(opt_noLazyCreate) {
+  return /** @type {!jspb.Map<string,string>} */ (
+      jspb.Message.getMapField(this, 15, opt_noLazyCreate,
+      null));
+};
+
+
+/**
+ * Clears values from the map. The map will be non-null.
+ * @return {!proto.OrchestrationState} returns this
+ */
+proto.OrchestrationState.prototype.clearTagsMap = function() {
+  this.getTagsMap().clear();
+  return this;};
+
+
 
 
 
@@ -11892,7 +18726,8 @@ proto.TerminateRequest.prototype.toObject = function(opt_includeInstance) {
 proto.TerminateRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
     instanceid: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    output: (f = msg.getOutput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f)
+    output: (f = msg.getOutput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    recursive: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
   };
 
   if (includeInstance) {
@@ -11938,6 +18773,10 @@ proto.TerminateRequest.deserializeBinaryFromReader = function(msg, reader) {
       reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
       msg.setOutput(value);
       break;
+    case 3:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setRecursive(value);
+      break;
     default:
       reader.skipField();
       break;
@@ -11980,6 +18819,13 @@ proto.TerminateRequest.serializeBinaryToWriter = function(message, writer) {
       2,
       f,
       google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getRecursive();
+  if (f) {
+    writer.writeBool(
+      3,
+      f
     );
   }
 };
@@ -12037,6 +18883,24 @@ proto.TerminateRequest.prototype.clearOutput = function() {
  */
 proto.TerminateRequest.prototype.hasOutput = function() {
   return jspb.Message.getField(this, 2) != null;
+};
+
+
+/**
+ * optional bool recursive = 3;
+ * @return {boolean}
+ */
+proto.TerminateRequest.prototype.getRecursive = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 3, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.TerminateRequest} returns this
+ */
+proto.TerminateRequest.prototype.setRecursive = function(value) {
+  return jspb.Message.setProto3BooleanField(this, 3, value);
 };
 
 
@@ -13544,6 +20408,554 @@ proto.QueryInstancesResponse.prototype.hasContinuationtoken = function() {
 
 
 /**
+ * List of repeated fields within this message type.
+ * @private {!Array<number>}
+ * @const
+ */
+proto.ListInstanceIdsRequest.repeatedFields_ = [1];
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.ListInstanceIdsRequest.prototype.toObject = function(opt_includeInstance) {
+  return proto.ListInstanceIdsRequest.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.ListInstanceIdsRequest} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.ListInstanceIdsRequest.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    runtimestatusList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined : f,
+    completedtimefrom: (f = msg.getCompletedtimefrom()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f),
+    completedtimeto: (f = msg.getCompletedtimeto()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f),
+    pagesize: jspb.Message.getFieldWithDefault(msg, 4, 0),
+    lastinstancekey: (f = msg.getLastinstancekey()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.ListInstanceIdsRequest}
+ */
+proto.ListInstanceIdsRequest.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.ListInstanceIdsRequest;
+  return proto.ListInstanceIdsRequest.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.ListInstanceIdsRequest} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.ListInstanceIdsRequest}
+ */
+proto.ListInstanceIdsRequest.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var values = /** @type {!Array<!proto.OrchestrationStatus>} */ (reader.isDelimited() ? reader.readPackedEnum() : [reader.readEnum()]);
+      for (var i = 0; i < values.length; i++) {
+        msg.addRuntimestatus(values[i]);
+      }
+      break;
+    case 2:
+      var value = new google_protobuf_timestamp_pb.Timestamp;
+      reader.readMessage(value,google_protobuf_timestamp_pb.Timestamp.deserializeBinaryFromReader);
+      msg.setCompletedtimefrom(value);
+      break;
+    case 3:
+      var value = new google_protobuf_timestamp_pb.Timestamp;
+      reader.readMessage(value,google_protobuf_timestamp_pb.Timestamp.deserializeBinaryFromReader);
+      msg.setCompletedtimeto(value);
+      break;
+    case 4:
+      var value = /** @type {number} */ (reader.readInt32());
+      msg.setPagesize(value);
+      break;
+    case 5:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setLastinstancekey(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.ListInstanceIdsRequest.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.ListInstanceIdsRequest.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.ListInstanceIdsRequest} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.ListInstanceIdsRequest.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getRuntimestatusList();
+  if (f.length > 0) {
+    writer.writePackedEnum(
+      1,
+      f
+    );
+  }
+  f = message.getCompletedtimefrom();
+  if (f != null) {
+    writer.writeMessage(
+      2,
+      f,
+      google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
+    );
+  }
+  f = message.getCompletedtimeto();
+  if (f != null) {
+    writer.writeMessage(
+      3,
+      f,
+      google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
+    );
+  }
+  f = message.getPagesize();
+  if (f !== 0) {
+    writer.writeInt32(
+      4,
+      f
+    );
+  }
+  f = message.getLastinstancekey();
+  if (f != null) {
+    writer.writeMessage(
+      5,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * repeated OrchestrationStatus runtimeStatus = 1;
+ * @return {!Array<!proto.OrchestrationStatus>}
+ */
+proto.ListInstanceIdsRequest.prototype.getRuntimestatusList = function() {
+  return /** @type {!Array<!proto.OrchestrationStatus>} */ (jspb.Message.getRepeatedField(this, 1));
+};
+
+
+/**
+ * @param {!Array<!proto.OrchestrationStatus>} value
+ * @return {!proto.ListInstanceIdsRequest} returns this
+ */
+proto.ListInstanceIdsRequest.prototype.setRuntimestatusList = function(value) {
+  return jspb.Message.setField(this, 1, value || []);
+};
+
+
+/**
+ * @param {!proto.OrchestrationStatus} value
+ * @param {number=} opt_index
+ * @return {!proto.ListInstanceIdsRequest} returns this
+ */
+proto.ListInstanceIdsRequest.prototype.addRuntimestatus = function(value, opt_index) {
+  return jspb.Message.addToRepeatedField(this, 1, value, opt_index);
+};
+
+
+/**
+ * Clears the list making it empty but non-null.
+ * @return {!proto.ListInstanceIdsRequest} returns this
+ */
+proto.ListInstanceIdsRequest.prototype.clearRuntimestatusList = function() {
+  return this.setRuntimestatusList([]);
+};
+
+
+/**
+ * optional google.protobuf.Timestamp completedTimeFrom = 2;
+ * @return {?proto.google.protobuf.Timestamp}
+ */
+proto.ListInstanceIdsRequest.prototype.getCompletedtimefrom = function() {
+  return /** @type{?proto.google.protobuf.Timestamp} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_timestamp_pb.Timestamp, 2));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Timestamp|undefined} value
+ * @return {!proto.ListInstanceIdsRequest} returns this
+*/
+proto.ListInstanceIdsRequest.prototype.setCompletedtimefrom = function(value) {
+  return jspb.Message.setWrapperField(this, 2, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.ListInstanceIdsRequest} returns this
+ */
+proto.ListInstanceIdsRequest.prototype.clearCompletedtimefrom = function() {
+  return this.setCompletedtimefrom(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.ListInstanceIdsRequest.prototype.hasCompletedtimefrom = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+/**
+ * optional google.protobuf.Timestamp completedTimeTo = 3;
+ * @return {?proto.google.protobuf.Timestamp}
+ */
+proto.ListInstanceIdsRequest.prototype.getCompletedtimeto = function() {
+  return /** @type{?proto.google.protobuf.Timestamp} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_timestamp_pb.Timestamp, 3));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Timestamp|undefined} value
+ * @return {!proto.ListInstanceIdsRequest} returns this
+*/
+proto.ListInstanceIdsRequest.prototype.setCompletedtimeto = function(value) {
+  return jspb.Message.setWrapperField(this, 3, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.ListInstanceIdsRequest} returns this
+ */
+proto.ListInstanceIdsRequest.prototype.clearCompletedtimeto = function() {
+  return this.setCompletedtimeto(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.ListInstanceIdsRequest.prototype.hasCompletedtimeto = function() {
+  return jspb.Message.getField(this, 3) != null;
+};
+
+
+/**
+ * optional int32 pageSize = 4;
+ * @return {number}
+ */
+proto.ListInstanceIdsRequest.prototype.getPagesize = function() {
+  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 4, 0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.ListInstanceIdsRequest} returns this
+ */
+proto.ListInstanceIdsRequest.prototype.setPagesize = function(value) {
+  return jspb.Message.setProto3IntField(this, 4, value);
+};
+
+
+/**
+ * optional google.protobuf.StringValue lastInstanceKey = 5;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.ListInstanceIdsRequest.prototype.getLastinstancekey = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 5));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.ListInstanceIdsRequest} returns this
+*/
+proto.ListInstanceIdsRequest.prototype.setLastinstancekey = function(value) {
+  return jspb.Message.setWrapperField(this, 5, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.ListInstanceIdsRequest} returns this
+ */
+proto.ListInstanceIdsRequest.prototype.clearLastinstancekey = function() {
+  return this.setLastinstancekey(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.ListInstanceIdsRequest.prototype.hasLastinstancekey = function() {
+  return jspb.Message.getField(this, 5) != null;
+};
+
+
+
+/**
+ * List of repeated fields within this message type.
+ * @private {!Array<number>}
+ * @const
+ */
+proto.ListInstanceIdsResponse.repeatedFields_ = [1];
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.ListInstanceIdsResponse.prototype.toObject = function(opt_includeInstance) {
+  return proto.ListInstanceIdsResponse.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.ListInstanceIdsResponse} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.ListInstanceIdsResponse.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    instanceidsList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined : f,
+    lastinstancekey: (f = msg.getLastinstancekey()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.ListInstanceIdsResponse}
+ */
+proto.ListInstanceIdsResponse.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.ListInstanceIdsResponse;
+  return proto.ListInstanceIdsResponse.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.ListInstanceIdsResponse} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.ListInstanceIdsResponse}
+ */
+proto.ListInstanceIdsResponse.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.addInstanceids(value);
+      break;
+    case 2:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setLastinstancekey(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.ListInstanceIdsResponse.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.ListInstanceIdsResponse.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.ListInstanceIdsResponse} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.ListInstanceIdsResponse.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getInstanceidsList();
+  if (f.length > 0) {
+    writer.writeRepeatedString(
+      1,
+      f
+    );
+  }
+  f = message.getLastinstancekey();
+  if (f != null) {
+    writer.writeMessage(
+      2,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * repeated string instanceIds = 1;
+ * @return {!Array<string>}
+ */
+proto.ListInstanceIdsResponse.prototype.getInstanceidsList = function() {
+  return /** @type {!Array<string>} */ (jspb.Message.getRepeatedField(this, 1));
+};
+
+
+/**
+ * @param {!Array<string>} value
+ * @return {!proto.ListInstanceIdsResponse} returns this
+ */
+proto.ListInstanceIdsResponse.prototype.setInstanceidsList = function(value) {
+  return jspb.Message.setField(this, 1, value || []);
+};
+
+
+/**
+ * @param {string} value
+ * @param {number=} opt_index
+ * @return {!proto.ListInstanceIdsResponse} returns this
+ */
+proto.ListInstanceIdsResponse.prototype.addInstanceids = function(value, opt_index) {
+  return jspb.Message.addToRepeatedField(this, 1, value, opt_index);
+};
+
+
+/**
+ * Clears the list making it empty but non-null.
+ * @return {!proto.ListInstanceIdsResponse} returns this
+ */
+proto.ListInstanceIdsResponse.prototype.clearInstanceidsList = function() {
+  return this.setInstanceidsList([]);
+};
+
+
+/**
+ * optional google.protobuf.StringValue lastInstanceKey = 2;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.ListInstanceIdsResponse.prototype.getLastinstancekey = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 2));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.ListInstanceIdsResponse} returns this
+*/
+proto.ListInstanceIdsResponse.prototype.setLastinstancekey = function(value) {
+  return jspb.Message.setWrapperField(this, 2, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.ListInstanceIdsResponse} returns this
+ */
+proto.ListInstanceIdsResponse.prototype.clearLastinstancekey = function() {
+  return this.setLastinstancekey(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.ListInstanceIdsResponse.prototype.hasLastinstancekey = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+
+/**
  * Oneof group definitions for this message. Each group defines the field
  * numbers belonging to that group. When of these fields' value is set, all
  * other fields in the group are cleared. During deserialization, if multiple
@@ -13551,7 +20963,7 @@ proto.QueryInstancesResponse.prototype.hasContinuationtoken = function() {
  * @private {!Array<!Array<number>>}
  * @const
  */
-proto.PurgeInstancesRequest.oneofGroups_ = [[1,2]];
+proto.PurgeInstancesRequest.oneofGroups_ = [[1,2,4]];
 
 /**
  * @enum {number}
@@ -13559,7 +20971,8 @@ proto.PurgeInstancesRequest.oneofGroups_ = [[1,2]];
 proto.PurgeInstancesRequest.RequestCase = {
   REQUEST_NOT_SET: 0,
   INSTANCEID: 1,
-  PURGEINSTANCEFILTER: 2
+  PURGEINSTANCEFILTER: 2,
+  INSTANCEBATCH: 4
 };
 
 /**
@@ -13601,7 +21014,10 @@ proto.PurgeInstancesRequest.prototype.toObject = function(opt_includeInstance) {
 proto.PurgeInstancesRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
     instanceid: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    purgeinstancefilter: (f = msg.getPurgeinstancefilter()) && proto.PurgeInstanceFilter.toObject(includeInstance, f)
+    purgeinstancefilter: (f = msg.getPurgeinstancefilter()) && proto.PurgeInstanceFilter.toObject(includeInstance, f),
+    instancebatch: (f = msg.getInstancebatch()) && proto.InstanceBatch.toObject(includeInstance, f),
+    recursive: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
+    isorchestration: jspb.Message.getBooleanFieldWithDefault(msg, 5, false)
   };
 
   if (includeInstance) {
@@ -13647,6 +21063,19 @@ proto.PurgeInstancesRequest.deserializeBinaryFromReader = function(msg, reader) 
       reader.readMessage(value,proto.PurgeInstanceFilter.deserializeBinaryFromReader);
       msg.setPurgeinstancefilter(value);
       break;
+    case 4:
+      var value = new proto.InstanceBatch;
+      reader.readMessage(value,proto.InstanceBatch.deserializeBinaryFromReader);
+      msg.setInstancebatch(value);
+      break;
+    case 3:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setRecursive(value);
+      break;
+    case 5:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setIsorchestration(value);
+      break;
     default:
       reader.skipField();
       break;
@@ -13689,6 +21118,28 @@ proto.PurgeInstancesRequest.serializeBinaryToWriter = function(message, writer) 
       2,
       f,
       proto.PurgeInstanceFilter.serializeBinaryToWriter
+    );
+  }
+  f = message.getInstancebatch();
+  if (f != null) {
+    writer.writeMessage(
+      4,
+      f,
+      proto.InstanceBatch.serializeBinaryToWriter
+    );
+  }
+  f = message.getRecursive();
+  if (f) {
+    writer.writeBool(
+      3,
+      f
+    );
+  }
+  f = message.getIsorchestration();
+  if (f) {
+    writer.writeBool(
+      5,
+      f
     );
   }
 };
@@ -13767,6 +21218,79 @@ proto.PurgeInstancesRequest.prototype.hasPurgeinstancefilter = function() {
 };
 
 
+/**
+ * optional InstanceBatch instanceBatch = 4;
+ * @return {?proto.InstanceBatch}
+ */
+proto.PurgeInstancesRequest.prototype.getInstancebatch = function() {
+  return /** @type{?proto.InstanceBatch} */ (
+    jspb.Message.getWrapperField(this, proto.InstanceBatch, 4));
+};
+
+
+/**
+ * @param {?proto.InstanceBatch|undefined} value
+ * @return {!proto.PurgeInstancesRequest} returns this
+*/
+proto.PurgeInstancesRequest.prototype.setInstancebatch = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 4, proto.PurgeInstancesRequest.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.PurgeInstancesRequest} returns this
+ */
+proto.PurgeInstancesRequest.prototype.clearInstancebatch = function() {
+  return this.setInstancebatch(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.PurgeInstancesRequest.prototype.hasInstancebatch = function() {
+  return jspb.Message.getField(this, 4) != null;
+};
+
+
+/**
+ * optional bool recursive = 3;
+ * @return {boolean}
+ */
+proto.PurgeInstancesRequest.prototype.getRecursive = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 3, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.PurgeInstancesRequest} returns this
+ */
+proto.PurgeInstancesRequest.prototype.setRecursive = function(value) {
+  return jspb.Message.setProto3BooleanField(this, 3, value);
+};
+
+
+/**
+ * optional bool isOrchestration = 5;
+ * @return {boolean}
+ */
+proto.PurgeInstancesRequest.prototype.getIsorchestration = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 5, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.PurgeInstancesRequest} returns this
+ */
+proto.PurgeInstancesRequest.prototype.setIsorchestration = function(value) {
+  return jspb.Message.setProto3BooleanField(this, 5, value);
+};
+
+
 
 /**
  * List of repeated fields within this message type.
@@ -13808,7 +21332,8 @@ proto.PurgeInstanceFilter.toObject = function(includeInstance, msg) {
   var f, obj = {
     createdtimefrom: (f = msg.getCreatedtimefrom()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f),
     createdtimeto: (f = msg.getCreatedtimeto()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f),
-    runtimestatusList: (f = jspb.Message.getRepeatedField(msg, 3)) == null ? undefined : f
+    runtimestatusList: (f = jspb.Message.getRepeatedField(msg, 3)) == null ? undefined : f,
+    timeout: (f = msg.getTimeout()) && google_protobuf_duration_pb.Duration.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -13861,6 +21386,11 @@ proto.PurgeInstanceFilter.deserializeBinaryFromReader = function(msg, reader) {
         msg.addRuntimestatus(values[i]);
       }
       break;
+    case 4:
+      var value = new google_protobuf_duration_pb.Duration;
+      reader.readMessage(value,google_protobuf_duration_pb.Duration.deserializeBinaryFromReader);
+      msg.setTimeout(value);
+      break;
     default:
       reader.skipField();
       break;
@@ -13911,6 +21441,14 @@ proto.PurgeInstanceFilter.serializeBinaryToWriter = function(message, writer) {
     writer.writePackedEnum(
       3,
       f
+    );
+  }
+  f = message.getTimeout();
+  if (f != null) {
+    writer.writeMessage(
+      4,
+      f,
+      google_protobuf_duration_pb.Duration.serializeBinaryToWriter
     );
   }
 };
@@ -14027,6 +21565,43 @@ proto.PurgeInstanceFilter.prototype.clearRuntimestatusList = function() {
 };
 
 
+/**
+ * optional google.protobuf.Duration timeout = 4;
+ * @return {?proto.google.protobuf.Duration}
+ */
+proto.PurgeInstanceFilter.prototype.getTimeout = function() {
+  return /** @type{?proto.google.protobuf.Duration} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_duration_pb.Duration, 4));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Duration|undefined} value
+ * @return {!proto.PurgeInstanceFilter} returns this
+*/
+proto.PurgeInstanceFilter.prototype.setTimeout = function(value) {
+  return jspb.Message.setWrapperField(this, 4, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.PurgeInstanceFilter} returns this
+ */
+proto.PurgeInstanceFilter.prototype.clearTimeout = function() {
+  return this.setTimeout(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.PurgeInstanceFilter.prototype.hasTimeout = function() {
+  return jspb.Message.getField(this, 4) != null;
+};
+
+
 
 
 
@@ -14059,7 +21634,8 @@ proto.PurgeInstancesResponse.prototype.toObject = function(opt_includeInstance) 
  */
 proto.PurgeInstancesResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    deletedinstancecount: jspb.Message.getFieldWithDefault(msg, 1, 0)
+    deletedinstancecount: jspb.Message.getFieldWithDefault(msg, 1, 0),
+    iscomplete: (f = msg.getIscomplete()) && google_protobuf_wrappers_pb.BoolValue.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -14100,6 +21676,11 @@ proto.PurgeInstancesResponse.deserializeBinaryFromReader = function(msg, reader)
       var value = /** @type {number} */ (reader.readInt32());
       msg.setDeletedinstancecount(value);
       break;
+    case 2:
+      var value = new google_protobuf_wrappers_pb.BoolValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.BoolValue.deserializeBinaryFromReader);
+      msg.setIscomplete(value);
+      break;
     default:
       reader.skipField();
       break;
@@ -14136,6 +21717,14 @@ proto.PurgeInstancesResponse.serializeBinaryToWriter = function(message, writer)
       f
     );
   }
+  f = message.getIscomplete();
+  if (f != null) {
+    writer.writeMessage(
+      2,
+      f,
+      google_protobuf_wrappers_pb.BoolValue.serializeBinaryToWriter
+    );
+  }
 };
 
 
@@ -14154,6 +21743,333 @@ proto.PurgeInstancesResponse.prototype.getDeletedinstancecount = function() {
  */
 proto.PurgeInstancesResponse.prototype.setDeletedinstancecount = function(value) {
   return jspb.Message.setProto3IntField(this, 1, value);
+};
+
+
+/**
+ * optional google.protobuf.BoolValue isComplete = 2;
+ * @return {?proto.google.protobuf.BoolValue}
+ */
+proto.PurgeInstancesResponse.prototype.getIscomplete = function() {
+  return /** @type{?proto.google.protobuf.BoolValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.BoolValue, 2));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.BoolValue|undefined} value
+ * @return {!proto.PurgeInstancesResponse} returns this
+*/
+proto.PurgeInstancesResponse.prototype.setIscomplete = function(value) {
+  return jspb.Message.setWrapperField(this, 2, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.PurgeInstancesResponse} returns this
+ */
+proto.PurgeInstancesResponse.prototype.clearIscomplete = function() {
+  return this.setIscomplete(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.PurgeInstancesResponse.prototype.hasIscomplete = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.RestartInstanceRequest.prototype.toObject = function(opt_includeInstance) {
+  return proto.RestartInstanceRequest.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.RestartInstanceRequest} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.RestartInstanceRequest.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    instanceid: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    restartwithnewinstanceid: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.RestartInstanceRequest}
+ */
+proto.RestartInstanceRequest.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.RestartInstanceRequest;
+  return proto.RestartInstanceRequest.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.RestartInstanceRequest} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.RestartInstanceRequest}
+ */
+proto.RestartInstanceRequest.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setInstanceid(value);
+      break;
+    case 2:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setRestartwithnewinstanceid(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.RestartInstanceRequest.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.RestartInstanceRequest.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.RestartInstanceRequest} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.RestartInstanceRequest.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getInstanceid();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+  f = message.getRestartwithnewinstanceid();
+  if (f) {
+    writer.writeBool(
+      2,
+      f
+    );
+  }
+};
+
+
+/**
+ * optional string instanceId = 1;
+ * @return {string}
+ */
+proto.RestartInstanceRequest.prototype.getInstanceid = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.RestartInstanceRequest} returns this
+ */
+proto.RestartInstanceRequest.prototype.setInstanceid = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+/**
+ * optional bool restartWithNewInstanceId = 2;
+ * @return {boolean}
+ */
+proto.RestartInstanceRequest.prototype.getRestartwithnewinstanceid = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 2, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.RestartInstanceRequest} returns this
+ */
+proto.RestartInstanceRequest.prototype.setRestartwithnewinstanceid = function(value) {
+  return jspb.Message.setProto3BooleanField(this, 2, value);
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.RestartInstanceResponse.prototype.toObject = function(opt_includeInstance) {
+  return proto.RestartInstanceResponse.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.RestartInstanceResponse} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.RestartInstanceResponse.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    instanceid: jspb.Message.getFieldWithDefault(msg, 1, "")
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.RestartInstanceResponse}
+ */
+proto.RestartInstanceResponse.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.RestartInstanceResponse;
+  return proto.RestartInstanceResponse.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.RestartInstanceResponse} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.RestartInstanceResponse}
+ */
+proto.RestartInstanceResponse.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setInstanceid(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.RestartInstanceResponse.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.RestartInstanceResponse.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.RestartInstanceResponse} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.RestartInstanceResponse.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getInstanceid();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+};
+
+
+/**
+ * optional string instanceId = 1;
+ * @return {string}
+ */
+proto.RestartInstanceResponse.prototype.getInstanceid = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.RestartInstanceResponse} returns this
+ */
+proto.RestartInstanceResponse.prototype.setInstanceid = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
 };
 
 
@@ -14606,6 +22522,6750 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
+proto.SignalEntityRequest.prototype.toObject = function(opt_includeInstance) {
+  return proto.SignalEntityRequest.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.SignalEntityRequest} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.SignalEntityRequest.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    instanceid: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    name: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    input: (f = msg.getInput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    requestid: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    scheduledtime: (f = msg.getScheduledtime()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f),
+    parenttracecontext: (f = msg.getParenttracecontext()) && proto.TraceContext.toObject(includeInstance, f),
+    requesttime: (f = msg.getRequesttime()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.SignalEntityRequest}
+ */
+proto.SignalEntityRequest.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.SignalEntityRequest;
+  return proto.SignalEntityRequest.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.SignalEntityRequest} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.SignalEntityRequest}
+ */
+proto.SignalEntityRequest.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setInstanceid(value);
+      break;
+    case 2:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setName(value);
+      break;
+    case 3:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setInput(value);
+      break;
+    case 4:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setRequestid(value);
+      break;
+    case 5:
+      var value = new google_protobuf_timestamp_pb.Timestamp;
+      reader.readMessage(value,google_protobuf_timestamp_pb.Timestamp.deserializeBinaryFromReader);
+      msg.setScheduledtime(value);
+      break;
+    case 6:
+      var value = new proto.TraceContext;
+      reader.readMessage(value,proto.TraceContext.deserializeBinaryFromReader);
+      msg.setParenttracecontext(value);
+      break;
+    case 7:
+      var value = new google_protobuf_timestamp_pb.Timestamp;
+      reader.readMessage(value,google_protobuf_timestamp_pb.Timestamp.deserializeBinaryFromReader);
+      msg.setRequesttime(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.SignalEntityRequest.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.SignalEntityRequest.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.SignalEntityRequest} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.SignalEntityRequest.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getInstanceid();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+  f = message.getName();
+  if (f.length > 0) {
+    writer.writeString(
+      2,
+      f
+    );
+  }
+  f = message.getInput();
+  if (f != null) {
+    writer.writeMessage(
+      3,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getRequestid();
+  if (f.length > 0) {
+    writer.writeString(
+      4,
+      f
+    );
+  }
+  f = message.getScheduledtime();
+  if (f != null) {
+    writer.writeMessage(
+      5,
+      f,
+      google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
+    );
+  }
+  f = message.getParenttracecontext();
+  if (f != null) {
+    writer.writeMessage(
+      6,
+      f,
+      proto.TraceContext.serializeBinaryToWriter
+    );
+  }
+  f = message.getRequesttime();
+  if (f != null) {
+    writer.writeMessage(
+      7,
+      f,
+      google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional string instanceId = 1;
+ * @return {string}
+ */
+proto.SignalEntityRequest.prototype.getInstanceid = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.SignalEntityRequest} returns this
+ */
+proto.SignalEntityRequest.prototype.setInstanceid = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+/**
+ * optional string name = 2;
+ * @return {string}
+ */
+proto.SignalEntityRequest.prototype.getName = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 2, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.SignalEntityRequest} returns this
+ */
+proto.SignalEntityRequest.prototype.setName = function(value) {
+  return jspb.Message.setProto3StringField(this, 2, value);
+};
+
+
+/**
+ * optional google.protobuf.StringValue input = 3;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.SignalEntityRequest.prototype.getInput = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 3));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.SignalEntityRequest} returns this
+*/
+proto.SignalEntityRequest.prototype.setInput = function(value) {
+  return jspb.Message.setWrapperField(this, 3, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.SignalEntityRequest} returns this
+ */
+proto.SignalEntityRequest.prototype.clearInput = function() {
+  return this.setInput(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.SignalEntityRequest.prototype.hasInput = function() {
+  return jspb.Message.getField(this, 3) != null;
+};
+
+
+/**
+ * optional string requestId = 4;
+ * @return {string}
+ */
+proto.SignalEntityRequest.prototype.getRequestid = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 4, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.SignalEntityRequest} returns this
+ */
+proto.SignalEntityRequest.prototype.setRequestid = function(value) {
+  return jspb.Message.setProto3StringField(this, 4, value);
+};
+
+
+/**
+ * optional google.protobuf.Timestamp scheduledTime = 5;
+ * @return {?proto.google.protobuf.Timestamp}
+ */
+proto.SignalEntityRequest.prototype.getScheduledtime = function() {
+  return /** @type{?proto.google.protobuf.Timestamp} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_timestamp_pb.Timestamp, 5));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Timestamp|undefined} value
+ * @return {!proto.SignalEntityRequest} returns this
+*/
+proto.SignalEntityRequest.prototype.setScheduledtime = function(value) {
+  return jspb.Message.setWrapperField(this, 5, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.SignalEntityRequest} returns this
+ */
+proto.SignalEntityRequest.prototype.clearScheduledtime = function() {
+  return this.setScheduledtime(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.SignalEntityRequest.prototype.hasScheduledtime = function() {
+  return jspb.Message.getField(this, 5) != null;
+};
+
+
+/**
+ * optional TraceContext parentTraceContext = 6;
+ * @return {?proto.TraceContext}
+ */
+proto.SignalEntityRequest.prototype.getParenttracecontext = function() {
+  return /** @type{?proto.TraceContext} */ (
+    jspb.Message.getWrapperField(this, proto.TraceContext, 6));
+};
+
+
+/**
+ * @param {?proto.TraceContext|undefined} value
+ * @return {!proto.SignalEntityRequest} returns this
+*/
+proto.SignalEntityRequest.prototype.setParenttracecontext = function(value) {
+  return jspb.Message.setWrapperField(this, 6, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.SignalEntityRequest} returns this
+ */
+proto.SignalEntityRequest.prototype.clearParenttracecontext = function() {
+  return this.setParenttracecontext(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.SignalEntityRequest.prototype.hasParenttracecontext = function() {
+  return jspb.Message.getField(this, 6) != null;
+};
+
+
+/**
+ * optional google.protobuf.Timestamp requestTime = 7;
+ * @return {?proto.google.protobuf.Timestamp}
+ */
+proto.SignalEntityRequest.prototype.getRequesttime = function() {
+  return /** @type{?proto.google.protobuf.Timestamp} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_timestamp_pb.Timestamp, 7));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Timestamp|undefined} value
+ * @return {!proto.SignalEntityRequest} returns this
+*/
+proto.SignalEntityRequest.prototype.setRequesttime = function(value) {
+  return jspb.Message.setWrapperField(this, 7, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.SignalEntityRequest} returns this
+ */
+proto.SignalEntityRequest.prototype.clearRequesttime = function() {
+  return this.setRequesttime(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.SignalEntityRequest.prototype.hasRequesttime = function() {
+  return jspb.Message.getField(this, 7) != null;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.SignalEntityResponse.prototype.toObject = function(opt_includeInstance) {
+  return proto.SignalEntityResponse.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.SignalEntityResponse} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.SignalEntityResponse.toObject = function(includeInstance, msg) {
+  var f, obj = {
+
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.SignalEntityResponse}
+ */
+proto.SignalEntityResponse.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.SignalEntityResponse;
+  return proto.SignalEntityResponse.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.SignalEntityResponse} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.SignalEntityResponse}
+ */
+proto.SignalEntityResponse.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.SignalEntityResponse.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.SignalEntityResponse.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.SignalEntityResponse} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.SignalEntityResponse.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.GetEntityRequest.prototype.toObject = function(opt_includeInstance) {
+  return proto.GetEntityRequest.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.GetEntityRequest} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.GetEntityRequest.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    instanceid: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    includestate: jspb.Message.getBooleanFieldWithDefault(msg, 2, false)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.GetEntityRequest}
+ */
+proto.GetEntityRequest.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.GetEntityRequest;
+  return proto.GetEntityRequest.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.GetEntityRequest} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.GetEntityRequest}
+ */
+proto.GetEntityRequest.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setInstanceid(value);
+      break;
+    case 2:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setIncludestate(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.GetEntityRequest.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.GetEntityRequest.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.GetEntityRequest} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.GetEntityRequest.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getInstanceid();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+  f = message.getIncludestate();
+  if (f) {
+    writer.writeBool(
+      2,
+      f
+    );
+  }
+};
+
+
+/**
+ * optional string instanceId = 1;
+ * @return {string}
+ */
+proto.GetEntityRequest.prototype.getInstanceid = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.GetEntityRequest} returns this
+ */
+proto.GetEntityRequest.prototype.setInstanceid = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+/**
+ * optional bool includeState = 2;
+ * @return {boolean}
+ */
+proto.GetEntityRequest.prototype.getIncludestate = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 2, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.GetEntityRequest} returns this
+ */
+proto.GetEntityRequest.prototype.setIncludestate = function(value) {
+  return jspb.Message.setProto3BooleanField(this, 2, value);
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.GetEntityResponse.prototype.toObject = function(opt_includeInstance) {
+  return proto.GetEntityResponse.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.GetEntityResponse} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.GetEntityResponse.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    exists: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+    entity: (f = msg.getEntity()) && proto.EntityMetadata.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.GetEntityResponse}
+ */
+proto.GetEntityResponse.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.GetEntityResponse;
+  return proto.GetEntityResponse.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.GetEntityResponse} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.GetEntityResponse}
+ */
+proto.GetEntityResponse.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setExists(value);
+      break;
+    case 2:
+      var value = new proto.EntityMetadata;
+      reader.readMessage(value,proto.EntityMetadata.deserializeBinaryFromReader);
+      msg.setEntity(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.GetEntityResponse.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.GetEntityResponse.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.GetEntityResponse} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.GetEntityResponse.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getExists();
+  if (f) {
+    writer.writeBool(
+      1,
+      f
+    );
+  }
+  f = message.getEntity();
+  if (f != null) {
+    writer.writeMessage(
+      2,
+      f,
+      proto.EntityMetadata.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional bool exists = 1;
+ * @return {boolean}
+ */
+proto.GetEntityResponse.prototype.getExists = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 1, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.GetEntityResponse} returns this
+ */
+proto.GetEntityResponse.prototype.setExists = function(value) {
+  return jspb.Message.setProto3BooleanField(this, 1, value);
+};
+
+
+/**
+ * optional EntityMetadata entity = 2;
+ * @return {?proto.EntityMetadata}
+ */
+proto.GetEntityResponse.prototype.getEntity = function() {
+  return /** @type{?proto.EntityMetadata} */ (
+    jspb.Message.getWrapperField(this, proto.EntityMetadata, 2));
+};
+
+
+/**
+ * @param {?proto.EntityMetadata|undefined} value
+ * @return {!proto.GetEntityResponse} returns this
+*/
+proto.GetEntityResponse.prototype.setEntity = function(value) {
+  return jspb.Message.setWrapperField(this, 2, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.GetEntityResponse} returns this
+ */
+proto.GetEntityResponse.prototype.clearEntity = function() {
+  return this.setEntity(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.GetEntityResponse.prototype.hasEntity = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.EntityQuery.prototype.toObject = function(opt_includeInstance) {
+  return proto.EntityQuery.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.EntityQuery} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityQuery.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    instanceidstartswith: (f = msg.getInstanceidstartswith()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    lastmodifiedfrom: (f = msg.getLastmodifiedfrom()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f),
+    lastmodifiedto: (f = msg.getLastmodifiedto()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f),
+    includestate: jspb.Message.getBooleanFieldWithDefault(msg, 4, false),
+    includetransient: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
+    pagesize: (f = msg.getPagesize()) && google_protobuf_wrappers_pb.Int32Value.toObject(includeInstance, f),
+    continuationtoken: (f = msg.getContinuationtoken()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.EntityQuery}
+ */
+proto.EntityQuery.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.EntityQuery;
+  return proto.EntityQuery.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.EntityQuery} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.EntityQuery}
+ */
+proto.EntityQuery.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setInstanceidstartswith(value);
+      break;
+    case 2:
+      var value = new google_protobuf_timestamp_pb.Timestamp;
+      reader.readMessage(value,google_protobuf_timestamp_pb.Timestamp.deserializeBinaryFromReader);
+      msg.setLastmodifiedfrom(value);
+      break;
+    case 3:
+      var value = new google_protobuf_timestamp_pb.Timestamp;
+      reader.readMessage(value,google_protobuf_timestamp_pb.Timestamp.deserializeBinaryFromReader);
+      msg.setLastmodifiedto(value);
+      break;
+    case 4:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setIncludestate(value);
+      break;
+    case 5:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setIncludetransient(value);
+      break;
+    case 6:
+      var value = new google_protobuf_wrappers_pb.Int32Value;
+      reader.readMessage(value,google_protobuf_wrappers_pb.Int32Value.deserializeBinaryFromReader);
+      msg.setPagesize(value);
+      break;
+    case 7:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setContinuationtoken(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.EntityQuery.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.EntityQuery.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.EntityQuery} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityQuery.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getInstanceidstartswith();
+  if (f != null) {
+    writer.writeMessage(
+      1,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getLastmodifiedfrom();
+  if (f != null) {
+    writer.writeMessage(
+      2,
+      f,
+      google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
+    );
+  }
+  f = message.getLastmodifiedto();
+  if (f != null) {
+    writer.writeMessage(
+      3,
+      f,
+      google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
+    );
+  }
+  f = message.getIncludestate();
+  if (f) {
+    writer.writeBool(
+      4,
+      f
+    );
+  }
+  f = message.getIncludetransient();
+  if (f) {
+    writer.writeBool(
+      5,
+      f
+    );
+  }
+  f = message.getPagesize();
+  if (f != null) {
+    writer.writeMessage(
+      6,
+      f,
+      google_protobuf_wrappers_pb.Int32Value.serializeBinaryToWriter
+    );
+  }
+  f = message.getContinuationtoken();
+  if (f != null) {
+    writer.writeMessage(
+      7,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional google.protobuf.StringValue instanceIdStartsWith = 1;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.EntityQuery.prototype.getInstanceidstartswith = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 1));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.EntityQuery} returns this
+*/
+proto.EntityQuery.prototype.setInstanceidstartswith = function(value) {
+  return jspb.Message.setWrapperField(this, 1, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityQuery} returns this
+ */
+proto.EntityQuery.prototype.clearInstanceidstartswith = function() {
+  return this.setInstanceidstartswith(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityQuery.prototype.hasInstanceidstartswith = function() {
+  return jspb.Message.getField(this, 1) != null;
+};
+
+
+/**
+ * optional google.protobuf.Timestamp lastModifiedFrom = 2;
+ * @return {?proto.google.protobuf.Timestamp}
+ */
+proto.EntityQuery.prototype.getLastmodifiedfrom = function() {
+  return /** @type{?proto.google.protobuf.Timestamp} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_timestamp_pb.Timestamp, 2));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Timestamp|undefined} value
+ * @return {!proto.EntityQuery} returns this
+*/
+proto.EntityQuery.prototype.setLastmodifiedfrom = function(value) {
+  return jspb.Message.setWrapperField(this, 2, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityQuery} returns this
+ */
+proto.EntityQuery.prototype.clearLastmodifiedfrom = function() {
+  return this.setLastmodifiedfrom(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityQuery.prototype.hasLastmodifiedfrom = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+/**
+ * optional google.protobuf.Timestamp lastModifiedTo = 3;
+ * @return {?proto.google.protobuf.Timestamp}
+ */
+proto.EntityQuery.prototype.getLastmodifiedto = function() {
+  return /** @type{?proto.google.protobuf.Timestamp} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_timestamp_pb.Timestamp, 3));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Timestamp|undefined} value
+ * @return {!proto.EntityQuery} returns this
+*/
+proto.EntityQuery.prototype.setLastmodifiedto = function(value) {
+  return jspb.Message.setWrapperField(this, 3, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityQuery} returns this
+ */
+proto.EntityQuery.prototype.clearLastmodifiedto = function() {
+  return this.setLastmodifiedto(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityQuery.prototype.hasLastmodifiedto = function() {
+  return jspb.Message.getField(this, 3) != null;
+};
+
+
+/**
+ * optional bool includeState = 4;
+ * @return {boolean}
+ */
+proto.EntityQuery.prototype.getIncludestate = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 4, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.EntityQuery} returns this
+ */
+proto.EntityQuery.prototype.setIncludestate = function(value) {
+  return jspb.Message.setProto3BooleanField(this, 4, value);
+};
+
+
+/**
+ * optional bool includeTransient = 5;
+ * @return {boolean}
+ */
+proto.EntityQuery.prototype.getIncludetransient = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 5, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.EntityQuery} returns this
+ */
+proto.EntityQuery.prototype.setIncludetransient = function(value) {
+  return jspb.Message.setProto3BooleanField(this, 5, value);
+};
+
+
+/**
+ * optional google.protobuf.Int32Value pageSize = 6;
+ * @return {?proto.google.protobuf.Int32Value}
+ */
+proto.EntityQuery.prototype.getPagesize = function() {
+  return /** @type{?proto.google.protobuf.Int32Value} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.Int32Value, 6));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Int32Value|undefined} value
+ * @return {!proto.EntityQuery} returns this
+*/
+proto.EntityQuery.prototype.setPagesize = function(value) {
+  return jspb.Message.setWrapperField(this, 6, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityQuery} returns this
+ */
+proto.EntityQuery.prototype.clearPagesize = function() {
+  return this.setPagesize(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityQuery.prototype.hasPagesize = function() {
+  return jspb.Message.getField(this, 6) != null;
+};
+
+
+/**
+ * optional google.protobuf.StringValue continuationToken = 7;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.EntityQuery.prototype.getContinuationtoken = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 7));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.EntityQuery} returns this
+*/
+proto.EntityQuery.prototype.setContinuationtoken = function(value) {
+  return jspb.Message.setWrapperField(this, 7, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityQuery} returns this
+ */
+proto.EntityQuery.prototype.clearContinuationtoken = function() {
+  return this.setContinuationtoken(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityQuery.prototype.hasContinuationtoken = function() {
+  return jspb.Message.getField(this, 7) != null;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.QueryEntitiesRequest.prototype.toObject = function(opt_includeInstance) {
+  return proto.QueryEntitiesRequest.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.QueryEntitiesRequest} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.QueryEntitiesRequest.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    query: (f = msg.getQuery()) && proto.EntityQuery.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.QueryEntitiesRequest}
+ */
+proto.QueryEntitiesRequest.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.QueryEntitiesRequest;
+  return proto.QueryEntitiesRequest.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.QueryEntitiesRequest} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.QueryEntitiesRequest}
+ */
+proto.QueryEntitiesRequest.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = new proto.EntityQuery;
+      reader.readMessage(value,proto.EntityQuery.deserializeBinaryFromReader);
+      msg.setQuery(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.QueryEntitiesRequest.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.QueryEntitiesRequest.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.QueryEntitiesRequest} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.QueryEntitiesRequest.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getQuery();
+  if (f != null) {
+    writer.writeMessage(
+      1,
+      f,
+      proto.EntityQuery.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional EntityQuery query = 1;
+ * @return {?proto.EntityQuery}
+ */
+proto.QueryEntitiesRequest.prototype.getQuery = function() {
+  return /** @type{?proto.EntityQuery} */ (
+    jspb.Message.getWrapperField(this, proto.EntityQuery, 1));
+};
+
+
+/**
+ * @param {?proto.EntityQuery|undefined} value
+ * @return {!proto.QueryEntitiesRequest} returns this
+*/
+proto.QueryEntitiesRequest.prototype.setQuery = function(value) {
+  return jspb.Message.setWrapperField(this, 1, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.QueryEntitiesRequest} returns this
+ */
+proto.QueryEntitiesRequest.prototype.clearQuery = function() {
+  return this.setQuery(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.QueryEntitiesRequest.prototype.hasQuery = function() {
+  return jspb.Message.getField(this, 1) != null;
+};
+
+
+
+/**
+ * List of repeated fields within this message type.
+ * @private {!Array<number>}
+ * @const
+ */
+proto.QueryEntitiesResponse.repeatedFields_ = [1];
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.QueryEntitiesResponse.prototype.toObject = function(opt_includeInstance) {
+  return proto.QueryEntitiesResponse.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.QueryEntitiesResponse} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.QueryEntitiesResponse.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    entitiesList: jspb.Message.toObjectList(msg.getEntitiesList(),
+    proto.EntityMetadata.toObject, includeInstance),
+    continuationtoken: (f = msg.getContinuationtoken()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.QueryEntitiesResponse}
+ */
+proto.QueryEntitiesResponse.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.QueryEntitiesResponse;
+  return proto.QueryEntitiesResponse.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.QueryEntitiesResponse} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.QueryEntitiesResponse}
+ */
+proto.QueryEntitiesResponse.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = new proto.EntityMetadata;
+      reader.readMessage(value,proto.EntityMetadata.deserializeBinaryFromReader);
+      msg.addEntities(value);
+      break;
+    case 2:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setContinuationtoken(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.QueryEntitiesResponse.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.QueryEntitiesResponse.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.QueryEntitiesResponse} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.QueryEntitiesResponse.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getEntitiesList();
+  if (f.length > 0) {
+    writer.writeRepeatedMessage(
+      1,
+      f,
+      proto.EntityMetadata.serializeBinaryToWriter
+    );
+  }
+  f = message.getContinuationtoken();
+  if (f != null) {
+    writer.writeMessage(
+      2,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * repeated EntityMetadata entities = 1;
+ * @return {!Array<!proto.EntityMetadata>}
+ */
+proto.QueryEntitiesResponse.prototype.getEntitiesList = function() {
+  return /** @type{!Array<!proto.EntityMetadata>} */ (
+    jspb.Message.getRepeatedWrapperField(this, proto.EntityMetadata, 1));
+};
+
+
+/**
+ * @param {!Array<!proto.EntityMetadata>} value
+ * @return {!proto.QueryEntitiesResponse} returns this
+*/
+proto.QueryEntitiesResponse.prototype.setEntitiesList = function(value) {
+  return jspb.Message.setRepeatedWrapperField(this, 1, value);
+};
+
+
+/**
+ * @param {!proto.EntityMetadata=} opt_value
+ * @param {number=} opt_index
+ * @return {!proto.EntityMetadata}
+ */
+proto.QueryEntitiesResponse.prototype.addEntities = function(opt_value, opt_index) {
+  return jspb.Message.addToRepeatedWrapperField(this, 1, opt_value, proto.EntityMetadata, opt_index);
+};
+
+
+/**
+ * Clears the list making it empty but non-null.
+ * @return {!proto.QueryEntitiesResponse} returns this
+ */
+proto.QueryEntitiesResponse.prototype.clearEntitiesList = function() {
+  return this.setEntitiesList([]);
+};
+
+
+/**
+ * optional google.protobuf.StringValue continuationToken = 2;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.QueryEntitiesResponse.prototype.getContinuationtoken = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 2));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.QueryEntitiesResponse} returns this
+*/
+proto.QueryEntitiesResponse.prototype.setContinuationtoken = function(value) {
+  return jspb.Message.setWrapperField(this, 2, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.QueryEntitiesResponse} returns this
+ */
+proto.QueryEntitiesResponse.prototype.clearContinuationtoken = function() {
+  return this.setContinuationtoken(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.QueryEntitiesResponse.prototype.hasContinuationtoken = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.EntityMetadata.prototype.toObject = function(opt_includeInstance) {
+  return proto.EntityMetadata.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.EntityMetadata} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityMetadata.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    instanceid: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    lastmodifiedtime: (f = msg.getLastmodifiedtime()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f),
+    backlogqueuesize: jspb.Message.getFieldWithDefault(msg, 3, 0),
+    lockedby: (f = msg.getLockedby()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    serializedstate: (f = msg.getSerializedstate()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.EntityMetadata}
+ */
+proto.EntityMetadata.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.EntityMetadata;
+  return proto.EntityMetadata.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.EntityMetadata} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.EntityMetadata}
+ */
+proto.EntityMetadata.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setInstanceid(value);
+      break;
+    case 2:
+      var value = new google_protobuf_timestamp_pb.Timestamp;
+      reader.readMessage(value,google_protobuf_timestamp_pb.Timestamp.deserializeBinaryFromReader);
+      msg.setLastmodifiedtime(value);
+      break;
+    case 3:
+      var value = /** @type {number} */ (reader.readInt32());
+      msg.setBacklogqueuesize(value);
+      break;
+    case 4:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setLockedby(value);
+      break;
+    case 5:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setSerializedstate(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.EntityMetadata.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.EntityMetadata.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.EntityMetadata} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityMetadata.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getInstanceid();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+  f = message.getLastmodifiedtime();
+  if (f != null) {
+    writer.writeMessage(
+      2,
+      f,
+      google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
+    );
+  }
+  f = message.getBacklogqueuesize();
+  if (f !== 0) {
+    writer.writeInt32(
+      3,
+      f
+    );
+  }
+  f = message.getLockedby();
+  if (f != null) {
+    writer.writeMessage(
+      4,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getSerializedstate();
+  if (f != null) {
+    writer.writeMessage(
+      5,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional string instanceId = 1;
+ * @return {string}
+ */
+proto.EntityMetadata.prototype.getInstanceid = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.EntityMetadata} returns this
+ */
+proto.EntityMetadata.prototype.setInstanceid = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+/**
+ * optional google.protobuf.Timestamp lastModifiedTime = 2;
+ * @return {?proto.google.protobuf.Timestamp}
+ */
+proto.EntityMetadata.prototype.getLastmodifiedtime = function() {
+  return /** @type{?proto.google.protobuf.Timestamp} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_timestamp_pb.Timestamp, 2));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Timestamp|undefined} value
+ * @return {!proto.EntityMetadata} returns this
+*/
+proto.EntityMetadata.prototype.setLastmodifiedtime = function(value) {
+  return jspb.Message.setWrapperField(this, 2, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityMetadata} returns this
+ */
+proto.EntityMetadata.prototype.clearLastmodifiedtime = function() {
+  return this.setLastmodifiedtime(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityMetadata.prototype.hasLastmodifiedtime = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+/**
+ * optional int32 backlogQueueSize = 3;
+ * @return {number}
+ */
+proto.EntityMetadata.prototype.getBacklogqueuesize = function() {
+  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 3, 0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.EntityMetadata} returns this
+ */
+proto.EntityMetadata.prototype.setBacklogqueuesize = function(value) {
+  return jspb.Message.setProto3IntField(this, 3, value);
+};
+
+
+/**
+ * optional google.protobuf.StringValue lockedBy = 4;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.EntityMetadata.prototype.getLockedby = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 4));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.EntityMetadata} returns this
+*/
+proto.EntityMetadata.prototype.setLockedby = function(value) {
+  return jspb.Message.setWrapperField(this, 4, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityMetadata} returns this
+ */
+proto.EntityMetadata.prototype.clearLockedby = function() {
+  return this.setLockedby(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityMetadata.prototype.hasLockedby = function() {
+  return jspb.Message.getField(this, 4) != null;
+};
+
+
+/**
+ * optional google.protobuf.StringValue serializedState = 5;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.EntityMetadata.prototype.getSerializedstate = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 5));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.EntityMetadata} returns this
+*/
+proto.EntityMetadata.prototype.setSerializedstate = function(value) {
+  return jspb.Message.setWrapperField(this, 5, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityMetadata} returns this
+ */
+proto.EntityMetadata.prototype.clearSerializedstate = function() {
+  return this.setSerializedstate(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityMetadata.prototype.hasSerializedstate = function() {
+  return jspb.Message.getField(this, 5) != null;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.CleanEntityStorageRequest.prototype.toObject = function(opt_includeInstance) {
+  return proto.CleanEntityStorageRequest.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.CleanEntityStorageRequest} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.CleanEntityStorageRequest.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    continuationtoken: (f = msg.getContinuationtoken()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    removeemptyentities: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
+    releaseorphanedlocks: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.CleanEntityStorageRequest}
+ */
+proto.CleanEntityStorageRequest.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.CleanEntityStorageRequest;
+  return proto.CleanEntityStorageRequest.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.CleanEntityStorageRequest} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.CleanEntityStorageRequest}
+ */
+proto.CleanEntityStorageRequest.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setContinuationtoken(value);
+      break;
+    case 2:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setRemoveemptyentities(value);
+      break;
+    case 3:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setReleaseorphanedlocks(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.CleanEntityStorageRequest.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.CleanEntityStorageRequest.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.CleanEntityStorageRequest} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.CleanEntityStorageRequest.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getContinuationtoken();
+  if (f != null) {
+    writer.writeMessage(
+      1,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getRemoveemptyentities();
+  if (f) {
+    writer.writeBool(
+      2,
+      f
+    );
+  }
+  f = message.getReleaseorphanedlocks();
+  if (f) {
+    writer.writeBool(
+      3,
+      f
+    );
+  }
+};
+
+
+/**
+ * optional google.protobuf.StringValue continuationToken = 1;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.CleanEntityStorageRequest.prototype.getContinuationtoken = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 1));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.CleanEntityStorageRequest} returns this
+*/
+proto.CleanEntityStorageRequest.prototype.setContinuationtoken = function(value) {
+  return jspb.Message.setWrapperField(this, 1, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.CleanEntityStorageRequest} returns this
+ */
+proto.CleanEntityStorageRequest.prototype.clearContinuationtoken = function() {
+  return this.setContinuationtoken(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.CleanEntityStorageRequest.prototype.hasContinuationtoken = function() {
+  return jspb.Message.getField(this, 1) != null;
+};
+
+
+/**
+ * optional bool removeEmptyEntities = 2;
+ * @return {boolean}
+ */
+proto.CleanEntityStorageRequest.prototype.getRemoveemptyentities = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 2, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.CleanEntityStorageRequest} returns this
+ */
+proto.CleanEntityStorageRequest.prototype.setRemoveemptyentities = function(value) {
+  return jspb.Message.setProto3BooleanField(this, 2, value);
+};
+
+
+/**
+ * optional bool releaseOrphanedLocks = 3;
+ * @return {boolean}
+ */
+proto.CleanEntityStorageRequest.prototype.getReleaseorphanedlocks = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 3, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.CleanEntityStorageRequest} returns this
+ */
+proto.CleanEntityStorageRequest.prototype.setReleaseorphanedlocks = function(value) {
+  return jspb.Message.setProto3BooleanField(this, 3, value);
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.CleanEntityStorageResponse.prototype.toObject = function(opt_includeInstance) {
+  return proto.CleanEntityStorageResponse.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.CleanEntityStorageResponse} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.CleanEntityStorageResponse.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    continuationtoken: (f = msg.getContinuationtoken()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    emptyentitiesremoved: jspb.Message.getFieldWithDefault(msg, 2, 0),
+    orphanedlocksreleased: jspb.Message.getFieldWithDefault(msg, 3, 0)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.CleanEntityStorageResponse}
+ */
+proto.CleanEntityStorageResponse.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.CleanEntityStorageResponse;
+  return proto.CleanEntityStorageResponse.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.CleanEntityStorageResponse} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.CleanEntityStorageResponse}
+ */
+proto.CleanEntityStorageResponse.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setContinuationtoken(value);
+      break;
+    case 2:
+      var value = /** @type {number} */ (reader.readInt32());
+      msg.setEmptyentitiesremoved(value);
+      break;
+    case 3:
+      var value = /** @type {number} */ (reader.readInt32());
+      msg.setOrphanedlocksreleased(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.CleanEntityStorageResponse.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.CleanEntityStorageResponse.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.CleanEntityStorageResponse} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.CleanEntityStorageResponse.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getContinuationtoken();
+  if (f != null) {
+    writer.writeMessage(
+      1,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getEmptyentitiesremoved();
+  if (f !== 0) {
+    writer.writeInt32(
+      2,
+      f
+    );
+  }
+  f = message.getOrphanedlocksreleased();
+  if (f !== 0) {
+    writer.writeInt32(
+      3,
+      f
+    );
+  }
+};
+
+
+/**
+ * optional google.protobuf.StringValue continuationToken = 1;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.CleanEntityStorageResponse.prototype.getContinuationtoken = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 1));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.CleanEntityStorageResponse} returns this
+*/
+proto.CleanEntityStorageResponse.prototype.setContinuationtoken = function(value) {
+  return jspb.Message.setWrapperField(this, 1, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.CleanEntityStorageResponse} returns this
+ */
+proto.CleanEntityStorageResponse.prototype.clearContinuationtoken = function() {
+  return this.setContinuationtoken(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.CleanEntityStorageResponse.prototype.hasContinuationtoken = function() {
+  return jspb.Message.getField(this, 1) != null;
+};
+
+
+/**
+ * optional int32 emptyEntitiesRemoved = 2;
+ * @return {number}
+ */
+proto.CleanEntityStorageResponse.prototype.getEmptyentitiesremoved = function() {
+  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 2, 0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.CleanEntityStorageResponse} returns this
+ */
+proto.CleanEntityStorageResponse.prototype.setEmptyentitiesremoved = function(value) {
+  return jspb.Message.setProto3IntField(this, 2, value);
+};
+
+
+/**
+ * optional int32 orphanedLocksReleased = 3;
+ * @return {number}
+ */
+proto.CleanEntityStorageResponse.prototype.getOrphanedlocksreleased = function() {
+  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 3, 0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.CleanEntityStorageResponse} returns this
+ */
+proto.CleanEntityStorageResponse.prototype.setOrphanedlocksreleased = function(value) {
+  return jspb.Message.setProto3IntField(this, 3, value);
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.OrchestratorEntityParameters.prototype.toObject = function(opt_includeInstance) {
+  return proto.OrchestratorEntityParameters.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.OrchestratorEntityParameters} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.OrchestratorEntityParameters.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    entitymessagereorderwindow: (f = msg.getEntitymessagereorderwindow()) && google_protobuf_duration_pb.Duration.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.OrchestratorEntityParameters}
+ */
+proto.OrchestratorEntityParameters.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.OrchestratorEntityParameters;
+  return proto.OrchestratorEntityParameters.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.OrchestratorEntityParameters} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.OrchestratorEntityParameters}
+ */
+proto.OrchestratorEntityParameters.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = new google_protobuf_duration_pb.Duration;
+      reader.readMessage(value,google_protobuf_duration_pb.Duration.deserializeBinaryFromReader);
+      msg.setEntitymessagereorderwindow(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.OrchestratorEntityParameters.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.OrchestratorEntityParameters.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.OrchestratorEntityParameters} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.OrchestratorEntityParameters.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getEntitymessagereorderwindow();
+  if (f != null) {
+    writer.writeMessage(
+      1,
+      f,
+      google_protobuf_duration_pb.Duration.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional google.protobuf.Duration entityMessageReorderWindow = 1;
+ * @return {?proto.google.protobuf.Duration}
+ */
+proto.OrchestratorEntityParameters.prototype.getEntitymessagereorderwindow = function() {
+  return /** @type{?proto.google.protobuf.Duration} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_duration_pb.Duration, 1));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Duration|undefined} value
+ * @return {!proto.OrchestratorEntityParameters} returns this
+*/
+proto.OrchestratorEntityParameters.prototype.setEntitymessagereorderwindow = function(value) {
+  return jspb.Message.setWrapperField(this, 1, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OrchestratorEntityParameters} returns this
+ */
+proto.OrchestratorEntityParameters.prototype.clearEntitymessagereorderwindow = function() {
+  return this.setEntitymessagereorderwindow(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OrchestratorEntityParameters.prototype.hasEntitymessagereorderwindow = function() {
+  return jspb.Message.getField(this, 1) != null;
+};
+
+
+
+/**
+ * List of repeated fields within this message type.
+ * @private {!Array<number>}
+ * @const
+ */
+proto.EntityBatchRequest.repeatedFields_ = [3];
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.EntityBatchRequest.prototype.toObject = function(opt_includeInstance) {
+  return proto.EntityBatchRequest.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.EntityBatchRequest} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityBatchRequest.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    instanceid: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    entitystate: (f = msg.getEntitystate()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    operationsList: jspb.Message.toObjectList(msg.getOperationsList(),
+    proto.OperationRequest.toObject, includeInstance),
+    propertiesMap: (f = msg.getPropertiesMap()) ? f.toObject(includeInstance, proto.google.protobuf.Value.toObject) : []
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.EntityBatchRequest}
+ */
+proto.EntityBatchRequest.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.EntityBatchRequest;
+  return proto.EntityBatchRequest.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.EntityBatchRequest} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.EntityBatchRequest}
+ */
+proto.EntityBatchRequest.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setInstanceid(value);
+      break;
+    case 2:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setEntitystate(value);
+      break;
+    case 3:
+      var value = new proto.OperationRequest;
+      reader.readMessage(value,proto.OperationRequest.deserializeBinaryFromReader);
+      msg.addOperations(value);
+      break;
+    case 4:
+      var value = msg.getPropertiesMap();
+      reader.readMessage(value, function(message, reader) {
+        jspb.Map.deserializeBinary(message, reader, jspb.BinaryReader.prototype.readString, jspb.BinaryReader.prototype.readMessage, proto.google.protobuf.Value.deserializeBinaryFromReader, "", new proto.google.protobuf.Value());
+         });
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.EntityBatchRequest.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.EntityBatchRequest.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.EntityBatchRequest} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityBatchRequest.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getInstanceid();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+  f = message.getEntitystate();
+  if (f != null) {
+    writer.writeMessage(
+      2,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getOperationsList();
+  if (f.length > 0) {
+    writer.writeRepeatedMessage(
+      3,
+      f,
+      proto.OperationRequest.serializeBinaryToWriter
+    );
+  }
+  f = message.getPropertiesMap(true);
+  if (f && f.getLength() > 0) {
+    f.serializeBinary(4, writer, jspb.BinaryWriter.prototype.writeString, jspb.BinaryWriter.prototype.writeMessage, proto.google.protobuf.Value.serializeBinaryToWriter);
+  }
+};
+
+
+/**
+ * optional string instanceId = 1;
+ * @return {string}
+ */
+proto.EntityBatchRequest.prototype.getInstanceid = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.EntityBatchRequest} returns this
+ */
+proto.EntityBatchRequest.prototype.setInstanceid = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+/**
+ * optional google.protobuf.StringValue entityState = 2;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.EntityBatchRequest.prototype.getEntitystate = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 2));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.EntityBatchRequest} returns this
+*/
+proto.EntityBatchRequest.prototype.setEntitystate = function(value) {
+  return jspb.Message.setWrapperField(this, 2, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityBatchRequest} returns this
+ */
+proto.EntityBatchRequest.prototype.clearEntitystate = function() {
+  return this.setEntitystate(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityBatchRequest.prototype.hasEntitystate = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+/**
+ * repeated OperationRequest operations = 3;
+ * @return {!Array<!proto.OperationRequest>}
+ */
+proto.EntityBatchRequest.prototype.getOperationsList = function() {
+  return /** @type{!Array<!proto.OperationRequest>} */ (
+    jspb.Message.getRepeatedWrapperField(this, proto.OperationRequest, 3));
+};
+
+
+/**
+ * @param {!Array<!proto.OperationRequest>} value
+ * @return {!proto.EntityBatchRequest} returns this
+*/
+proto.EntityBatchRequest.prototype.setOperationsList = function(value) {
+  return jspb.Message.setRepeatedWrapperField(this, 3, value);
+};
+
+
+/**
+ * @param {!proto.OperationRequest=} opt_value
+ * @param {number=} opt_index
+ * @return {!proto.OperationRequest}
+ */
+proto.EntityBatchRequest.prototype.addOperations = function(opt_value, opt_index) {
+  return jspb.Message.addToRepeatedWrapperField(this, 3, opt_value, proto.OperationRequest, opt_index);
+};
+
+
+/**
+ * Clears the list making it empty but non-null.
+ * @return {!proto.EntityBatchRequest} returns this
+ */
+proto.EntityBatchRequest.prototype.clearOperationsList = function() {
+  return this.setOperationsList([]);
+};
+
+
+/**
+ * map<string, google.protobuf.Value> properties = 4;
+ * @param {boolean=} opt_noLazyCreate Do not create the map if
+ * empty, instead returning `undefined`
+ * @return {!jspb.Map<string,!proto.google.protobuf.Value>}
+ */
+proto.EntityBatchRequest.prototype.getPropertiesMap = function(opt_noLazyCreate) {
+  return /** @type {!jspb.Map<string,!proto.google.protobuf.Value>} */ (
+      jspb.Message.getMapField(this, 4, opt_noLazyCreate,
+      proto.google.protobuf.Value));
+};
+
+
+/**
+ * Clears values from the map. The map will be non-null.
+ * @return {!proto.EntityBatchRequest} returns this
+ */
+proto.EntityBatchRequest.prototype.clearPropertiesMap = function() {
+  this.getPropertiesMap().clear();
+  return this;};
+
+
+
+/**
+ * List of repeated fields within this message type.
+ * @private {!Array<number>}
+ * @const
+ */
+proto.EntityBatchResult.repeatedFields_ = [1,2,6];
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.EntityBatchResult.prototype.toObject = function(opt_includeInstance) {
+  return proto.EntityBatchResult.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.EntityBatchResult} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityBatchResult.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    resultsList: jspb.Message.toObjectList(msg.getResultsList(),
+    proto.OperationResult.toObject, includeInstance),
+    actionsList: jspb.Message.toObjectList(msg.getActionsList(),
+    proto.OperationAction.toObject, includeInstance),
+    entitystate: (f = msg.getEntitystate()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    failuredetails: (f = msg.getFailuredetails()) && proto.TaskFailureDetails.toObject(includeInstance, f),
+    completiontoken: jspb.Message.getFieldWithDefault(msg, 5, ""),
+    operationinfosList: jspb.Message.toObjectList(msg.getOperationinfosList(),
+    proto.OperationInfo.toObject, includeInstance),
+    requiresstate: jspb.Message.getBooleanFieldWithDefault(msg, 7, false)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.EntityBatchResult}
+ */
+proto.EntityBatchResult.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.EntityBatchResult;
+  return proto.EntityBatchResult.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.EntityBatchResult} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.EntityBatchResult}
+ */
+proto.EntityBatchResult.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = new proto.OperationResult;
+      reader.readMessage(value,proto.OperationResult.deserializeBinaryFromReader);
+      msg.addResults(value);
+      break;
+    case 2:
+      var value = new proto.OperationAction;
+      reader.readMessage(value,proto.OperationAction.deserializeBinaryFromReader);
+      msg.addActions(value);
+      break;
+    case 3:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setEntitystate(value);
+      break;
+    case 4:
+      var value = new proto.TaskFailureDetails;
+      reader.readMessage(value,proto.TaskFailureDetails.deserializeBinaryFromReader);
+      msg.setFailuredetails(value);
+      break;
+    case 5:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setCompletiontoken(value);
+      break;
+    case 6:
+      var value = new proto.OperationInfo;
+      reader.readMessage(value,proto.OperationInfo.deserializeBinaryFromReader);
+      msg.addOperationinfos(value);
+      break;
+    case 7:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setRequiresstate(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.EntityBatchResult.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.EntityBatchResult.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.EntityBatchResult} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityBatchResult.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getResultsList();
+  if (f.length > 0) {
+    writer.writeRepeatedMessage(
+      1,
+      f,
+      proto.OperationResult.serializeBinaryToWriter
+    );
+  }
+  f = message.getActionsList();
+  if (f.length > 0) {
+    writer.writeRepeatedMessage(
+      2,
+      f,
+      proto.OperationAction.serializeBinaryToWriter
+    );
+  }
+  f = message.getEntitystate();
+  if (f != null) {
+    writer.writeMessage(
+      3,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getFailuredetails();
+  if (f != null) {
+    writer.writeMessage(
+      4,
+      f,
+      proto.TaskFailureDetails.serializeBinaryToWriter
+    );
+  }
+  f = message.getCompletiontoken();
+  if (f.length > 0) {
+    writer.writeString(
+      5,
+      f
+    );
+  }
+  f = message.getOperationinfosList();
+  if (f.length > 0) {
+    writer.writeRepeatedMessage(
+      6,
+      f,
+      proto.OperationInfo.serializeBinaryToWriter
+    );
+  }
+  f = message.getRequiresstate();
+  if (f) {
+    writer.writeBool(
+      7,
+      f
+    );
+  }
+};
+
+
+/**
+ * repeated OperationResult results = 1;
+ * @return {!Array<!proto.OperationResult>}
+ */
+proto.EntityBatchResult.prototype.getResultsList = function() {
+  return /** @type{!Array<!proto.OperationResult>} */ (
+    jspb.Message.getRepeatedWrapperField(this, proto.OperationResult, 1));
+};
+
+
+/**
+ * @param {!Array<!proto.OperationResult>} value
+ * @return {!proto.EntityBatchResult} returns this
+*/
+proto.EntityBatchResult.prototype.setResultsList = function(value) {
+  return jspb.Message.setRepeatedWrapperField(this, 1, value);
+};
+
+
+/**
+ * @param {!proto.OperationResult=} opt_value
+ * @param {number=} opt_index
+ * @return {!proto.OperationResult}
+ */
+proto.EntityBatchResult.prototype.addResults = function(opt_value, opt_index) {
+  return jspb.Message.addToRepeatedWrapperField(this, 1, opt_value, proto.OperationResult, opt_index);
+};
+
+
+/**
+ * Clears the list making it empty but non-null.
+ * @return {!proto.EntityBatchResult} returns this
+ */
+proto.EntityBatchResult.prototype.clearResultsList = function() {
+  return this.setResultsList([]);
+};
+
+
+/**
+ * repeated OperationAction actions = 2;
+ * @return {!Array<!proto.OperationAction>}
+ */
+proto.EntityBatchResult.prototype.getActionsList = function() {
+  return /** @type{!Array<!proto.OperationAction>} */ (
+    jspb.Message.getRepeatedWrapperField(this, proto.OperationAction, 2));
+};
+
+
+/**
+ * @param {!Array<!proto.OperationAction>} value
+ * @return {!proto.EntityBatchResult} returns this
+*/
+proto.EntityBatchResult.prototype.setActionsList = function(value) {
+  return jspb.Message.setRepeatedWrapperField(this, 2, value);
+};
+
+
+/**
+ * @param {!proto.OperationAction=} opt_value
+ * @param {number=} opt_index
+ * @return {!proto.OperationAction}
+ */
+proto.EntityBatchResult.prototype.addActions = function(opt_value, opt_index) {
+  return jspb.Message.addToRepeatedWrapperField(this, 2, opt_value, proto.OperationAction, opt_index);
+};
+
+
+/**
+ * Clears the list making it empty but non-null.
+ * @return {!proto.EntityBatchResult} returns this
+ */
+proto.EntityBatchResult.prototype.clearActionsList = function() {
+  return this.setActionsList([]);
+};
+
+
+/**
+ * optional google.protobuf.StringValue entityState = 3;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.EntityBatchResult.prototype.getEntitystate = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 3));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.EntityBatchResult} returns this
+*/
+proto.EntityBatchResult.prototype.setEntitystate = function(value) {
+  return jspb.Message.setWrapperField(this, 3, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityBatchResult} returns this
+ */
+proto.EntityBatchResult.prototype.clearEntitystate = function() {
+  return this.setEntitystate(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityBatchResult.prototype.hasEntitystate = function() {
+  return jspb.Message.getField(this, 3) != null;
+};
+
+
+/**
+ * optional TaskFailureDetails failureDetails = 4;
+ * @return {?proto.TaskFailureDetails}
+ */
+proto.EntityBatchResult.prototype.getFailuredetails = function() {
+  return /** @type{?proto.TaskFailureDetails} */ (
+    jspb.Message.getWrapperField(this, proto.TaskFailureDetails, 4));
+};
+
+
+/**
+ * @param {?proto.TaskFailureDetails|undefined} value
+ * @return {!proto.EntityBatchResult} returns this
+*/
+proto.EntityBatchResult.prototype.setFailuredetails = function(value) {
+  return jspb.Message.setWrapperField(this, 4, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityBatchResult} returns this
+ */
+proto.EntityBatchResult.prototype.clearFailuredetails = function() {
+  return this.setFailuredetails(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityBatchResult.prototype.hasFailuredetails = function() {
+  return jspb.Message.getField(this, 4) != null;
+};
+
+
+/**
+ * optional string completionToken = 5;
+ * @return {string}
+ */
+proto.EntityBatchResult.prototype.getCompletiontoken = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 5, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.EntityBatchResult} returns this
+ */
+proto.EntityBatchResult.prototype.setCompletiontoken = function(value) {
+  return jspb.Message.setProto3StringField(this, 5, value);
+};
+
+
+/**
+ * repeated OperationInfo operationInfos = 6;
+ * @return {!Array<!proto.OperationInfo>}
+ */
+proto.EntityBatchResult.prototype.getOperationinfosList = function() {
+  return /** @type{!Array<!proto.OperationInfo>} */ (
+    jspb.Message.getRepeatedWrapperField(this, proto.OperationInfo, 6));
+};
+
+
+/**
+ * @param {!Array<!proto.OperationInfo>} value
+ * @return {!proto.EntityBatchResult} returns this
+*/
+proto.EntityBatchResult.prototype.setOperationinfosList = function(value) {
+  return jspb.Message.setRepeatedWrapperField(this, 6, value);
+};
+
+
+/**
+ * @param {!proto.OperationInfo=} opt_value
+ * @param {number=} opt_index
+ * @return {!proto.OperationInfo}
+ */
+proto.EntityBatchResult.prototype.addOperationinfos = function(opt_value, opt_index) {
+  return jspb.Message.addToRepeatedWrapperField(this, 6, opt_value, proto.OperationInfo, opt_index);
+};
+
+
+/**
+ * Clears the list making it empty but non-null.
+ * @return {!proto.EntityBatchResult} returns this
+ */
+proto.EntityBatchResult.prototype.clearOperationinfosList = function() {
+  return this.setOperationinfosList([]);
+};
+
+
+/**
+ * optional bool requiresState = 7;
+ * @return {boolean}
+ */
+proto.EntityBatchResult.prototype.getRequiresstate = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 7, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.EntityBatchResult} returns this
+ */
+proto.EntityBatchResult.prototype.setRequiresstate = function(value) {
+  return jspb.Message.setProto3BooleanField(this, 7, value);
+};
+
+
+
+/**
+ * List of repeated fields within this message type.
+ * @private {!Array<number>}
+ * @const
+ */
+proto.EntityRequest.repeatedFields_ = [4];
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.EntityRequest.prototype.toObject = function(opt_includeInstance) {
+  return proto.EntityRequest.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.EntityRequest} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityRequest.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    instanceid: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    executionid: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    entitystate: (f = msg.getEntitystate()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    operationrequestsList: jspb.Message.toObjectList(msg.getOperationrequestsList(),
+    proto.HistoryEvent.toObject, includeInstance)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.EntityRequest}
+ */
+proto.EntityRequest.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.EntityRequest;
+  return proto.EntityRequest.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.EntityRequest} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.EntityRequest}
+ */
+proto.EntityRequest.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setInstanceid(value);
+      break;
+    case 2:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setExecutionid(value);
+      break;
+    case 3:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setEntitystate(value);
+      break;
+    case 4:
+      var value = new proto.HistoryEvent;
+      reader.readMessage(value,proto.HistoryEvent.deserializeBinaryFromReader);
+      msg.addOperationrequests(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.EntityRequest.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.EntityRequest.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.EntityRequest} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityRequest.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getInstanceid();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+  f = message.getExecutionid();
+  if (f.length > 0) {
+    writer.writeString(
+      2,
+      f
+    );
+  }
+  f = message.getEntitystate();
+  if (f != null) {
+    writer.writeMessage(
+      3,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getOperationrequestsList();
+  if (f.length > 0) {
+    writer.writeRepeatedMessage(
+      4,
+      f,
+      proto.HistoryEvent.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional string instanceId = 1;
+ * @return {string}
+ */
+proto.EntityRequest.prototype.getInstanceid = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.EntityRequest} returns this
+ */
+proto.EntityRequest.prototype.setInstanceid = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+/**
+ * optional string executionId = 2;
+ * @return {string}
+ */
+proto.EntityRequest.prototype.getExecutionid = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 2, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.EntityRequest} returns this
+ */
+proto.EntityRequest.prototype.setExecutionid = function(value) {
+  return jspb.Message.setProto3StringField(this, 2, value);
+};
+
+
+/**
+ * optional google.protobuf.StringValue entityState = 3;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.EntityRequest.prototype.getEntitystate = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 3));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.EntityRequest} returns this
+*/
+proto.EntityRequest.prototype.setEntitystate = function(value) {
+  return jspb.Message.setWrapperField(this, 3, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.EntityRequest} returns this
+ */
+proto.EntityRequest.prototype.clearEntitystate = function() {
+  return this.setEntitystate(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.EntityRequest.prototype.hasEntitystate = function() {
+  return jspb.Message.getField(this, 3) != null;
+};
+
+
+/**
+ * repeated HistoryEvent operationRequests = 4;
+ * @return {!Array<!proto.HistoryEvent>}
+ */
+proto.EntityRequest.prototype.getOperationrequestsList = function() {
+  return /** @type{!Array<!proto.HistoryEvent>} */ (
+    jspb.Message.getRepeatedWrapperField(this, proto.HistoryEvent, 4));
+};
+
+
+/**
+ * @param {!Array<!proto.HistoryEvent>} value
+ * @return {!proto.EntityRequest} returns this
+*/
+proto.EntityRequest.prototype.setOperationrequestsList = function(value) {
+  return jspb.Message.setRepeatedWrapperField(this, 4, value);
+};
+
+
+/**
+ * @param {!proto.HistoryEvent=} opt_value
+ * @param {number=} opt_index
+ * @return {!proto.HistoryEvent}
+ */
+proto.EntityRequest.prototype.addOperationrequests = function(opt_value, opt_index) {
+  return jspb.Message.addToRepeatedWrapperField(this, 4, opt_value, proto.HistoryEvent, opt_index);
+};
+
+
+/**
+ * Clears the list making it empty but non-null.
+ * @return {!proto.EntityRequest} returns this
+ */
+proto.EntityRequest.prototype.clearOperationrequestsList = function() {
+  return this.setOperationrequestsList([]);
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.OperationRequest.prototype.toObject = function(opt_includeInstance) {
+  return proto.OperationRequest.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.OperationRequest} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.OperationRequest.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    operation: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    requestid: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    input: (f = msg.getInput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    tracecontext: (f = msg.getTracecontext()) && proto.TraceContext.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.OperationRequest}
+ */
+proto.OperationRequest.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.OperationRequest;
+  return proto.OperationRequest.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.OperationRequest} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.OperationRequest}
+ */
+proto.OperationRequest.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setOperation(value);
+      break;
+    case 2:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setRequestid(value);
+      break;
+    case 3:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setInput(value);
+      break;
+    case 4:
+      var value = new proto.TraceContext;
+      reader.readMessage(value,proto.TraceContext.deserializeBinaryFromReader);
+      msg.setTracecontext(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.OperationRequest.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.OperationRequest.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.OperationRequest} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.OperationRequest.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getOperation();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+  f = message.getRequestid();
+  if (f.length > 0) {
+    writer.writeString(
+      2,
+      f
+    );
+  }
+  f = message.getInput();
+  if (f != null) {
+    writer.writeMessage(
+      3,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getTracecontext();
+  if (f != null) {
+    writer.writeMessage(
+      4,
+      f,
+      proto.TraceContext.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional string operation = 1;
+ * @return {string}
+ */
+proto.OperationRequest.prototype.getOperation = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.OperationRequest} returns this
+ */
+proto.OperationRequest.prototype.setOperation = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+/**
+ * optional string requestId = 2;
+ * @return {string}
+ */
+proto.OperationRequest.prototype.getRequestid = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 2, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.OperationRequest} returns this
+ */
+proto.OperationRequest.prototype.setRequestid = function(value) {
+  return jspb.Message.setProto3StringField(this, 2, value);
+};
+
+
+/**
+ * optional google.protobuf.StringValue input = 3;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.OperationRequest.prototype.getInput = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 3));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.OperationRequest} returns this
+*/
+proto.OperationRequest.prototype.setInput = function(value) {
+  return jspb.Message.setWrapperField(this, 3, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OperationRequest} returns this
+ */
+proto.OperationRequest.prototype.clearInput = function() {
+  return this.setInput(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OperationRequest.prototype.hasInput = function() {
+  return jspb.Message.getField(this, 3) != null;
+};
+
+
+/**
+ * optional TraceContext traceContext = 4;
+ * @return {?proto.TraceContext}
+ */
+proto.OperationRequest.prototype.getTracecontext = function() {
+  return /** @type{?proto.TraceContext} */ (
+    jspb.Message.getWrapperField(this, proto.TraceContext, 4));
+};
+
+
+/**
+ * @param {?proto.TraceContext|undefined} value
+ * @return {!proto.OperationRequest} returns this
+*/
+proto.OperationRequest.prototype.setTracecontext = function(value) {
+  return jspb.Message.setWrapperField(this, 4, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OperationRequest} returns this
+ */
+proto.OperationRequest.prototype.clearTracecontext = function() {
+  return this.setTracecontext(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OperationRequest.prototype.hasTracecontext = function() {
+  return jspb.Message.getField(this, 4) != null;
+};
+
+
+
+/**
+ * Oneof group definitions for this message. Each group defines the field
+ * numbers belonging to that group. When of these fields' value is set, all
+ * other fields in the group are cleared. During deserialization, if multiple
+ * fields are encountered for a group, only the last value seen will be kept.
+ * @private {!Array<!Array<number>>}
+ * @const
+ */
+proto.OperationResult.oneofGroups_ = [[1,2]];
+
+/**
+ * @enum {number}
+ */
+proto.OperationResult.ResulttypeCase = {
+  RESULTTYPE_NOT_SET: 0,
+  SUCCESS: 1,
+  FAILURE: 2
+};
+
+/**
+ * @return {proto.OperationResult.ResulttypeCase}
+ */
+proto.OperationResult.prototype.getResulttypeCase = function() {
+  return /** @type {proto.OperationResult.ResulttypeCase} */(jspb.Message.computeOneofCase(this, proto.OperationResult.oneofGroups_[0]));
+};
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.OperationResult.prototype.toObject = function(opt_includeInstance) {
+  return proto.OperationResult.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.OperationResult} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.OperationResult.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    success: (f = msg.getSuccess()) && proto.OperationResultSuccess.toObject(includeInstance, f),
+    failure: (f = msg.getFailure()) && proto.OperationResultFailure.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.OperationResult}
+ */
+proto.OperationResult.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.OperationResult;
+  return proto.OperationResult.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.OperationResult} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.OperationResult}
+ */
+proto.OperationResult.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = new proto.OperationResultSuccess;
+      reader.readMessage(value,proto.OperationResultSuccess.deserializeBinaryFromReader);
+      msg.setSuccess(value);
+      break;
+    case 2:
+      var value = new proto.OperationResultFailure;
+      reader.readMessage(value,proto.OperationResultFailure.deserializeBinaryFromReader);
+      msg.setFailure(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.OperationResult.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.OperationResult.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.OperationResult} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.OperationResult.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getSuccess();
+  if (f != null) {
+    writer.writeMessage(
+      1,
+      f,
+      proto.OperationResultSuccess.serializeBinaryToWriter
+    );
+  }
+  f = message.getFailure();
+  if (f != null) {
+    writer.writeMessage(
+      2,
+      f,
+      proto.OperationResultFailure.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional OperationResultSuccess success = 1;
+ * @return {?proto.OperationResultSuccess}
+ */
+proto.OperationResult.prototype.getSuccess = function() {
+  return /** @type{?proto.OperationResultSuccess} */ (
+    jspb.Message.getWrapperField(this, proto.OperationResultSuccess, 1));
+};
+
+
+/**
+ * @param {?proto.OperationResultSuccess|undefined} value
+ * @return {!proto.OperationResult} returns this
+*/
+proto.OperationResult.prototype.setSuccess = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 1, proto.OperationResult.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OperationResult} returns this
+ */
+proto.OperationResult.prototype.clearSuccess = function() {
+  return this.setSuccess(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OperationResult.prototype.hasSuccess = function() {
+  return jspb.Message.getField(this, 1) != null;
+};
+
+
+/**
+ * optional OperationResultFailure failure = 2;
+ * @return {?proto.OperationResultFailure}
+ */
+proto.OperationResult.prototype.getFailure = function() {
+  return /** @type{?proto.OperationResultFailure} */ (
+    jspb.Message.getWrapperField(this, proto.OperationResultFailure, 2));
+};
+
+
+/**
+ * @param {?proto.OperationResultFailure|undefined} value
+ * @return {!proto.OperationResult} returns this
+*/
+proto.OperationResult.prototype.setFailure = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 2, proto.OperationResult.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OperationResult} returns this
+ */
+proto.OperationResult.prototype.clearFailure = function() {
+  return this.setFailure(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OperationResult.prototype.hasFailure = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.OperationInfo.prototype.toObject = function(opt_includeInstance) {
+  return proto.OperationInfo.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.OperationInfo} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.OperationInfo.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    requestid: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    responsedestination: (f = msg.getResponsedestination()) && proto.OrchestrationInstance.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.OperationInfo}
+ */
+proto.OperationInfo.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.OperationInfo;
+  return proto.OperationInfo.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.OperationInfo} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.OperationInfo}
+ */
+proto.OperationInfo.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setRequestid(value);
+      break;
+    case 2:
+      var value = new proto.OrchestrationInstance;
+      reader.readMessage(value,proto.OrchestrationInstance.deserializeBinaryFromReader);
+      msg.setResponsedestination(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.OperationInfo.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.OperationInfo.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.OperationInfo} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.OperationInfo.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getRequestid();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+  f = message.getResponsedestination();
+  if (f != null) {
+    writer.writeMessage(
+      2,
+      f,
+      proto.OrchestrationInstance.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional string requestId = 1;
+ * @return {string}
+ */
+proto.OperationInfo.prototype.getRequestid = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.OperationInfo} returns this
+ */
+proto.OperationInfo.prototype.setRequestid = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+/**
+ * optional OrchestrationInstance responseDestination = 2;
+ * @return {?proto.OrchestrationInstance}
+ */
+proto.OperationInfo.prototype.getResponsedestination = function() {
+  return /** @type{?proto.OrchestrationInstance} */ (
+    jspb.Message.getWrapperField(this, proto.OrchestrationInstance, 2));
+};
+
+
+/**
+ * @param {?proto.OrchestrationInstance|undefined} value
+ * @return {!proto.OperationInfo} returns this
+*/
+proto.OperationInfo.prototype.setResponsedestination = function(value) {
+  return jspb.Message.setWrapperField(this, 2, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OperationInfo} returns this
+ */
+proto.OperationInfo.prototype.clearResponsedestination = function() {
+  return this.setResponsedestination(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OperationInfo.prototype.hasResponsedestination = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.OperationResultSuccess.prototype.toObject = function(opt_includeInstance) {
+  return proto.OperationResultSuccess.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.OperationResultSuccess} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.OperationResultSuccess.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    result: (f = msg.getResult()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    starttimeutc: (f = msg.getStarttimeutc()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f),
+    endtimeutc: (f = msg.getEndtimeutc()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.OperationResultSuccess}
+ */
+proto.OperationResultSuccess.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.OperationResultSuccess;
+  return proto.OperationResultSuccess.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.OperationResultSuccess} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.OperationResultSuccess}
+ */
+proto.OperationResultSuccess.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setResult(value);
+      break;
+    case 2:
+      var value = new google_protobuf_timestamp_pb.Timestamp;
+      reader.readMessage(value,google_protobuf_timestamp_pb.Timestamp.deserializeBinaryFromReader);
+      msg.setStarttimeutc(value);
+      break;
+    case 3:
+      var value = new google_protobuf_timestamp_pb.Timestamp;
+      reader.readMessage(value,google_protobuf_timestamp_pb.Timestamp.deserializeBinaryFromReader);
+      msg.setEndtimeutc(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.OperationResultSuccess.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.OperationResultSuccess.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.OperationResultSuccess} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.OperationResultSuccess.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getResult();
+  if (f != null) {
+    writer.writeMessage(
+      1,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getStarttimeutc();
+  if (f != null) {
+    writer.writeMessage(
+      2,
+      f,
+      google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
+    );
+  }
+  f = message.getEndtimeutc();
+  if (f != null) {
+    writer.writeMessage(
+      3,
+      f,
+      google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional google.protobuf.StringValue result = 1;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.OperationResultSuccess.prototype.getResult = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 1));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.OperationResultSuccess} returns this
+*/
+proto.OperationResultSuccess.prototype.setResult = function(value) {
+  return jspb.Message.setWrapperField(this, 1, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OperationResultSuccess} returns this
+ */
+proto.OperationResultSuccess.prototype.clearResult = function() {
+  return this.setResult(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OperationResultSuccess.prototype.hasResult = function() {
+  return jspb.Message.getField(this, 1) != null;
+};
+
+
+/**
+ * optional google.protobuf.Timestamp startTimeUtc = 2;
+ * @return {?proto.google.protobuf.Timestamp}
+ */
+proto.OperationResultSuccess.prototype.getStarttimeutc = function() {
+  return /** @type{?proto.google.protobuf.Timestamp} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_timestamp_pb.Timestamp, 2));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Timestamp|undefined} value
+ * @return {!proto.OperationResultSuccess} returns this
+*/
+proto.OperationResultSuccess.prototype.setStarttimeutc = function(value) {
+  return jspb.Message.setWrapperField(this, 2, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OperationResultSuccess} returns this
+ */
+proto.OperationResultSuccess.prototype.clearStarttimeutc = function() {
+  return this.setStarttimeutc(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OperationResultSuccess.prototype.hasStarttimeutc = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+/**
+ * optional google.protobuf.Timestamp endTimeUtc = 3;
+ * @return {?proto.google.protobuf.Timestamp}
+ */
+proto.OperationResultSuccess.prototype.getEndtimeutc = function() {
+  return /** @type{?proto.google.protobuf.Timestamp} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_timestamp_pb.Timestamp, 3));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Timestamp|undefined} value
+ * @return {!proto.OperationResultSuccess} returns this
+*/
+proto.OperationResultSuccess.prototype.setEndtimeutc = function(value) {
+  return jspb.Message.setWrapperField(this, 3, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OperationResultSuccess} returns this
+ */
+proto.OperationResultSuccess.prototype.clearEndtimeutc = function() {
+  return this.setEndtimeutc(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OperationResultSuccess.prototype.hasEndtimeutc = function() {
+  return jspb.Message.getField(this, 3) != null;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.OperationResultFailure.prototype.toObject = function(opt_includeInstance) {
+  return proto.OperationResultFailure.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.OperationResultFailure} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.OperationResultFailure.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    failuredetails: (f = msg.getFailuredetails()) && proto.TaskFailureDetails.toObject(includeInstance, f),
+    starttimeutc: (f = msg.getStarttimeutc()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f),
+    endtimeutc: (f = msg.getEndtimeutc()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.OperationResultFailure}
+ */
+proto.OperationResultFailure.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.OperationResultFailure;
+  return proto.OperationResultFailure.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.OperationResultFailure} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.OperationResultFailure}
+ */
+proto.OperationResultFailure.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = new proto.TaskFailureDetails;
+      reader.readMessage(value,proto.TaskFailureDetails.deserializeBinaryFromReader);
+      msg.setFailuredetails(value);
+      break;
+    case 2:
+      var value = new google_protobuf_timestamp_pb.Timestamp;
+      reader.readMessage(value,google_protobuf_timestamp_pb.Timestamp.deserializeBinaryFromReader);
+      msg.setStarttimeutc(value);
+      break;
+    case 3:
+      var value = new google_protobuf_timestamp_pb.Timestamp;
+      reader.readMessage(value,google_protobuf_timestamp_pb.Timestamp.deserializeBinaryFromReader);
+      msg.setEndtimeutc(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.OperationResultFailure.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.OperationResultFailure.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.OperationResultFailure} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.OperationResultFailure.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getFailuredetails();
+  if (f != null) {
+    writer.writeMessage(
+      1,
+      f,
+      proto.TaskFailureDetails.serializeBinaryToWriter
+    );
+  }
+  f = message.getStarttimeutc();
+  if (f != null) {
+    writer.writeMessage(
+      2,
+      f,
+      google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
+    );
+  }
+  f = message.getEndtimeutc();
+  if (f != null) {
+    writer.writeMessage(
+      3,
+      f,
+      google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional TaskFailureDetails failureDetails = 1;
+ * @return {?proto.TaskFailureDetails}
+ */
+proto.OperationResultFailure.prototype.getFailuredetails = function() {
+  return /** @type{?proto.TaskFailureDetails} */ (
+    jspb.Message.getWrapperField(this, proto.TaskFailureDetails, 1));
+};
+
+
+/**
+ * @param {?proto.TaskFailureDetails|undefined} value
+ * @return {!proto.OperationResultFailure} returns this
+*/
+proto.OperationResultFailure.prototype.setFailuredetails = function(value) {
+  return jspb.Message.setWrapperField(this, 1, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OperationResultFailure} returns this
+ */
+proto.OperationResultFailure.prototype.clearFailuredetails = function() {
+  return this.setFailuredetails(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OperationResultFailure.prototype.hasFailuredetails = function() {
+  return jspb.Message.getField(this, 1) != null;
+};
+
+
+/**
+ * optional google.protobuf.Timestamp startTimeUtc = 2;
+ * @return {?proto.google.protobuf.Timestamp}
+ */
+proto.OperationResultFailure.prototype.getStarttimeutc = function() {
+  return /** @type{?proto.google.protobuf.Timestamp} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_timestamp_pb.Timestamp, 2));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Timestamp|undefined} value
+ * @return {!proto.OperationResultFailure} returns this
+*/
+proto.OperationResultFailure.prototype.setStarttimeutc = function(value) {
+  return jspb.Message.setWrapperField(this, 2, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OperationResultFailure} returns this
+ */
+proto.OperationResultFailure.prototype.clearStarttimeutc = function() {
+  return this.setStarttimeutc(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OperationResultFailure.prototype.hasStarttimeutc = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+/**
+ * optional google.protobuf.Timestamp endTimeUtc = 3;
+ * @return {?proto.google.protobuf.Timestamp}
+ */
+proto.OperationResultFailure.prototype.getEndtimeutc = function() {
+  return /** @type{?proto.google.protobuf.Timestamp} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_timestamp_pb.Timestamp, 3));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Timestamp|undefined} value
+ * @return {!proto.OperationResultFailure} returns this
+*/
+proto.OperationResultFailure.prototype.setEndtimeutc = function(value) {
+  return jspb.Message.setWrapperField(this, 3, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OperationResultFailure} returns this
+ */
+proto.OperationResultFailure.prototype.clearEndtimeutc = function() {
+  return this.setEndtimeutc(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OperationResultFailure.prototype.hasEndtimeutc = function() {
+  return jspb.Message.getField(this, 3) != null;
+};
+
+
+
+/**
+ * Oneof group definitions for this message. Each group defines the field
+ * numbers belonging to that group. When of these fields' value is set, all
+ * other fields in the group are cleared. During deserialization, if multiple
+ * fields are encountered for a group, only the last value seen will be kept.
+ * @private {!Array<!Array<number>>}
+ * @const
+ */
+proto.OperationAction.oneofGroups_ = [[2,3]];
+
+/**
+ * @enum {number}
+ */
+proto.OperationAction.OperationactiontypeCase = {
+  OPERATIONACTIONTYPE_NOT_SET: 0,
+  SENDSIGNAL: 2,
+  STARTNEWORCHESTRATION: 3
+};
+
+/**
+ * @return {proto.OperationAction.OperationactiontypeCase}
+ */
+proto.OperationAction.prototype.getOperationactiontypeCase = function() {
+  return /** @type {proto.OperationAction.OperationactiontypeCase} */(jspb.Message.computeOneofCase(this, proto.OperationAction.oneofGroups_[0]));
+};
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.OperationAction.prototype.toObject = function(opt_includeInstance) {
+  return proto.OperationAction.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.OperationAction} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.OperationAction.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    id: jspb.Message.getFieldWithDefault(msg, 1, 0),
+    sendsignal: (f = msg.getSendsignal()) && proto.SendSignalAction.toObject(includeInstance, f),
+    startneworchestration: (f = msg.getStartneworchestration()) && proto.StartNewOrchestrationAction.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.OperationAction}
+ */
+proto.OperationAction.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.OperationAction;
+  return proto.OperationAction.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.OperationAction} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.OperationAction}
+ */
+proto.OperationAction.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {number} */ (reader.readInt32());
+      msg.setId(value);
+      break;
+    case 2:
+      var value = new proto.SendSignalAction;
+      reader.readMessage(value,proto.SendSignalAction.deserializeBinaryFromReader);
+      msg.setSendsignal(value);
+      break;
+    case 3:
+      var value = new proto.StartNewOrchestrationAction;
+      reader.readMessage(value,proto.StartNewOrchestrationAction.deserializeBinaryFromReader);
+      msg.setStartneworchestration(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.OperationAction.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.OperationAction.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.OperationAction} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.OperationAction.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getId();
+  if (f !== 0) {
+    writer.writeInt32(
+      1,
+      f
+    );
+  }
+  f = message.getSendsignal();
+  if (f != null) {
+    writer.writeMessage(
+      2,
+      f,
+      proto.SendSignalAction.serializeBinaryToWriter
+    );
+  }
+  f = message.getStartneworchestration();
+  if (f != null) {
+    writer.writeMessage(
+      3,
+      f,
+      proto.StartNewOrchestrationAction.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional int32 id = 1;
+ * @return {number}
+ */
+proto.OperationAction.prototype.getId = function() {
+  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 1, 0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.OperationAction} returns this
+ */
+proto.OperationAction.prototype.setId = function(value) {
+  return jspb.Message.setProto3IntField(this, 1, value);
+};
+
+
+/**
+ * optional SendSignalAction sendSignal = 2;
+ * @return {?proto.SendSignalAction}
+ */
+proto.OperationAction.prototype.getSendsignal = function() {
+  return /** @type{?proto.SendSignalAction} */ (
+    jspb.Message.getWrapperField(this, proto.SendSignalAction, 2));
+};
+
+
+/**
+ * @param {?proto.SendSignalAction|undefined} value
+ * @return {!proto.OperationAction} returns this
+*/
+proto.OperationAction.prototype.setSendsignal = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 2, proto.OperationAction.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OperationAction} returns this
+ */
+proto.OperationAction.prototype.clearSendsignal = function() {
+  return this.setSendsignal(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OperationAction.prototype.hasSendsignal = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+/**
+ * optional StartNewOrchestrationAction startNewOrchestration = 3;
+ * @return {?proto.StartNewOrchestrationAction}
+ */
+proto.OperationAction.prototype.getStartneworchestration = function() {
+  return /** @type{?proto.StartNewOrchestrationAction} */ (
+    jspb.Message.getWrapperField(this, proto.StartNewOrchestrationAction, 3));
+};
+
+
+/**
+ * @param {?proto.StartNewOrchestrationAction|undefined} value
+ * @return {!proto.OperationAction} returns this
+*/
+proto.OperationAction.prototype.setStartneworchestration = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 3, proto.OperationAction.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.OperationAction} returns this
+ */
+proto.OperationAction.prototype.clearStartneworchestration = function() {
+  return this.setStartneworchestration(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.OperationAction.prototype.hasStartneworchestration = function() {
+  return jspb.Message.getField(this, 3) != null;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.SendSignalAction.prototype.toObject = function(opt_includeInstance) {
+  return proto.SendSignalAction.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.SendSignalAction} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.SendSignalAction.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    instanceid: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    name: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    input: (f = msg.getInput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    scheduledtime: (f = msg.getScheduledtime()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f),
+    requesttime: (f = msg.getRequesttime()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f),
+    parenttracecontext: (f = msg.getParenttracecontext()) && proto.TraceContext.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.SendSignalAction}
+ */
+proto.SendSignalAction.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.SendSignalAction;
+  return proto.SendSignalAction.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.SendSignalAction} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.SendSignalAction}
+ */
+proto.SendSignalAction.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setInstanceid(value);
+      break;
+    case 2:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setName(value);
+      break;
+    case 3:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setInput(value);
+      break;
+    case 4:
+      var value = new google_protobuf_timestamp_pb.Timestamp;
+      reader.readMessage(value,google_protobuf_timestamp_pb.Timestamp.deserializeBinaryFromReader);
+      msg.setScheduledtime(value);
+      break;
+    case 5:
+      var value = new google_protobuf_timestamp_pb.Timestamp;
+      reader.readMessage(value,google_protobuf_timestamp_pb.Timestamp.deserializeBinaryFromReader);
+      msg.setRequesttime(value);
+      break;
+    case 6:
+      var value = new proto.TraceContext;
+      reader.readMessage(value,proto.TraceContext.deserializeBinaryFromReader);
+      msg.setParenttracecontext(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.SendSignalAction.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.SendSignalAction.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.SendSignalAction} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.SendSignalAction.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getInstanceid();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+  f = message.getName();
+  if (f.length > 0) {
+    writer.writeString(
+      2,
+      f
+    );
+  }
+  f = message.getInput();
+  if (f != null) {
+    writer.writeMessage(
+      3,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getScheduledtime();
+  if (f != null) {
+    writer.writeMessage(
+      4,
+      f,
+      google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
+    );
+  }
+  f = message.getRequesttime();
+  if (f != null) {
+    writer.writeMessage(
+      5,
+      f,
+      google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
+    );
+  }
+  f = message.getParenttracecontext();
+  if (f != null) {
+    writer.writeMessage(
+      6,
+      f,
+      proto.TraceContext.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional string instanceId = 1;
+ * @return {string}
+ */
+proto.SendSignalAction.prototype.getInstanceid = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.SendSignalAction} returns this
+ */
+proto.SendSignalAction.prototype.setInstanceid = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+/**
+ * optional string name = 2;
+ * @return {string}
+ */
+proto.SendSignalAction.prototype.getName = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 2, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.SendSignalAction} returns this
+ */
+proto.SendSignalAction.prototype.setName = function(value) {
+  return jspb.Message.setProto3StringField(this, 2, value);
+};
+
+
+/**
+ * optional google.protobuf.StringValue input = 3;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.SendSignalAction.prototype.getInput = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 3));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.SendSignalAction} returns this
+*/
+proto.SendSignalAction.prototype.setInput = function(value) {
+  return jspb.Message.setWrapperField(this, 3, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.SendSignalAction} returns this
+ */
+proto.SendSignalAction.prototype.clearInput = function() {
+  return this.setInput(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.SendSignalAction.prototype.hasInput = function() {
+  return jspb.Message.getField(this, 3) != null;
+};
+
+
+/**
+ * optional google.protobuf.Timestamp scheduledTime = 4;
+ * @return {?proto.google.protobuf.Timestamp}
+ */
+proto.SendSignalAction.prototype.getScheduledtime = function() {
+  return /** @type{?proto.google.protobuf.Timestamp} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_timestamp_pb.Timestamp, 4));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Timestamp|undefined} value
+ * @return {!proto.SendSignalAction} returns this
+*/
+proto.SendSignalAction.prototype.setScheduledtime = function(value) {
+  return jspb.Message.setWrapperField(this, 4, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.SendSignalAction} returns this
+ */
+proto.SendSignalAction.prototype.clearScheduledtime = function() {
+  return this.setScheduledtime(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.SendSignalAction.prototype.hasScheduledtime = function() {
+  return jspb.Message.getField(this, 4) != null;
+};
+
+
+/**
+ * optional google.protobuf.Timestamp requestTime = 5;
+ * @return {?proto.google.protobuf.Timestamp}
+ */
+proto.SendSignalAction.prototype.getRequesttime = function() {
+  return /** @type{?proto.google.protobuf.Timestamp} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_timestamp_pb.Timestamp, 5));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Timestamp|undefined} value
+ * @return {!proto.SendSignalAction} returns this
+*/
+proto.SendSignalAction.prototype.setRequesttime = function(value) {
+  return jspb.Message.setWrapperField(this, 5, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.SendSignalAction} returns this
+ */
+proto.SendSignalAction.prototype.clearRequesttime = function() {
+  return this.setRequesttime(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.SendSignalAction.prototype.hasRequesttime = function() {
+  return jspb.Message.getField(this, 5) != null;
+};
+
+
+/**
+ * optional TraceContext parentTraceContext = 6;
+ * @return {?proto.TraceContext}
+ */
+proto.SendSignalAction.prototype.getParenttracecontext = function() {
+  return /** @type{?proto.TraceContext} */ (
+    jspb.Message.getWrapperField(this, proto.TraceContext, 6));
+};
+
+
+/**
+ * @param {?proto.TraceContext|undefined} value
+ * @return {!proto.SendSignalAction} returns this
+*/
+proto.SendSignalAction.prototype.setParenttracecontext = function(value) {
+  return jspb.Message.setWrapperField(this, 6, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.SendSignalAction} returns this
+ */
+proto.SendSignalAction.prototype.clearParenttracecontext = function() {
+  return this.setParenttracecontext(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.SendSignalAction.prototype.hasParenttracecontext = function() {
+  return jspb.Message.getField(this, 6) != null;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.StartNewOrchestrationAction.prototype.toObject = function(opt_includeInstance) {
+  return proto.StartNewOrchestrationAction.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.StartNewOrchestrationAction} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.StartNewOrchestrationAction.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    instanceid: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    name: jspb.Message.getFieldWithDefault(msg, 2, ""),
+    version: (f = msg.getVersion()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    input: (f = msg.getInput()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    scheduledtime: (f = msg.getScheduledtime()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f),
+    requesttime: (f = msg.getRequesttime()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f),
+    parenttracecontext: (f = msg.getParenttracecontext()) && proto.TraceContext.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.StartNewOrchestrationAction}
+ */
+proto.StartNewOrchestrationAction.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.StartNewOrchestrationAction;
+  return proto.StartNewOrchestrationAction.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.StartNewOrchestrationAction} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.StartNewOrchestrationAction}
+ */
+proto.StartNewOrchestrationAction.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setInstanceid(value);
+      break;
+    case 2:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setName(value);
+      break;
+    case 3:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setVersion(value);
+      break;
+    case 4:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setInput(value);
+      break;
+    case 5:
+      var value = new google_protobuf_timestamp_pb.Timestamp;
+      reader.readMessage(value,google_protobuf_timestamp_pb.Timestamp.deserializeBinaryFromReader);
+      msg.setScheduledtime(value);
+      break;
+    case 6:
+      var value = new google_protobuf_timestamp_pb.Timestamp;
+      reader.readMessage(value,google_protobuf_timestamp_pb.Timestamp.deserializeBinaryFromReader);
+      msg.setRequesttime(value);
+      break;
+    case 7:
+      var value = new proto.TraceContext;
+      reader.readMessage(value,proto.TraceContext.deserializeBinaryFromReader);
+      msg.setParenttracecontext(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.StartNewOrchestrationAction.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.StartNewOrchestrationAction.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.StartNewOrchestrationAction} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.StartNewOrchestrationAction.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getInstanceid();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+  f = message.getName();
+  if (f.length > 0) {
+    writer.writeString(
+      2,
+      f
+    );
+  }
+  f = message.getVersion();
+  if (f != null) {
+    writer.writeMessage(
+      3,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getInput();
+  if (f != null) {
+    writer.writeMessage(
+      4,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getScheduledtime();
+  if (f != null) {
+    writer.writeMessage(
+      5,
+      f,
+      google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
+    );
+  }
+  f = message.getRequesttime();
+  if (f != null) {
+    writer.writeMessage(
+      6,
+      f,
+      google_protobuf_timestamp_pb.Timestamp.serializeBinaryToWriter
+    );
+  }
+  f = message.getParenttracecontext();
+  if (f != null) {
+    writer.writeMessage(
+      7,
+      f,
+      proto.TraceContext.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional string instanceId = 1;
+ * @return {string}
+ */
+proto.StartNewOrchestrationAction.prototype.getInstanceid = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.StartNewOrchestrationAction} returns this
+ */
+proto.StartNewOrchestrationAction.prototype.setInstanceid = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+/**
+ * optional string name = 2;
+ * @return {string}
+ */
+proto.StartNewOrchestrationAction.prototype.getName = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 2, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.StartNewOrchestrationAction} returns this
+ */
+proto.StartNewOrchestrationAction.prototype.setName = function(value) {
+  return jspb.Message.setProto3StringField(this, 2, value);
+};
+
+
+/**
+ * optional google.protobuf.StringValue version = 3;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.StartNewOrchestrationAction.prototype.getVersion = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 3));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.StartNewOrchestrationAction} returns this
+*/
+proto.StartNewOrchestrationAction.prototype.setVersion = function(value) {
+  return jspb.Message.setWrapperField(this, 3, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.StartNewOrchestrationAction} returns this
+ */
+proto.StartNewOrchestrationAction.prototype.clearVersion = function() {
+  return this.setVersion(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.StartNewOrchestrationAction.prototype.hasVersion = function() {
+  return jspb.Message.getField(this, 3) != null;
+};
+
+
+/**
+ * optional google.protobuf.StringValue input = 4;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.StartNewOrchestrationAction.prototype.getInput = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 4));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.StartNewOrchestrationAction} returns this
+*/
+proto.StartNewOrchestrationAction.prototype.setInput = function(value) {
+  return jspb.Message.setWrapperField(this, 4, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.StartNewOrchestrationAction} returns this
+ */
+proto.StartNewOrchestrationAction.prototype.clearInput = function() {
+  return this.setInput(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.StartNewOrchestrationAction.prototype.hasInput = function() {
+  return jspb.Message.getField(this, 4) != null;
+};
+
+
+/**
+ * optional google.protobuf.Timestamp scheduledTime = 5;
+ * @return {?proto.google.protobuf.Timestamp}
+ */
+proto.StartNewOrchestrationAction.prototype.getScheduledtime = function() {
+  return /** @type{?proto.google.protobuf.Timestamp} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_timestamp_pb.Timestamp, 5));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Timestamp|undefined} value
+ * @return {!proto.StartNewOrchestrationAction} returns this
+*/
+proto.StartNewOrchestrationAction.prototype.setScheduledtime = function(value) {
+  return jspb.Message.setWrapperField(this, 5, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.StartNewOrchestrationAction} returns this
+ */
+proto.StartNewOrchestrationAction.prototype.clearScheduledtime = function() {
+  return this.setScheduledtime(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.StartNewOrchestrationAction.prototype.hasScheduledtime = function() {
+  return jspb.Message.getField(this, 5) != null;
+};
+
+
+/**
+ * optional google.protobuf.Timestamp requestTime = 6;
+ * @return {?proto.google.protobuf.Timestamp}
+ */
+proto.StartNewOrchestrationAction.prototype.getRequesttime = function() {
+  return /** @type{?proto.google.protobuf.Timestamp} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_timestamp_pb.Timestamp, 6));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.Timestamp|undefined} value
+ * @return {!proto.StartNewOrchestrationAction} returns this
+*/
+proto.StartNewOrchestrationAction.prototype.setRequesttime = function(value) {
+  return jspb.Message.setWrapperField(this, 6, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.StartNewOrchestrationAction} returns this
+ */
+proto.StartNewOrchestrationAction.prototype.clearRequesttime = function() {
+  return this.setRequesttime(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.StartNewOrchestrationAction.prototype.hasRequesttime = function() {
+  return jspb.Message.getField(this, 6) != null;
+};
+
+
+/**
+ * optional TraceContext parentTraceContext = 7;
+ * @return {?proto.TraceContext}
+ */
+proto.StartNewOrchestrationAction.prototype.getParenttracecontext = function() {
+  return /** @type{?proto.TraceContext} */ (
+    jspb.Message.getWrapperField(this, proto.TraceContext, 7));
+};
+
+
+/**
+ * @param {?proto.TraceContext|undefined} value
+ * @return {!proto.StartNewOrchestrationAction} returns this
+*/
+proto.StartNewOrchestrationAction.prototype.setParenttracecontext = function(value) {
+  return jspb.Message.setWrapperField(this, 7, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.StartNewOrchestrationAction} returns this
+ */
+proto.StartNewOrchestrationAction.prototype.clearParenttracecontext = function() {
+  return this.setParenttracecontext(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.StartNewOrchestrationAction.prototype.hasParenttracecontext = function() {
+  return jspb.Message.getField(this, 7) != null;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.AbandonActivityTaskRequest.prototype.toObject = function(opt_includeInstance) {
+  return proto.AbandonActivityTaskRequest.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.AbandonActivityTaskRequest} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.AbandonActivityTaskRequest.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    completiontoken: jspb.Message.getFieldWithDefault(msg, 1, "")
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.AbandonActivityTaskRequest}
+ */
+proto.AbandonActivityTaskRequest.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.AbandonActivityTaskRequest;
+  return proto.AbandonActivityTaskRequest.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.AbandonActivityTaskRequest} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.AbandonActivityTaskRequest}
+ */
+proto.AbandonActivityTaskRequest.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setCompletiontoken(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.AbandonActivityTaskRequest.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.AbandonActivityTaskRequest.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.AbandonActivityTaskRequest} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.AbandonActivityTaskRequest.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getCompletiontoken();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+};
+
+
+/**
+ * optional string completionToken = 1;
+ * @return {string}
+ */
+proto.AbandonActivityTaskRequest.prototype.getCompletiontoken = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.AbandonActivityTaskRequest} returns this
+ */
+proto.AbandonActivityTaskRequest.prototype.setCompletiontoken = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.AbandonActivityTaskResponse.prototype.toObject = function(opt_includeInstance) {
+  return proto.AbandonActivityTaskResponse.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.AbandonActivityTaskResponse} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.AbandonActivityTaskResponse.toObject = function(includeInstance, msg) {
+  var f, obj = {
+
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.AbandonActivityTaskResponse}
+ */
+proto.AbandonActivityTaskResponse.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.AbandonActivityTaskResponse;
+  return proto.AbandonActivityTaskResponse.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.AbandonActivityTaskResponse} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.AbandonActivityTaskResponse}
+ */
+proto.AbandonActivityTaskResponse.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.AbandonActivityTaskResponse.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.AbandonActivityTaskResponse.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.AbandonActivityTaskResponse} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.AbandonActivityTaskResponse.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.AbandonOrchestrationTaskRequest.prototype.toObject = function(opt_includeInstance) {
+  return proto.AbandonOrchestrationTaskRequest.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.AbandonOrchestrationTaskRequest} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.AbandonOrchestrationTaskRequest.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    completiontoken: jspb.Message.getFieldWithDefault(msg, 1, "")
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.AbandonOrchestrationTaskRequest}
+ */
+proto.AbandonOrchestrationTaskRequest.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.AbandonOrchestrationTaskRequest;
+  return proto.AbandonOrchestrationTaskRequest.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.AbandonOrchestrationTaskRequest} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.AbandonOrchestrationTaskRequest}
+ */
+proto.AbandonOrchestrationTaskRequest.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setCompletiontoken(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.AbandonOrchestrationTaskRequest.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.AbandonOrchestrationTaskRequest.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.AbandonOrchestrationTaskRequest} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.AbandonOrchestrationTaskRequest.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getCompletiontoken();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+};
+
+
+/**
+ * optional string completionToken = 1;
+ * @return {string}
+ */
+proto.AbandonOrchestrationTaskRequest.prototype.getCompletiontoken = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.AbandonOrchestrationTaskRequest} returns this
+ */
+proto.AbandonOrchestrationTaskRequest.prototype.setCompletiontoken = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.AbandonOrchestrationTaskResponse.prototype.toObject = function(opt_includeInstance) {
+  return proto.AbandonOrchestrationTaskResponse.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.AbandonOrchestrationTaskResponse} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.AbandonOrchestrationTaskResponse.toObject = function(includeInstance, msg) {
+  var f, obj = {
+
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.AbandonOrchestrationTaskResponse}
+ */
+proto.AbandonOrchestrationTaskResponse.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.AbandonOrchestrationTaskResponse;
+  return proto.AbandonOrchestrationTaskResponse.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.AbandonOrchestrationTaskResponse} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.AbandonOrchestrationTaskResponse}
+ */
+proto.AbandonOrchestrationTaskResponse.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.AbandonOrchestrationTaskResponse.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.AbandonOrchestrationTaskResponse.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.AbandonOrchestrationTaskResponse} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.AbandonOrchestrationTaskResponse.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.AbandonEntityTaskRequest.prototype.toObject = function(opt_includeInstance) {
+  return proto.AbandonEntityTaskRequest.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.AbandonEntityTaskRequest} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.AbandonEntityTaskRequest.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    completiontoken: jspb.Message.getFieldWithDefault(msg, 1, "")
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.AbandonEntityTaskRequest}
+ */
+proto.AbandonEntityTaskRequest.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.AbandonEntityTaskRequest;
+  return proto.AbandonEntityTaskRequest.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.AbandonEntityTaskRequest} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.AbandonEntityTaskRequest}
+ */
+proto.AbandonEntityTaskRequest.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setCompletiontoken(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.AbandonEntityTaskRequest.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.AbandonEntityTaskRequest.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.AbandonEntityTaskRequest} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.AbandonEntityTaskRequest.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getCompletiontoken();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+};
+
+
+/**
+ * optional string completionToken = 1;
+ * @return {string}
+ */
+proto.AbandonEntityTaskRequest.prototype.getCompletiontoken = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.AbandonEntityTaskRequest} returns this
+ */
+proto.AbandonEntityTaskRequest.prototype.setCompletiontoken = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.AbandonEntityTaskResponse.prototype.toObject = function(opt_includeInstance) {
+  return proto.AbandonEntityTaskResponse.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.AbandonEntityTaskResponse} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.AbandonEntityTaskResponse.toObject = function(includeInstance, msg) {
+  var f, obj = {
+
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.AbandonEntityTaskResponse}
+ */
+proto.AbandonEntityTaskResponse.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.AbandonEntityTaskResponse;
+  return proto.AbandonEntityTaskResponse.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.AbandonEntityTaskResponse} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.AbandonEntityTaskResponse}
+ */
+proto.AbandonEntityTaskResponse.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.AbandonEntityTaskResponse.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.AbandonEntityTaskResponse.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.AbandonEntityTaskResponse} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.AbandonEntityTaskResponse.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.SkipGracefulOrchestrationTerminationsRequest.prototype.toObject = function(opt_includeInstance) {
+  return proto.SkipGracefulOrchestrationTerminationsRequest.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.SkipGracefulOrchestrationTerminationsRequest} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.SkipGracefulOrchestrationTerminationsRequest.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    instancebatch: (f = msg.getInstancebatch()) && proto.InstanceBatch.toObject(includeInstance, f),
+    reason: (f = msg.getReason()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.SkipGracefulOrchestrationTerminationsRequest}
+ */
+proto.SkipGracefulOrchestrationTerminationsRequest.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.SkipGracefulOrchestrationTerminationsRequest;
+  return proto.SkipGracefulOrchestrationTerminationsRequest.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.SkipGracefulOrchestrationTerminationsRequest} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.SkipGracefulOrchestrationTerminationsRequest}
+ */
+proto.SkipGracefulOrchestrationTerminationsRequest.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = new proto.InstanceBatch;
+      reader.readMessage(value,proto.InstanceBatch.deserializeBinaryFromReader);
+      msg.setInstancebatch(value);
+      break;
+    case 2:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setReason(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.SkipGracefulOrchestrationTerminationsRequest.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.SkipGracefulOrchestrationTerminationsRequest.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.SkipGracefulOrchestrationTerminationsRequest} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.SkipGracefulOrchestrationTerminationsRequest.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getInstancebatch();
+  if (f != null) {
+    writer.writeMessage(
+      1,
+      f,
+      proto.InstanceBatch.serializeBinaryToWriter
+    );
+  }
+  f = message.getReason();
+  if (f != null) {
+    writer.writeMessage(
+      2,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional InstanceBatch instanceBatch = 1;
+ * @return {?proto.InstanceBatch}
+ */
+proto.SkipGracefulOrchestrationTerminationsRequest.prototype.getInstancebatch = function() {
+  return /** @type{?proto.InstanceBatch} */ (
+    jspb.Message.getWrapperField(this, proto.InstanceBatch, 1));
+};
+
+
+/**
+ * @param {?proto.InstanceBatch|undefined} value
+ * @return {!proto.SkipGracefulOrchestrationTerminationsRequest} returns this
+*/
+proto.SkipGracefulOrchestrationTerminationsRequest.prototype.setInstancebatch = function(value) {
+  return jspb.Message.setWrapperField(this, 1, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.SkipGracefulOrchestrationTerminationsRequest} returns this
+ */
+proto.SkipGracefulOrchestrationTerminationsRequest.prototype.clearInstancebatch = function() {
+  return this.setInstancebatch(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.SkipGracefulOrchestrationTerminationsRequest.prototype.hasInstancebatch = function() {
+  return jspb.Message.getField(this, 1) != null;
+};
+
+
+/**
+ * optional google.protobuf.StringValue reason = 2;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.SkipGracefulOrchestrationTerminationsRequest.prototype.getReason = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 2));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.SkipGracefulOrchestrationTerminationsRequest} returns this
+*/
+proto.SkipGracefulOrchestrationTerminationsRequest.prototype.setReason = function(value) {
+  return jspb.Message.setWrapperField(this, 2, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.SkipGracefulOrchestrationTerminationsRequest} returns this
+ */
+proto.SkipGracefulOrchestrationTerminationsRequest.prototype.clearReason = function() {
+  return this.setReason(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.SkipGracefulOrchestrationTerminationsRequest.prototype.hasReason = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+
+/**
+ * List of repeated fields within this message type.
+ * @private {!Array<number>}
+ * @const
+ */
+proto.SkipGracefulOrchestrationTerminationsResponse.repeatedFields_ = [1];
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.SkipGracefulOrchestrationTerminationsResponse.prototype.toObject = function(opt_includeInstance) {
+  return proto.SkipGracefulOrchestrationTerminationsResponse.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.SkipGracefulOrchestrationTerminationsResponse} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.SkipGracefulOrchestrationTerminationsResponse.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    unterminatedinstanceidsList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined : f
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.SkipGracefulOrchestrationTerminationsResponse}
+ */
+proto.SkipGracefulOrchestrationTerminationsResponse.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.SkipGracefulOrchestrationTerminationsResponse;
+  return proto.SkipGracefulOrchestrationTerminationsResponse.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.SkipGracefulOrchestrationTerminationsResponse} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.SkipGracefulOrchestrationTerminationsResponse}
+ */
+proto.SkipGracefulOrchestrationTerminationsResponse.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.addUnterminatedinstanceids(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.SkipGracefulOrchestrationTerminationsResponse.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.SkipGracefulOrchestrationTerminationsResponse.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.SkipGracefulOrchestrationTerminationsResponse} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.SkipGracefulOrchestrationTerminationsResponse.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getUnterminatedinstanceidsList();
+  if (f.length > 0) {
+    writer.writeRepeatedString(
+      1,
+      f
+    );
+  }
+};
+
+
+/**
+ * repeated string unterminatedInstanceIds = 1;
+ * @return {!Array<string>}
+ */
+proto.SkipGracefulOrchestrationTerminationsResponse.prototype.getUnterminatedinstanceidsList = function() {
+  return /** @type {!Array<string>} */ (jspb.Message.getRepeatedField(this, 1));
+};
+
+
+/**
+ * @param {!Array<string>} value
+ * @return {!proto.SkipGracefulOrchestrationTerminationsResponse} returns this
+ */
+proto.SkipGracefulOrchestrationTerminationsResponse.prototype.setUnterminatedinstanceidsList = function(value) {
+  return jspb.Message.setField(this, 1, value || []);
+};
+
+
+/**
+ * @param {string} value
+ * @param {number=} opt_index
+ * @return {!proto.SkipGracefulOrchestrationTerminationsResponse} returns this
+ */
+proto.SkipGracefulOrchestrationTerminationsResponse.prototype.addUnterminatedinstanceids = function(value, opt_index) {
+  return jspb.Message.addToRepeatedField(this, 1, value, opt_index);
+};
+
+
+/**
+ * Clears the list making it empty but non-null.
+ * @return {!proto.SkipGracefulOrchestrationTerminationsResponse} returns this
+ */
+proto.SkipGracefulOrchestrationTerminationsResponse.prototype.clearUnterminatedinstanceidsList = function() {
+  return this.setUnterminatedinstanceidsList([]);
+};
+
+
+
+/**
+ * List of repeated fields within this message type.
+ * @private {!Array<number>}
+ * @const
+ */
+proto.GetWorkItemsRequest.repeatedFields_ = [10];
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
 proto.GetWorkItemsRequest.prototype.toObject = function(opt_includeInstance) {
   return proto.GetWorkItemsRequest.toObject(opt_includeInstance, this);
 };
@@ -14622,7 +29282,11 @@ proto.GetWorkItemsRequest.prototype.toObject = function(opt_includeInstance) {
  */
 proto.GetWorkItemsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-
+    maxconcurrentorchestrationworkitems: jspb.Message.getFieldWithDefault(msg, 1, 0),
+    maxconcurrentactivityworkitems: jspb.Message.getFieldWithDefault(msg, 2, 0),
+    maxconcurrententityworkitems: jspb.Message.getFieldWithDefault(msg, 3, 0),
+    capabilitiesList: (f = jspb.Message.getRepeatedField(msg, 10)) == null ? undefined : f,
+    workitemfilters: (f = msg.getWorkitemfilters()) && proto.WorkItemFilters.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -14659,6 +29323,29 @@ proto.GetWorkItemsRequest.deserializeBinaryFromReader = function(msg, reader) {
     }
     var field = reader.getFieldNumber();
     switch (field) {
+    case 1:
+      var value = /** @type {number} */ (reader.readInt32());
+      msg.setMaxconcurrentorchestrationworkitems(value);
+      break;
+    case 2:
+      var value = /** @type {number} */ (reader.readInt32());
+      msg.setMaxconcurrentactivityworkitems(value);
+      break;
+    case 3:
+      var value = /** @type {number} */ (reader.readInt32());
+      msg.setMaxconcurrententityworkitems(value);
+      break;
+    case 10:
+      var values = /** @type {!Array<!proto.WorkerCapability>} */ (reader.isDelimited() ? reader.readPackedEnum() : [reader.readEnum()]);
+      for (var i = 0; i < values.length; i++) {
+        msg.addCapabilities(values[i]);
+      }
+      break;
+    case 11:
+      var value = new proto.WorkItemFilters;
+      reader.readMessage(value,proto.WorkItemFilters.deserializeBinaryFromReader);
+      msg.setWorkitemfilters(value);
+      break;
     default:
       reader.skipField();
       break;
@@ -14688,6 +29375,938 @@ proto.GetWorkItemsRequest.prototype.serializeBinary = function() {
  */
 proto.GetWorkItemsRequest.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
+  f = message.getMaxconcurrentorchestrationworkitems();
+  if (f !== 0) {
+    writer.writeInt32(
+      1,
+      f
+    );
+  }
+  f = message.getMaxconcurrentactivityworkitems();
+  if (f !== 0) {
+    writer.writeInt32(
+      2,
+      f
+    );
+  }
+  f = message.getMaxconcurrententityworkitems();
+  if (f !== 0) {
+    writer.writeInt32(
+      3,
+      f
+    );
+  }
+  f = message.getCapabilitiesList();
+  if (f.length > 0) {
+    writer.writePackedEnum(
+      10,
+      f
+    );
+  }
+  f = message.getWorkitemfilters();
+  if (f != null) {
+    writer.writeMessage(
+      11,
+      f,
+      proto.WorkItemFilters.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional int32 maxConcurrentOrchestrationWorkItems = 1;
+ * @return {number}
+ */
+proto.GetWorkItemsRequest.prototype.getMaxconcurrentorchestrationworkitems = function() {
+  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 1, 0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.GetWorkItemsRequest} returns this
+ */
+proto.GetWorkItemsRequest.prototype.setMaxconcurrentorchestrationworkitems = function(value) {
+  return jspb.Message.setProto3IntField(this, 1, value);
+};
+
+
+/**
+ * optional int32 maxConcurrentActivityWorkItems = 2;
+ * @return {number}
+ */
+proto.GetWorkItemsRequest.prototype.getMaxconcurrentactivityworkitems = function() {
+  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 2, 0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.GetWorkItemsRequest} returns this
+ */
+proto.GetWorkItemsRequest.prototype.setMaxconcurrentactivityworkitems = function(value) {
+  return jspb.Message.setProto3IntField(this, 2, value);
+};
+
+
+/**
+ * optional int32 maxConcurrentEntityWorkItems = 3;
+ * @return {number}
+ */
+proto.GetWorkItemsRequest.prototype.getMaxconcurrententityworkitems = function() {
+  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 3, 0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.GetWorkItemsRequest} returns this
+ */
+proto.GetWorkItemsRequest.prototype.setMaxconcurrententityworkitems = function(value) {
+  return jspb.Message.setProto3IntField(this, 3, value);
+};
+
+
+/**
+ * repeated WorkerCapability capabilities = 10;
+ * @return {!Array<!proto.WorkerCapability>}
+ */
+proto.GetWorkItemsRequest.prototype.getCapabilitiesList = function() {
+  return /** @type {!Array<!proto.WorkerCapability>} */ (jspb.Message.getRepeatedField(this, 10));
+};
+
+
+/**
+ * @param {!Array<!proto.WorkerCapability>} value
+ * @return {!proto.GetWorkItemsRequest} returns this
+ */
+proto.GetWorkItemsRequest.prototype.setCapabilitiesList = function(value) {
+  return jspb.Message.setField(this, 10, value || []);
+};
+
+
+/**
+ * @param {!proto.WorkerCapability} value
+ * @param {number=} opt_index
+ * @return {!proto.GetWorkItemsRequest} returns this
+ */
+proto.GetWorkItemsRequest.prototype.addCapabilities = function(value, opt_index) {
+  return jspb.Message.addToRepeatedField(this, 10, value, opt_index);
+};
+
+
+/**
+ * Clears the list making it empty but non-null.
+ * @return {!proto.GetWorkItemsRequest} returns this
+ */
+proto.GetWorkItemsRequest.prototype.clearCapabilitiesList = function() {
+  return this.setCapabilitiesList([]);
+};
+
+
+/**
+ * optional WorkItemFilters workItemFilters = 11;
+ * @return {?proto.WorkItemFilters}
+ */
+proto.GetWorkItemsRequest.prototype.getWorkitemfilters = function() {
+  return /** @type{?proto.WorkItemFilters} */ (
+    jspb.Message.getWrapperField(this, proto.WorkItemFilters, 11));
+};
+
+
+/**
+ * @param {?proto.WorkItemFilters|undefined} value
+ * @return {!proto.GetWorkItemsRequest} returns this
+*/
+proto.GetWorkItemsRequest.prototype.setWorkitemfilters = function(value) {
+  return jspb.Message.setWrapperField(this, 11, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.GetWorkItemsRequest} returns this
+ */
+proto.GetWorkItemsRequest.prototype.clearWorkitemfilters = function() {
+  return this.setWorkitemfilters(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.GetWorkItemsRequest.prototype.hasWorkitemfilters = function() {
+  return jspb.Message.getField(this, 11) != null;
+};
+
+
+
+/**
+ * List of repeated fields within this message type.
+ * @private {!Array<number>}
+ * @const
+ */
+proto.WorkItemFilters.repeatedFields_ = [1,2,3];
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.WorkItemFilters.prototype.toObject = function(opt_includeInstance) {
+  return proto.WorkItemFilters.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.WorkItemFilters} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.WorkItemFilters.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    orchestrationsList: jspb.Message.toObjectList(msg.getOrchestrationsList(),
+    proto.OrchestrationFilter.toObject, includeInstance),
+    activitiesList: jspb.Message.toObjectList(msg.getActivitiesList(),
+    proto.ActivityFilter.toObject, includeInstance),
+    entitiesList: jspb.Message.toObjectList(msg.getEntitiesList(),
+    proto.EntityFilter.toObject, includeInstance)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.WorkItemFilters}
+ */
+proto.WorkItemFilters.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.WorkItemFilters;
+  return proto.WorkItemFilters.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.WorkItemFilters} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.WorkItemFilters}
+ */
+proto.WorkItemFilters.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = new proto.OrchestrationFilter;
+      reader.readMessage(value,proto.OrchestrationFilter.deserializeBinaryFromReader);
+      msg.addOrchestrations(value);
+      break;
+    case 2:
+      var value = new proto.ActivityFilter;
+      reader.readMessage(value,proto.ActivityFilter.deserializeBinaryFromReader);
+      msg.addActivities(value);
+      break;
+    case 3:
+      var value = new proto.EntityFilter;
+      reader.readMessage(value,proto.EntityFilter.deserializeBinaryFromReader);
+      msg.addEntities(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.WorkItemFilters.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.WorkItemFilters.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.WorkItemFilters} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.WorkItemFilters.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getOrchestrationsList();
+  if (f.length > 0) {
+    writer.writeRepeatedMessage(
+      1,
+      f,
+      proto.OrchestrationFilter.serializeBinaryToWriter
+    );
+  }
+  f = message.getActivitiesList();
+  if (f.length > 0) {
+    writer.writeRepeatedMessage(
+      2,
+      f,
+      proto.ActivityFilter.serializeBinaryToWriter
+    );
+  }
+  f = message.getEntitiesList();
+  if (f.length > 0) {
+    writer.writeRepeatedMessage(
+      3,
+      f,
+      proto.EntityFilter.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * repeated OrchestrationFilter orchestrations = 1;
+ * @return {!Array<!proto.OrchestrationFilter>}
+ */
+proto.WorkItemFilters.prototype.getOrchestrationsList = function() {
+  return /** @type{!Array<!proto.OrchestrationFilter>} */ (
+    jspb.Message.getRepeatedWrapperField(this, proto.OrchestrationFilter, 1));
+};
+
+
+/**
+ * @param {!Array<!proto.OrchestrationFilter>} value
+ * @return {!proto.WorkItemFilters} returns this
+*/
+proto.WorkItemFilters.prototype.setOrchestrationsList = function(value) {
+  return jspb.Message.setRepeatedWrapperField(this, 1, value);
+};
+
+
+/**
+ * @param {!proto.OrchestrationFilter=} opt_value
+ * @param {number=} opt_index
+ * @return {!proto.OrchestrationFilter}
+ */
+proto.WorkItemFilters.prototype.addOrchestrations = function(opt_value, opt_index) {
+  return jspb.Message.addToRepeatedWrapperField(this, 1, opt_value, proto.OrchestrationFilter, opt_index);
+};
+
+
+/**
+ * Clears the list making it empty but non-null.
+ * @return {!proto.WorkItemFilters} returns this
+ */
+proto.WorkItemFilters.prototype.clearOrchestrationsList = function() {
+  return this.setOrchestrationsList([]);
+};
+
+
+/**
+ * repeated ActivityFilter activities = 2;
+ * @return {!Array<!proto.ActivityFilter>}
+ */
+proto.WorkItemFilters.prototype.getActivitiesList = function() {
+  return /** @type{!Array<!proto.ActivityFilter>} */ (
+    jspb.Message.getRepeatedWrapperField(this, proto.ActivityFilter, 2));
+};
+
+
+/**
+ * @param {!Array<!proto.ActivityFilter>} value
+ * @return {!proto.WorkItemFilters} returns this
+*/
+proto.WorkItemFilters.prototype.setActivitiesList = function(value) {
+  return jspb.Message.setRepeatedWrapperField(this, 2, value);
+};
+
+
+/**
+ * @param {!proto.ActivityFilter=} opt_value
+ * @param {number=} opt_index
+ * @return {!proto.ActivityFilter}
+ */
+proto.WorkItemFilters.prototype.addActivities = function(opt_value, opt_index) {
+  return jspb.Message.addToRepeatedWrapperField(this, 2, opt_value, proto.ActivityFilter, opt_index);
+};
+
+
+/**
+ * Clears the list making it empty but non-null.
+ * @return {!proto.WorkItemFilters} returns this
+ */
+proto.WorkItemFilters.prototype.clearActivitiesList = function() {
+  return this.setActivitiesList([]);
+};
+
+
+/**
+ * repeated EntityFilter entities = 3;
+ * @return {!Array<!proto.EntityFilter>}
+ */
+proto.WorkItemFilters.prototype.getEntitiesList = function() {
+  return /** @type{!Array<!proto.EntityFilter>} */ (
+    jspb.Message.getRepeatedWrapperField(this, proto.EntityFilter, 3));
+};
+
+
+/**
+ * @param {!Array<!proto.EntityFilter>} value
+ * @return {!proto.WorkItemFilters} returns this
+*/
+proto.WorkItemFilters.prototype.setEntitiesList = function(value) {
+  return jspb.Message.setRepeatedWrapperField(this, 3, value);
+};
+
+
+/**
+ * @param {!proto.EntityFilter=} opt_value
+ * @param {number=} opt_index
+ * @return {!proto.EntityFilter}
+ */
+proto.WorkItemFilters.prototype.addEntities = function(opt_value, opt_index) {
+  return jspb.Message.addToRepeatedWrapperField(this, 3, opt_value, proto.EntityFilter, opt_index);
+};
+
+
+/**
+ * Clears the list making it empty but non-null.
+ * @return {!proto.WorkItemFilters} returns this
+ */
+proto.WorkItemFilters.prototype.clearEntitiesList = function() {
+  return this.setEntitiesList([]);
+};
+
+
+
+/**
+ * List of repeated fields within this message type.
+ * @private {!Array<number>}
+ * @const
+ */
+proto.OrchestrationFilter.repeatedFields_ = [2];
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.OrchestrationFilter.prototype.toObject = function(opt_includeInstance) {
+  return proto.OrchestrationFilter.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.OrchestrationFilter} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.OrchestrationFilter.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    name: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    versionsList: (f = jspb.Message.getRepeatedField(msg, 2)) == null ? undefined : f
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.OrchestrationFilter}
+ */
+proto.OrchestrationFilter.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.OrchestrationFilter;
+  return proto.OrchestrationFilter.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.OrchestrationFilter} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.OrchestrationFilter}
+ */
+proto.OrchestrationFilter.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setName(value);
+      break;
+    case 2:
+      var value = /** @type {string} */ (reader.readString());
+      msg.addVersions(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.OrchestrationFilter.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.OrchestrationFilter.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.OrchestrationFilter} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.OrchestrationFilter.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getName();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+  f = message.getVersionsList();
+  if (f.length > 0) {
+    writer.writeRepeatedString(
+      2,
+      f
+    );
+  }
+};
+
+
+/**
+ * optional string name = 1;
+ * @return {string}
+ */
+proto.OrchestrationFilter.prototype.getName = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.OrchestrationFilter} returns this
+ */
+proto.OrchestrationFilter.prototype.setName = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+/**
+ * repeated string versions = 2;
+ * @return {!Array<string>}
+ */
+proto.OrchestrationFilter.prototype.getVersionsList = function() {
+  return /** @type {!Array<string>} */ (jspb.Message.getRepeatedField(this, 2));
+};
+
+
+/**
+ * @param {!Array<string>} value
+ * @return {!proto.OrchestrationFilter} returns this
+ */
+proto.OrchestrationFilter.prototype.setVersionsList = function(value) {
+  return jspb.Message.setField(this, 2, value || []);
+};
+
+
+/**
+ * @param {string} value
+ * @param {number=} opt_index
+ * @return {!proto.OrchestrationFilter} returns this
+ */
+proto.OrchestrationFilter.prototype.addVersions = function(value, opt_index) {
+  return jspb.Message.addToRepeatedField(this, 2, value, opt_index);
+};
+
+
+/**
+ * Clears the list making it empty but non-null.
+ * @return {!proto.OrchestrationFilter} returns this
+ */
+proto.OrchestrationFilter.prototype.clearVersionsList = function() {
+  return this.setVersionsList([]);
+};
+
+
+
+/**
+ * List of repeated fields within this message type.
+ * @private {!Array<number>}
+ * @const
+ */
+proto.ActivityFilter.repeatedFields_ = [2];
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.ActivityFilter.prototype.toObject = function(opt_includeInstance) {
+  return proto.ActivityFilter.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.ActivityFilter} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.ActivityFilter.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    name: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    versionsList: (f = jspb.Message.getRepeatedField(msg, 2)) == null ? undefined : f
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.ActivityFilter}
+ */
+proto.ActivityFilter.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.ActivityFilter;
+  return proto.ActivityFilter.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.ActivityFilter} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.ActivityFilter}
+ */
+proto.ActivityFilter.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setName(value);
+      break;
+    case 2:
+      var value = /** @type {string} */ (reader.readString());
+      msg.addVersions(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.ActivityFilter.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.ActivityFilter.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.ActivityFilter} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.ActivityFilter.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getName();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+  f = message.getVersionsList();
+  if (f.length > 0) {
+    writer.writeRepeatedString(
+      2,
+      f
+    );
+  }
+};
+
+
+/**
+ * optional string name = 1;
+ * @return {string}
+ */
+proto.ActivityFilter.prototype.getName = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.ActivityFilter} returns this
+ */
+proto.ActivityFilter.prototype.setName = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+/**
+ * repeated string versions = 2;
+ * @return {!Array<string>}
+ */
+proto.ActivityFilter.prototype.getVersionsList = function() {
+  return /** @type {!Array<string>} */ (jspb.Message.getRepeatedField(this, 2));
+};
+
+
+/**
+ * @param {!Array<string>} value
+ * @return {!proto.ActivityFilter} returns this
+ */
+proto.ActivityFilter.prototype.setVersionsList = function(value) {
+  return jspb.Message.setField(this, 2, value || []);
+};
+
+
+/**
+ * @param {string} value
+ * @param {number=} opt_index
+ * @return {!proto.ActivityFilter} returns this
+ */
+proto.ActivityFilter.prototype.addVersions = function(value, opt_index) {
+  return jspb.Message.addToRepeatedField(this, 2, value, opt_index);
+};
+
+
+/**
+ * Clears the list making it empty but non-null.
+ * @return {!proto.ActivityFilter} returns this
+ */
+proto.ActivityFilter.prototype.clearVersionsList = function() {
+  return this.setVersionsList([]);
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.EntityFilter.prototype.toObject = function(opt_includeInstance) {
+  return proto.EntityFilter.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.EntityFilter} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityFilter.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    name: jspb.Message.getFieldWithDefault(msg, 1, "")
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.EntityFilter}
+ */
+proto.EntityFilter.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.EntityFilter;
+  return proto.EntityFilter.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.EntityFilter} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.EntityFilter}
+ */
+proto.EntityFilter.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setName(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.EntityFilter.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.EntityFilter.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.EntityFilter} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.EntityFilter.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getName();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+};
+
+
+/**
+ * optional string name = 1;
+ * @return {string}
+ */
+proto.EntityFilter.prototype.getName = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.EntityFilter} returns this
+ */
+proto.EntityFilter.prototype.setName = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
 };
 
 
@@ -14700,7 +30319,7 @@ proto.GetWorkItemsRequest.serializeBinaryToWriter = function(message, writer) {
  * @private {!Array<!Array<number>>}
  * @const
  */
-proto.WorkItem.oneofGroups_ = [[1,2]];
+proto.WorkItem.oneofGroups_ = [[1,2,3,4,5]];
 
 /**
  * @enum {number}
@@ -14708,7 +30327,10 @@ proto.WorkItem.oneofGroups_ = [[1,2]];
 proto.WorkItem.RequestCase = {
   REQUEST_NOT_SET: 0,
   ORCHESTRATORREQUEST: 1,
-  ACTIVITYREQUEST: 2
+  ACTIVITYREQUEST: 2,
+  ENTITYREQUEST: 3,
+  HEALTHPING: 4,
+  ENTITYREQUESTV2: 5
 };
 
 /**
@@ -14750,7 +30372,11 @@ proto.WorkItem.prototype.toObject = function(opt_includeInstance) {
 proto.WorkItem.toObject = function(includeInstance, msg) {
   var f, obj = {
     orchestratorrequest: (f = msg.getOrchestratorrequest()) && proto.OrchestratorRequest.toObject(includeInstance, f),
-    activityrequest: (f = msg.getActivityrequest()) && proto.ActivityRequest.toObject(includeInstance, f)
+    activityrequest: (f = msg.getActivityrequest()) && proto.ActivityRequest.toObject(includeInstance, f),
+    entityrequest: (f = msg.getEntityrequest()) && proto.EntityBatchRequest.toObject(includeInstance, f),
+    healthping: (f = msg.getHealthping()) && proto.HealthPing.toObject(includeInstance, f),
+    entityrequestv2: (f = msg.getEntityrequestv2()) && proto.EntityRequest.toObject(includeInstance, f),
+    completiontoken: jspb.Message.getFieldWithDefault(msg, 10, "")
   };
 
   if (includeInstance) {
@@ -14797,6 +30423,25 @@ proto.WorkItem.deserializeBinaryFromReader = function(msg, reader) {
       reader.readMessage(value,proto.ActivityRequest.deserializeBinaryFromReader);
       msg.setActivityrequest(value);
       break;
+    case 3:
+      var value = new proto.EntityBatchRequest;
+      reader.readMessage(value,proto.EntityBatchRequest.deserializeBinaryFromReader);
+      msg.setEntityrequest(value);
+      break;
+    case 4:
+      var value = new proto.HealthPing;
+      reader.readMessage(value,proto.HealthPing.deserializeBinaryFromReader);
+      msg.setHealthping(value);
+      break;
+    case 5:
+      var value = new proto.EntityRequest;
+      reader.readMessage(value,proto.EntityRequest.deserializeBinaryFromReader);
+      msg.setEntityrequestv2(value);
+      break;
+    case 10:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setCompletiontoken(value);
+      break;
     default:
       reader.skipField();
       break;
@@ -14840,6 +30485,37 @@ proto.WorkItem.serializeBinaryToWriter = function(message, writer) {
       2,
       f,
       proto.ActivityRequest.serializeBinaryToWriter
+    );
+  }
+  f = message.getEntityrequest();
+  if (f != null) {
+    writer.writeMessage(
+      3,
+      f,
+      proto.EntityBatchRequest.serializeBinaryToWriter
+    );
+  }
+  f = message.getHealthping();
+  if (f != null) {
+    writer.writeMessage(
+      4,
+      f,
+      proto.HealthPing.serializeBinaryToWriter
+    );
+  }
+  f = message.getEntityrequestv2();
+  if (f != null) {
+    writer.writeMessage(
+      5,
+      f,
+      proto.EntityRequest.serializeBinaryToWriter
+    );
+  }
+  f = message.getCompletiontoken();
+  if (f.length > 0) {
+    writer.writeString(
+      10,
+      f
     );
   }
 };
@@ -14916,6 +30592,135 @@ proto.WorkItem.prototype.clearActivityrequest = function() {
  */
 proto.WorkItem.prototype.hasActivityrequest = function() {
   return jspb.Message.getField(this, 2) != null;
+};
+
+
+/**
+ * optional EntityBatchRequest entityRequest = 3;
+ * @return {?proto.EntityBatchRequest}
+ */
+proto.WorkItem.prototype.getEntityrequest = function() {
+  return /** @type{?proto.EntityBatchRequest} */ (
+    jspb.Message.getWrapperField(this, proto.EntityBatchRequest, 3));
+};
+
+
+/**
+ * @param {?proto.EntityBatchRequest|undefined} value
+ * @return {!proto.WorkItem} returns this
+*/
+proto.WorkItem.prototype.setEntityrequest = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 3, proto.WorkItem.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.WorkItem} returns this
+ */
+proto.WorkItem.prototype.clearEntityrequest = function() {
+  return this.setEntityrequest(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.WorkItem.prototype.hasEntityrequest = function() {
+  return jspb.Message.getField(this, 3) != null;
+};
+
+
+/**
+ * optional HealthPing healthPing = 4;
+ * @return {?proto.HealthPing}
+ */
+proto.WorkItem.prototype.getHealthping = function() {
+  return /** @type{?proto.HealthPing} */ (
+    jspb.Message.getWrapperField(this, proto.HealthPing, 4));
+};
+
+
+/**
+ * @param {?proto.HealthPing|undefined} value
+ * @return {!proto.WorkItem} returns this
+*/
+proto.WorkItem.prototype.setHealthping = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 4, proto.WorkItem.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.WorkItem} returns this
+ */
+proto.WorkItem.prototype.clearHealthping = function() {
+  return this.setHealthping(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.WorkItem.prototype.hasHealthping = function() {
+  return jspb.Message.getField(this, 4) != null;
+};
+
+
+/**
+ * optional EntityRequest entityRequestV2 = 5;
+ * @return {?proto.EntityRequest}
+ */
+proto.WorkItem.prototype.getEntityrequestv2 = function() {
+  return /** @type{?proto.EntityRequest} */ (
+    jspb.Message.getWrapperField(this, proto.EntityRequest, 5));
+};
+
+
+/**
+ * @param {?proto.EntityRequest|undefined} value
+ * @return {!proto.WorkItem} returns this
+*/
+proto.WorkItem.prototype.setEntityrequestv2 = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 5, proto.WorkItem.oneofGroups_[0], value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.WorkItem} returns this
+ */
+proto.WorkItem.prototype.clearEntityrequestv2 = function() {
+  return this.setEntityrequestv2(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.WorkItem.prototype.hasEntityrequestv2 = function() {
+  return jspb.Message.getField(this, 5) != null;
+};
+
+
+/**
+ * optional string completionToken = 10;
+ * @return {string}
+ */
+proto.WorkItem.prototype.getCompletiontoken = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 10, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.WorkItem} returns this
+ */
+proto.WorkItem.prototype.setCompletiontoken = function(value) {
+  return jspb.Message.setProto3StringField(this, 10, value);
 };
 
 
@@ -15020,6 +30825,634 @@ proto.CompleteTaskResponse.serializeBinaryToWriter = function(message, writer) {
 };
 
 
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.HealthPing.prototype.toObject = function(opt_includeInstance) {
+  return proto.HealthPing.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.HealthPing} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.HealthPing.toObject = function(includeInstance, msg) {
+  var f, obj = {
+
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.HealthPing}
+ */
+proto.HealthPing.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.HealthPing;
+  return proto.HealthPing.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.HealthPing} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.HealthPing}
+ */
+proto.HealthPing.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.HealthPing.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.HealthPing.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.HealthPing} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.HealthPing.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.StreamInstanceHistoryRequest.prototype.toObject = function(opt_includeInstance) {
+  return proto.StreamInstanceHistoryRequest.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.StreamInstanceHistoryRequest} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.StreamInstanceHistoryRequest.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    instanceid: jspb.Message.getFieldWithDefault(msg, 1, ""),
+    executionid: (f = msg.getExecutionid()) && google_protobuf_wrappers_pb.StringValue.toObject(includeInstance, f),
+    forworkitemprocessing: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.StreamInstanceHistoryRequest}
+ */
+proto.StreamInstanceHistoryRequest.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.StreamInstanceHistoryRequest;
+  return proto.StreamInstanceHistoryRequest.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.StreamInstanceHistoryRequest} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.StreamInstanceHistoryRequest}
+ */
+proto.StreamInstanceHistoryRequest.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setInstanceid(value);
+      break;
+    case 2:
+      var value = new google_protobuf_wrappers_pb.StringValue;
+      reader.readMessage(value,google_protobuf_wrappers_pb.StringValue.deserializeBinaryFromReader);
+      msg.setExecutionid(value);
+      break;
+    case 3:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setForworkitemprocessing(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.StreamInstanceHistoryRequest.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.StreamInstanceHistoryRequest.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.StreamInstanceHistoryRequest} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.StreamInstanceHistoryRequest.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getInstanceid();
+  if (f.length > 0) {
+    writer.writeString(
+      1,
+      f
+    );
+  }
+  f = message.getExecutionid();
+  if (f != null) {
+    writer.writeMessage(
+      2,
+      f,
+      google_protobuf_wrappers_pb.StringValue.serializeBinaryToWriter
+    );
+  }
+  f = message.getForworkitemprocessing();
+  if (f) {
+    writer.writeBool(
+      3,
+      f
+    );
+  }
+};
+
+
+/**
+ * optional string instanceId = 1;
+ * @return {string}
+ */
+proto.StreamInstanceHistoryRequest.prototype.getInstanceid = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.StreamInstanceHistoryRequest} returns this
+ */
+proto.StreamInstanceHistoryRequest.prototype.setInstanceid = function(value) {
+  return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+/**
+ * optional google.protobuf.StringValue executionId = 2;
+ * @return {?proto.google.protobuf.StringValue}
+ */
+proto.StreamInstanceHistoryRequest.prototype.getExecutionid = function() {
+  return /** @type{?proto.google.protobuf.StringValue} */ (
+    jspb.Message.getWrapperField(this, google_protobuf_wrappers_pb.StringValue, 2));
+};
+
+
+/**
+ * @param {?proto.google.protobuf.StringValue|undefined} value
+ * @return {!proto.StreamInstanceHistoryRequest} returns this
+*/
+proto.StreamInstanceHistoryRequest.prototype.setExecutionid = function(value) {
+  return jspb.Message.setWrapperField(this, 2, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.StreamInstanceHistoryRequest} returns this
+ */
+proto.StreamInstanceHistoryRequest.prototype.clearExecutionid = function() {
+  return this.setExecutionid(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.StreamInstanceHistoryRequest.prototype.hasExecutionid = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+/**
+ * optional bool forWorkItemProcessing = 3;
+ * @return {boolean}
+ */
+proto.StreamInstanceHistoryRequest.prototype.getForworkitemprocessing = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 3, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.StreamInstanceHistoryRequest} returns this
+ */
+proto.StreamInstanceHistoryRequest.prototype.setForworkitemprocessing = function(value) {
+  return jspb.Message.setProto3BooleanField(this, 3, value);
+};
+
+
+
+/**
+ * List of repeated fields within this message type.
+ * @private {!Array<number>}
+ * @const
+ */
+proto.HistoryChunk.repeatedFields_ = [1];
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.HistoryChunk.prototype.toObject = function(opt_includeInstance) {
+  return proto.HistoryChunk.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.HistoryChunk} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.HistoryChunk.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    eventsList: jspb.Message.toObjectList(msg.getEventsList(),
+    proto.HistoryEvent.toObject, includeInstance)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.HistoryChunk}
+ */
+proto.HistoryChunk.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.HistoryChunk;
+  return proto.HistoryChunk.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.HistoryChunk} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.HistoryChunk}
+ */
+proto.HistoryChunk.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = new proto.HistoryEvent;
+      reader.readMessage(value,proto.HistoryEvent.deserializeBinaryFromReader);
+      msg.addEvents(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.HistoryChunk.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.HistoryChunk.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.HistoryChunk} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.HistoryChunk.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getEventsList();
+  if (f.length > 0) {
+    writer.writeRepeatedMessage(
+      1,
+      f,
+      proto.HistoryEvent.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * repeated HistoryEvent events = 1;
+ * @return {!Array<!proto.HistoryEvent>}
+ */
+proto.HistoryChunk.prototype.getEventsList = function() {
+  return /** @type{!Array<!proto.HistoryEvent>} */ (
+    jspb.Message.getRepeatedWrapperField(this, proto.HistoryEvent, 1));
+};
+
+
+/**
+ * @param {!Array<!proto.HistoryEvent>} value
+ * @return {!proto.HistoryChunk} returns this
+*/
+proto.HistoryChunk.prototype.setEventsList = function(value) {
+  return jspb.Message.setRepeatedWrapperField(this, 1, value);
+};
+
+
+/**
+ * @param {!proto.HistoryEvent=} opt_value
+ * @param {number=} opt_index
+ * @return {!proto.HistoryEvent}
+ */
+proto.HistoryChunk.prototype.addEvents = function(opt_value, opt_index) {
+  return jspb.Message.addToRepeatedWrapperField(this, 1, opt_value, proto.HistoryEvent, opt_index);
+};
+
+
+/**
+ * Clears the list making it empty but non-null.
+ * @return {!proto.HistoryChunk} returns this
+ */
+proto.HistoryChunk.prototype.clearEventsList = function() {
+  return this.setEventsList([]);
+};
+
+
+
+/**
+ * List of repeated fields within this message type.
+ * @private {!Array<number>}
+ * @const
+ */
+proto.InstanceBatch.repeatedFields_ = [1];
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.InstanceBatch.prototype.toObject = function(opt_includeInstance) {
+  return proto.InstanceBatch.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.InstanceBatch} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.InstanceBatch.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    instanceidsList: (f = jspb.Message.getRepeatedField(msg, 1)) == null ? undefined : f
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.InstanceBatch}
+ */
+proto.InstanceBatch.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.InstanceBatch;
+  return proto.InstanceBatch.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.InstanceBatch} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.InstanceBatch}
+ */
+proto.InstanceBatch.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {string} */ (reader.readString());
+      msg.addInstanceids(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.InstanceBatch.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.InstanceBatch.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.InstanceBatch} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.InstanceBatch.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getInstanceidsList();
+  if (f.length > 0) {
+    writer.writeRepeatedString(
+      1,
+      f
+    );
+  }
+};
+
+
+/**
+ * repeated string instanceIds = 1;
+ * @return {!Array<string>}
+ */
+proto.InstanceBatch.prototype.getInstanceidsList = function() {
+  return /** @type {!Array<string>} */ (jspb.Message.getRepeatedField(this, 1));
+};
+
+
+/**
+ * @param {!Array<string>} value
+ * @return {!proto.InstanceBatch} returns this
+ */
+proto.InstanceBatch.prototype.setInstanceidsList = function(value) {
+  return jspb.Message.setField(this, 1, value || []);
+};
+
+
+/**
+ * @param {string} value
+ * @param {number=} opt_index
+ * @return {!proto.InstanceBatch} returns this
+ */
+proto.InstanceBatch.prototype.addInstanceids = function(value, opt_index) {
+  return jspb.Message.addToRepeatedField(this, 1, value, opt_index);
+};
+
+
+/**
+ * Clears the list making it empty but non-null.
+ * @return {!proto.InstanceBatch} returns this
+ */
+proto.InstanceBatch.prototype.clearInstanceidsList = function() {
+  return this.setInstanceidsList([]);
+};
+
+
 /**
  * @enum {number}
  */
@@ -15032,6 +31465,16 @@ proto.OrchestrationStatus = {
   ORCHESTRATION_STATUS_TERMINATED: 5,
   ORCHESTRATION_STATUS_PENDING: 6,
   ORCHESTRATION_STATUS_SUSPENDED: 7
+};
+
+/**
+ * @enum {number}
+ */
+proto.WorkerCapability = {
+  WORKER_CAPABILITY_UNSPECIFIED: 0,
+  WORKER_CAPABILITY_HISTORY_STREAMING: 1,
+  WORKER_CAPABILITY_SCHEDULED_TASKS: 2,
+  WORKER_CAPABILITY_LARGE_PAYLOADS: 3
 };
 
 goog.object.extend(exports, proto);

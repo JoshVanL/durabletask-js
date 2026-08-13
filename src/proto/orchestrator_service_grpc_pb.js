@@ -8,8 +8,76 @@
 var grpc = require('@grpc/grpc-js');
 var orchestrator_service_pb = require('./orchestrator_service_pb.js');
 var google_protobuf_timestamp_pb = require('google-protobuf/google/protobuf/timestamp_pb.js');
+var google_protobuf_duration_pb = require('google-protobuf/google/protobuf/duration_pb.js');
 var google_protobuf_wrappers_pb = require('google-protobuf/google/protobuf/wrappers_pb.js');
 var google_protobuf_empty_pb = require('google-protobuf/google/protobuf/empty_pb.js');
+var google_protobuf_struct_pb = require('google-protobuf/google/protobuf/struct_pb.js');
+
+function serialize_AbandonActivityTaskRequest(arg) {
+  if (!(arg instanceof orchestrator_service_pb.AbandonActivityTaskRequest)) {
+    throw new Error('Expected argument of type AbandonActivityTaskRequest');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_AbandonActivityTaskRequest(buffer_arg) {
+  return orchestrator_service_pb.AbandonActivityTaskRequest.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
+function serialize_AbandonActivityTaskResponse(arg) {
+  if (!(arg instanceof orchestrator_service_pb.AbandonActivityTaskResponse)) {
+    throw new Error('Expected argument of type AbandonActivityTaskResponse');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_AbandonActivityTaskResponse(buffer_arg) {
+  return orchestrator_service_pb.AbandonActivityTaskResponse.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
+function serialize_AbandonEntityTaskRequest(arg) {
+  if (!(arg instanceof orchestrator_service_pb.AbandonEntityTaskRequest)) {
+    throw new Error('Expected argument of type AbandonEntityTaskRequest');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_AbandonEntityTaskRequest(buffer_arg) {
+  return orchestrator_service_pb.AbandonEntityTaskRequest.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
+function serialize_AbandonEntityTaskResponse(arg) {
+  if (!(arg instanceof orchestrator_service_pb.AbandonEntityTaskResponse)) {
+    throw new Error('Expected argument of type AbandonEntityTaskResponse');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_AbandonEntityTaskResponse(buffer_arg) {
+  return orchestrator_service_pb.AbandonEntityTaskResponse.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
+function serialize_AbandonOrchestrationTaskRequest(arg) {
+  if (!(arg instanceof orchestrator_service_pb.AbandonOrchestrationTaskRequest)) {
+    throw new Error('Expected argument of type AbandonOrchestrationTaskRequest');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_AbandonOrchestrationTaskRequest(buffer_arg) {
+  return orchestrator_service_pb.AbandonOrchestrationTaskRequest.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
+function serialize_AbandonOrchestrationTaskResponse(arg) {
+  if (!(arg instanceof orchestrator_service_pb.AbandonOrchestrationTaskResponse)) {
+    throw new Error('Expected argument of type AbandonOrchestrationTaskResponse');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_AbandonOrchestrationTaskResponse(buffer_arg) {
+  return orchestrator_service_pb.AbandonOrchestrationTaskResponse.deserializeBinary(new Uint8Array(buffer_arg));
+}
 
 function serialize_ActivityResponse(arg) {
   if (!(arg instanceof orchestrator_service_pb.ActivityResponse)) {
@@ -20,6 +88,28 @@ function serialize_ActivityResponse(arg) {
 
 function deserialize_ActivityResponse(buffer_arg) {
   return orchestrator_service_pb.ActivityResponse.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
+function serialize_CleanEntityStorageRequest(arg) {
+  if (!(arg instanceof orchestrator_service_pb.CleanEntityStorageRequest)) {
+    throw new Error('Expected argument of type CleanEntityStorageRequest');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_CleanEntityStorageRequest(buffer_arg) {
+  return orchestrator_service_pb.CleanEntityStorageRequest.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
+function serialize_CleanEntityStorageResponse(arg) {
+  if (!(arg instanceof orchestrator_service_pb.CleanEntityStorageResponse)) {
+    throw new Error('Expected argument of type CleanEntityStorageResponse');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_CleanEntityStorageResponse(buffer_arg) {
+  return orchestrator_service_pb.CleanEntityStorageResponse.deserializeBinary(new Uint8Array(buffer_arg));
 }
 
 function serialize_CompleteTaskResponse(arg) {
@@ -99,6 +189,39 @@ function deserialize_DeleteTaskHubResponse(buffer_arg) {
   return orchestrator_service_pb.DeleteTaskHubResponse.deserializeBinary(new Uint8Array(buffer_arg));
 }
 
+function serialize_EntityBatchResult(arg) {
+  if (!(arg instanceof orchestrator_service_pb.EntityBatchResult)) {
+    throw new Error('Expected argument of type EntityBatchResult');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_EntityBatchResult(buffer_arg) {
+  return orchestrator_service_pb.EntityBatchResult.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
+function serialize_GetEntityRequest(arg) {
+  if (!(arg instanceof orchestrator_service_pb.GetEntityRequest)) {
+    throw new Error('Expected argument of type GetEntityRequest');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_GetEntityRequest(buffer_arg) {
+  return orchestrator_service_pb.GetEntityRequest.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
+function serialize_GetEntityResponse(arg) {
+  if (!(arg instanceof orchestrator_service_pb.GetEntityResponse)) {
+    throw new Error('Expected argument of type GetEntityResponse');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_GetEntityResponse(buffer_arg) {
+  return orchestrator_service_pb.GetEntityResponse.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
 function serialize_GetInstanceRequest(arg) {
   if (!(arg instanceof orchestrator_service_pb.GetInstanceRequest)) {
     throw new Error('Expected argument of type GetInstanceRequest');
@@ -132,6 +255,39 @@ function deserialize_GetWorkItemsRequest(buffer_arg) {
   return orchestrator_service_pb.GetWorkItemsRequest.deserializeBinary(new Uint8Array(buffer_arg));
 }
 
+function serialize_HistoryChunk(arg) {
+  if (!(arg instanceof orchestrator_service_pb.HistoryChunk)) {
+    throw new Error('Expected argument of type HistoryChunk');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_HistoryChunk(buffer_arg) {
+  return orchestrator_service_pb.HistoryChunk.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
+function serialize_ListInstanceIdsRequest(arg) {
+  if (!(arg instanceof orchestrator_service_pb.ListInstanceIdsRequest)) {
+    throw new Error('Expected argument of type ListInstanceIdsRequest');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_ListInstanceIdsRequest(buffer_arg) {
+  return orchestrator_service_pb.ListInstanceIdsRequest.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
+function serialize_ListInstanceIdsResponse(arg) {
+  if (!(arg instanceof orchestrator_service_pb.ListInstanceIdsResponse)) {
+    throw new Error('Expected argument of type ListInstanceIdsResponse');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_ListInstanceIdsResponse(buffer_arg) {
+  return orchestrator_service_pb.ListInstanceIdsResponse.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
 function serialize_OrchestratorResponse(arg) {
   if (!(arg instanceof orchestrator_service_pb.OrchestratorResponse)) {
     throw new Error('Expected argument of type OrchestratorResponse');
@@ -163,6 +319,28 @@ function serialize_PurgeInstancesResponse(arg) {
 
 function deserialize_PurgeInstancesResponse(buffer_arg) {
   return orchestrator_service_pb.PurgeInstancesResponse.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
+function serialize_QueryEntitiesRequest(arg) {
+  if (!(arg instanceof orchestrator_service_pb.QueryEntitiesRequest)) {
+    throw new Error('Expected argument of type QueryEntitiesRequest');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_QueryEntitiesRequest(buffer_arg) {
+  return orchestrator_service_pb.QueryEntitiesRequest.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
+function serialize_QueryEntitiesResponse(arg) {
+  if (!(arg instanceof orchestrator_service_pb.QueryEntitiesResponse)) {
+    throw new Error('Expected argument of type QueryEntitiesResponse');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_QueryEntitiesResponse(buffer_arg) {
+  return orchestrator_service_pb.QueryEntitiesResponse.deserializeBinary(new Uint8Array(buffer_arg));
 }
 
 function serialize_QueryInstancesRequest(arg) {
@@ -209,6 +387,28 @@ function deserialize_RaiseEventResponse(buffer_arg) {
   return orchestrator_service_pb.RaiseEventResponse.deserializeBinary(new Uint8Array(buffer_arg));
 }
 
+function serialize_RestartInstanceRequest(arg) {
+  if (!(arg instanceof orchestrator_service_pb.RestartInstanceRequest)) {
+    throw new Error('Expected argument of type RestartInstanceRequest');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_RestartInstanceRequest(buffer_arg) {
+  return orchestrator_service_pb.RestartInstanceRequest.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
+function serialize_RestartInstanceResponse(arg) {
+  if (!(arg instanceof orchestrator_service_pb.RestartInstanceResponse)) {
+    throw new Error('Expected argument of type RestartInstanceResponse');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_RestartInstanceResponse(buffer_arg) {
+  return orchestrator_service_pb.RestartInstanceResponse.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
 function serialize_ResumeRequest(arg) {
   if (!(arg instanceof orchestrator_service_pb.ResumeRequest)) {
     throw new Error('Expected argument of type ResumeRequest');
@@ -251,6 +451,61 @@ function serialize_RewindInstanceResponse(arg) {
 
 function deserialize_RewindInstanceResponse(buffer_arg) {
   return orchestrator_service_pb.RewindInstanceResponse.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
+function serialize_SignalEntityRequest(arg) {
+  if (!(arg instanceof orchestrator_service_pb.SignalEntityRequest)) {
+    throw new Error('Expected argument of type SignalEntityRequest');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_SignalEntityRequest(buffer_arg) {
+  return orchestrator_service_pb.SignalEntityRequest.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
+function serialize_SignalEntityResponse(arg) {
+  if (!(arg instanceof orchestrator_service_pb.SignalEntityResponse)) {
+    throw new Error('Expected argument of type SignalEntityResponse');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_SignalEntityResponse(buffer_arg) {
+  return orchestrator_service_pb.SignalEntityResponse.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
+function serialize_SkipGracefulOrchestrationTerminationsRequest(arg) {
+  if (!(arg instanceof orchestrator_service_pb.SkipGracefulOrchestrationTerminationsRequest)) {
+    throw new Error('Expected argument of type SkipGracefulOrchestrationTerminationsRequest');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_SkipGracefulOrchestrationTerminationsRequest(buffer_arg) {
+  return orchestrator_service_pb.SkipGracefulOrchestrationTerminationsRequest.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
+function serialize_SkipGracefulOrchestrationTerminationsResponse(arg) {
+  if (!(arg instanceof orchestrator_service_pb.SkipGracefulOrchestrationTerminationsResponse)) {
+    throw new Error('Expected argument of type SkipGracefulOrchestrationTerminationsResponse');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_SkipGracefulOrchestrationTerminationsResponse(buffer_arg) {
+  return orchestrator_service_pb.SkipGracefulOrchestrationTerminationsResponse.deserializeBinary(new Uint8Array(buffer_arg));
+}
+
+function serialize_StreamInstanceHistoryRequest(arg) {
+  if (!(arg instanceof orchestrator_service_pb.StreamInstanceHistoryRequest)) {
+    throw new Error('Expected argument of type StreamInstanceHistoryRequest');
+  }
+  return Buffer.from(arg.serializeBinary());
+}
+
+function deserialize_StreamInstanceHistoryRequest(buffer_arg) {
+  return orchestrator_service_pb.StreamInstanceHistoryRequest.deserializeBinary(new Uint8Array(buffer_arg));
 }
 
 function serialize_SuspendRequest(arg) {
@@ -369,6 +624,18 @@ rewindInstance: {
     responseSerialize: serialize_RewindInstanceResponse,
     responseDeserialize: deserialize_RewindInstanceResponse,
   },
+  // Restarts an orchestration instance.
+restartInstance: {
+    path: '/TaskHubSidecarService/RestartInstance',
+    requestStream: false,
+    responseStream: false,
+    requestType: orchestrator_service_pb.RestartInstanceRequest,
+    responseType: orchestrator_service_pb.RestartInstanceResponse,
+    requestSerialize: serialize_RestartInstanceRequest,
+    requestDeserialize: deserialize_RestartInstanceRequest,
+    responseSerialize: serialize_RestartInstanceResponse,
+    responseDeserialize: deserialize_RestartInstanceResponse,
+  },
   // Waits for an orchestration instance to reach a running or completion state.
 waitForInstanceStart: {
     path: '/TaskHubSidecarService/WaitForInstanceStart',
@@ -454,6 +721,17 @@ queryInstances: {
     responseSerialize: serialize_QueryInstancesResponse,
     responseDeserialize: deserialize_QueryInstancesResponse,
   },
+  listInstanceIds: {
+    path: '/TaskHubSidecarService/ListInstanceIds',
+    requestStream: false,
+    responseStream: false,
+    requestType: orchestrator_service_pb.ListInstanceIdsRequest,
+    responseType: orchestrator_service_pb.ListInstanceIdsResponse,
+    requestSerialize: serialize_ListInstanceIdsRequest,
+    requestDeserialize: deserialize_ListInstanceIdsRequest,
+    responseSerialize: serialize_ListInstanceIdsResponse,
+    responseDeserialize: deserialize_ListInstanceIdsResponse,
+  },
   purgeInstances: {
     path: '/TaskHubSidecarService/PurgeInstances',
     requestStream: false,
@@ -498,6 +776,29 @@ queryInstances: {
     responseSerialize: serialize_CompleteTaskResponse,
     responseDeserialize: deserialize_CompleteTaskResponse,
   },
+  completeEntityTask: {
+    path: '/TaskHubSidecarService/CompleteEntityTask',
+    requestStream: false,
+    responseStream: false,
+    requestType: orchestrator_service_pb.EntityBatchResult,
+    responseType: orchestrator_service_pb.CompleteTaskResponse,
+    requestSerialize: serialize_EntityBatchResult,
+    requestDeserialize: deserialize_EntityBatchResult,
+    responseSerialize: serialize_CompleteTaskResponse,
+    responseDeserialize: deserialize_CompleteTaskResponse,
+  },
+  // Gets the history of an orchestration instance as a stream of events.
+streamInstanceHistory: {
+    path: '/TaskHubSidecarService/StreamInstanceHistory',
+    requestStream: false,
+    responseStream: true,
+    requestType: orchestrator_service_pb.StreamInstanceHistoryRequest,
+    responseType: orchestrator_service_pb.HistoryChunk,
+    requestSerialize: serialize_StreamInstanceHistoryRequest,
+    requestDeserialize: deserialize_StreamInstanceHistoryRequest,
+    responseSerialize: serialize_HistoryChunk,
+    responseDeserialize: deserialize_HistoryChunk,
+  },
   // Deletes and Creates the necessary resources for the orchestration service and the instance store
 createTaskHub: {
     path: '/TaskHubSidecarService/CreateTaskHub',
@@ -522,6 +823,103 @@ deleteTaskHub: {
     responseSerialize: serialize_DeleteTaskHubResponse,
     responseDeserialize: deserialize_DeleteTaskHubResponse,
   },
+  // sends a signal to an entity
+signalEntity: {
+    path: '/TaskHubSidecarService/SignalEntity',
+    requestStream: false,
+    responseStream: false,
+    requestType: orchestrator_service_pb.SignalEntityRequest,
+    responseType: orchestrator_service_pb.SignalEntityResponse,
+    requestSerialize: serialize_SignalEntityRequest,
+    requestDeserialize: deserialize_SignalEntityRequest,
+    responseSerialize: serialize_SignalEntityResponse,
+    responseDeserialize: deserialize_SignalEntityResponse,
+  },
+  // get information about a specific entity
+getEntity: {
+    path: '/TaskHubSidecarService/GetEntity',
+    requestStream: false,
+    responseStream: false,
+    requestType: orchestrator_service_pb.GetEntityRequest,
+    responseType: orchestrator_service_pb.GetEntityResponse,
+    requestSerialize: serialize_GetEntityRequest,
+    requestDeserialize: deserialize_GetEntityRequest,
+    responseSerialize: serialize_GetEntityResponse,
+    responseDeserialize: deserialize_GetEntityResponse,
+  },
+  // query entities
+queryEntities: {
+    path: '/TaskHubSidecarService/QueryEntities',
+    requestStream: false,
+    responseStream: false,
+    requestType: orchestrator_service_pb.QueryEntitiesRequest,
+    responseType: orchestrator_service_pb.QueryEntitiesResponse,
+    requestSerialize: serialize_QueryEntitiesRequest,
+    requestDeserialize: deserialize_QueryEntitiesRequest,
+    responseSerialize: serialize_QueryEntitiesResponse,
+    responseDeserialize: deserialize_QueryEntitiesResponse,
+  },
+  // clean entity storage
+cleanEntityStorage: {
+    path: '/TaskHubSidecarService/CleanEntityStorage',
+    requestStream: false,
+    responseStream: false,
+    requestType: orchestrator_service_pb.CleanEntityStorageRequest,
+    responseType: orchestrator_service_pb.CleanEntityStorageResponse,
+    requestSerialize: serialize_CleanEntityStorageRequest,
+    requestDeserialize: deserialize_CleanEntityStorageRequest,
+    responseSerialize: serialize_CleanEntityStorageResponse,
+    responseDeserialize: deserialize_CleanEntityStorageResponse,
+  },
+  // Abandons a single work item
+abandonTaskActivityWorkItem: {
+    path: '/TaskHubSidecarService/AbandonTaskActivityWorkItem',
+    requestStream: false,
+    responseStream: false,
+    requestType: orchestrator_service_pb.AbandonActivityTaskRequest,
+    responseType: orchestrator_service_pb.AbandonActivityTaskResponse,
+    requestSerialize: serialize_AbandonActivityTaskRequest,
+    requestDeserialize: deserialize_AbandonActivityTaskRequest,
+    responseSerialize: serialize_AbandonActivityTaskResponse,
+    responseDeserialize: deserialize_AbandonActivityTaskResponse,
+  },
+  // Abandon an orchestration work item
+abandonTaskOrchestratorWorkItem: {
+    path: '/TaskHubSidecarService/AbandonTaskOrchestratorWorkItem',
+    requestStream: false,
+    responseStream: false,
+    requestType: orchestrator_service_pb.AbandonOrchestrationTaskRequest,
+    responseType: orchestrator_service_pb.AbandonOrchestrationTaskResponse,
+    requestSerialize: serialize_AbandonOrchestrationTaskRequest,
+    requestDeserialize: deserialize_AbandonOrchestrationTaskRequest,
+    responseSerialize: serialize_AbandonOrchestrationTaskResponse,
+    responseDeserialize: deserialize_AbandonOrchestrationTaskResponse,
+  },
+  // Abandon an entity work item
+abandonTaskEntityWorkItem: {
+    path: '/TaskHubSidecarService/AbandonTaskEntityWorkItem',
+    requestStream: false,
+    responseStream: false,
+    requestType: orchestrator_service_pb.AbandonEntityTaskRequest,
+    responseType: orchestrator_service_pb.AbandonEntityTaskResponse,
+    requestSerialize: serialize_AbandonEntityTaskRequest,
+    requestDeserialize: deserialize_AbandonEntityTaskRequest,
+    responseSerialize: serialize_AbandonEntityTaskResponse,
+    responseDeserialize: deserialize_AbandonEntityTaskResponse,
+  },
+  // "Skip" graceful termination of orchestrations by immediately changing their status in storage to "terminated".
+// Note that a maximum of 500 orchestrations can be terminated at a time using this method.
+skipGracefulOrchestrationTerminations: {
+    path: '/TaskHubSidecarService/SkipGracefulOrchestrationTerminations',
+    requestStream: false,
+    responseStream: false,
+    requestType: orchestrator_service_pb.SkipGracefulOrchestrationTerminationsRequest,
+    responseType: orchestrator_service_pb.SkipGracefulOrchestrationTerminationsResponse,
+    requestSerialize: serialize_SkipGracefulOrchestrationTerminationsRequest,
+    requestDeserialize: deserialize_SkipGracefulOrchestrationTerminationsRequest,
+    responseSerialize: serialize_SkipGracefulOrchestrationTerminationsResponse,
+    responseDeserialize: deserialize_SkipGracefulOrchestrationTerminationsResponse,
+  },
 };
 
-exports.TaskHubSidecarServiceClient = grpc.makeGenericClientConstructor(TaskHubSidecarServiceService);
+exports.TaskHubSidecarServiceClient = grpc.makeGenericClientConstructor(TaskHubSidecarServiceService, 'TaskHubSidecarService');
